@@ -1,6 +1,7 @@
 # DV SDK Wiki
 
 ## Document Pages
-[Getting Started - Express Summary](Get-start)  
+[Quick Start](Get-start)  
+[User Manuals](User-manual)  
 ## Contribute
 [Commit Rules](Commit-rules)
