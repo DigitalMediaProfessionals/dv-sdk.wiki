@@ -1,0 +1,6 @@
+## Connecting FPGA to Windows-PC
+Here, one method to connect FPGA to Windows-based PC is described. Connection with other platforms are possible; the introduced method is only one of the simplest.
+1. Download and install [Tera Term](https://ttssh2.osdn.jp/)
+2. Using a USB cable, connect the FPGA board to the PC. (One may needs to install USB to UART bridge driver.)
+3. Switch on the FPGA board, open Tera Term and open a new connection following the setting: ![Opening new connection with Tera Term](img/tera1.png)
+4. Then setup the serial port configuration as the following setting: ![Serial port setting](img/tera2.png)
