@@ -1,4 +1,4 @@
-# Documents
+# [Home](Home)
 ## [Quick Start](Quick-Start)  
 ## [User Manuals](User-manual)  
 ### Quick setup
