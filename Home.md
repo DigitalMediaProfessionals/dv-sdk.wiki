@@ -1,7 +1,7 @@
 # DV SDK Wiki
 
 ## Document Pages
-[Quick Start](Get-start)  
+[Quick Start](Quick-Start)  
 [User Manuals](User-manual)  
 ## Contribute
 [Commit Rules](Commit-rules)
