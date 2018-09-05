@@ -1,11 +1,11 @@
-### Run the script
+## Run the script
 The conversion tool is written in Python. To run the tool, simply type the following commands in console:
 ```
 $ cd tool
 $ python convertor.py ../application/model/caffe_googlenet.ini
 ```
 
-### Input configuration
+## Input configuration
 The tool script take the .ini file as the configurations the input network, which has the following settings:
 ```
 [INPUT]
@@ -23,7 +23,7 @@ generate_dot 	= 1              ;If enabled, add the resulting network graph to d
 ```
 Please refer to [Input config](Input-config) to see all available configs.
 
-### Files generated
+## Files generated
 * CaffeGoogLeNet_gen.cpp(.h): The source code of converted network configurations.
 * CaffeGoogLeNet_weights.bin: The packed network weights
 * doc folder: Generated doxygen document sources.
