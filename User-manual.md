@@ -2,7 +2,7 @@
 
 ## Quick setup
 * [Environment setup](Environment-setup)
-* [Packages structure](Packages-structure)
+* [SDK structure](SDK-structure)
 * [Network conversion](Network-conversion)
 * [Build application](Build-application)
 * [Execution on FPGA](Execution-on-FPGA)
