@@ -8,8 +8,8 @@ The documentation is using [Doxygen](http://www.stack.nl/~dimitri/doxygen/). Whe
 
 To generate the documentation under Windows console, the following command can be run, assuming doxygen is installed, from the doc folder:
 ```
-c:\DVSDK\application>cd CaffeGoogLeNet\doc
-c:\DVSDK\application\CaffeGoogLeNet\doc>doxygen
+c:\DVSDK\application> cd CaffeGoogLeNet\doc
+c:\DVSDK\application\CaffeGoogLeNet\doc> doxygen
 ```
 
 The result of the documentation is available at `CaffeGoogLeNet/doc/html/html/index.html`, which can be opened using any browser.
