@@ -1,4 +1,4 @@
-# DV SDK User Manual
+# Contents
 
 ## Quick setup
 * [Environment setup](Environment-setup)
