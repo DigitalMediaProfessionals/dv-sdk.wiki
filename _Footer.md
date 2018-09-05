@@ -1,1 +1,1 @@
-![DMP Logo](img/dmpLogo.png)
+[![DMP Logo](img/dmpLogo.png)](https://www.dmprof.com/)
