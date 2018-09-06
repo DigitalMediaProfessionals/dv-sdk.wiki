@@ -30,10 +30,9 @@ class CCaffeGoogLeNet : public CDMP_Network
 {...}
 ```
 
-The class `CDMP_Network`, defined in `application/common/include/dmp_network.h`, acts as
-a network layer utility and hide the memory allocations, registers writes, as well as the execution of the network and
-setting the input and reading the output. The `CCaffeGoogLeNet` class only defines method that are
-relevant for this particular network. The complete class definition is then defined as:
+The class `CDMP_Network`, defined in `application/common/include/dmp_network.h`, acts as a network layer utility and hide the memory allocations, registers writes, as well as the execution of the network and setting the input and reading the output. See [Network class interface](Network-class-interface) for the detailed documentation.
+
+The `CCaffeGoogLeNet` class only defines method that are relevant for this particular network. The complete class definition is then defined as:
 
 ```CPP
 class CCaffeGoogLeNet : public CDMP_Network {
@@ -133,6 +132,8 @@ void CCaffeGoogLeNet::Layer_0() {
 ```
 
 The configuration is done by setting simple data structure and corresponding fields. For convolution and fully connected, the data structures are defined in the `dv-user-driver/include/dmp_dv_cmdraw_v0.h` and called `dmp_dv_cmdraw_conv_v0` and `dmp_dv_cmdraw_fc_v0` respectively.
+
+The `fpga_layer` struct defines information of converted network. See [Layer data structure](Layer-data-structure) for detailed documentation.
 
 To use the actual generated network, one needs to include it in an custom application, which handles the input (typically reading an image) and output, i.e. what to do with the network output. Inside the application, the DV core and the network should be initialized, using the following functions:
 
