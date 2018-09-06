@@ -1,4 +1,4 @@
-Since Deep Learning is currently a rapid research area, not all types of layers can be supported by the DV hardware. The tool and driver can support some standard layer like SoftMax in software, but there are still lots of layers not supported by the tool. In this chapter, the steps of how to add custom layer supports to the DV framework will be given.
+Since deep Learning is currently a rapid research area, not all types of layers can be supported by the DV hardware. The tool and driver can support some standard layer like SoftMax in software, but there are still lots of layers not supported by the tool. In this chapter, the steps of how to add custom layer supports to the DV framework will be given.
 
 ## Overview
 In order to support custom layers, one needs to follow these steps:
