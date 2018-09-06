@@ -17,10 +17,13 @@
 * [Converted network configuration](Converted-network-configuration)
 * [Supported layer types](Supported-layer-types)
 
-### Driver
+## Converted Network Usage
 * [Layer data structure](Layer-data-structure)
-* [Driver interface](Driver-interface)
+* [Network class interface](Network-class-interface)
 * [Network input layout](Network-input-layout)
+
+## Driver
+* [Driver interface](Driver-interface)
 
 ### Custom Layer
 * [Export custom layer parameters](Export-custom-layer-parameters)
