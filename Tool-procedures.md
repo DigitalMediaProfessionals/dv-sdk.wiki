@@ -26,3 +26,6 @@ $ python convertor.py <path to the input config .ini file>
 ```
 
 See [Input Config](Input-config) for the details of the input config file.
+
+## Supported CNN framework
+Currently the tool can support networks of [Caffe](http://caffe.berkeleyvision.org/) or [Keras](https://keras.io/) frameworks.
