@@ -6,6 +6,16 @@ The tool converts the input network into internal format, and then will do an an
 It will try to merge nodes to the same layer as consequent runs. Current implementation do the
 analysis based on heuristic rules, so the results may not be perfect yet.
 
+## Install Python
+
+To run the conversion tool, one needs to install Python with version >= 3.6 in order to run.  
+One can install latest Python from the [Python official site](https://www.python.org/).
+
+After Python is installed, run this command to install necessary modules:
+```console
+$ python -m pip install numpy protobuf h5py opencv-python
+```
+
 ## Run the script
 
 The conversion tool is written in Python. To run the tool, simply type the following commands in console:
