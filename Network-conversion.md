@@ -1,13 +1,13 @@
 ## Run the script
 The conversion tool is written in Python. To run the tool, simply type the following commands in console:
-```
+```console
 $ cd tool
 $ python convertor.py ../application/model/caffe_googlenet.ini
 ```
 
 ## Input configuration
 The tool script take the .ini file as the configurations the input network, which has the following settings:
-```
+```INI
 [INPUT]
 name = CaffeGoogLeNet            ;<- Put your network name here
 definition = googlenet.prototxt  ;<- Network definition
@@ -29,7 +29,7 @@ Please refer to [Input config](Input-config) to see all available configs.
 * doc folder: Generated doxygen document sources.
 
 One can generate the documentation for the converted network, if Doxygen and GraphWiz are installed, with the following command:  
-```
+```console
 $ cd application/CaffeGoogLeNet/doc
 $ doxygen
 ```
