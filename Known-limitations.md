@@ -1,0 +1,18 @@
+The current version of the SDK have the following limitations.
+
+### Input Size
+The maximum input dimensions are as follows:
+* Width: 2047
+* Height: 512
+* Depth: 15
+* Channels: 32768
+
+### Convolution
+The maximum convolution kernel size is 7x7.
+
+### Pooling
+* The supported size of max pooling is 2 or 3.
+* Maximum size of average pooling is 7x7.
+
+### Custom layer limitations
+Currently the tool cannot handle custom layers that need weights.
