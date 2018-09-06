@@ -1,5 +1,5 @@
 The entire network conversion process is affected by its input .ini file. Here the .ini file of CaffeGoogLeNet is shown as an example, and the descriptions of each field is given.
-```
+```INI
 [INPUT]
 name = CaffeGoogLeNet
 definition = googlenet.prototxt
