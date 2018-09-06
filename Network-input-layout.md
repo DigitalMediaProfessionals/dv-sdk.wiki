@@ -1,0 +1,5 @@
+Currently when packaging the convolution weights, the conversion tool will transpose the weight matrixes of its width and height. The reason is that the internal buffer on the FPGA is not that big, so when the dimensions of an input image or the input buffers of hidden layers is too large, the FPGA will partition the run into several tiles. The limitation is on the width axis, so if the width of the input image is too large, the FPGA will need several runs to finish handle the layer.
+
+Since in most cases the input images will have a larger width than height on its dimension, to minimize the run partitions, it is better to transpose the image to let the height larger than width dimension. Because of this reason, the tool transpose the weight matrixes.
+
+Also the FPGA performcalculations in 16-bits floating points numbers. So the input image need to be converted to 16-bits floating points numbers too. It is estimated that the FP32 to FP16 conversion would be more costly, so the transpose of the image should not cause that much of performance hit.
