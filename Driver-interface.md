@@ -34,11 +34,22 @@ It is thread-safe.
 
 * **`ctx`** Context for working with DV accelerator, when NULL it is ignored.
 
+### `dmp_dv_context_get_info_string`
+```CPP
+const char *dmp_dv_context_get_info_string(dmp_dv_context* ctx);
+```
+Returns information about context as human-readable string.
+It is thread-safe.
+
+
 # Memory management
+
 
 # Command lists
 
+
 # Weights packing
+
 
 # General information functions
 This section contains general information functions.
