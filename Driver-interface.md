@@ -1,4 +1,4 @@
-## Context
+# Context
 To work with the device context must be created first.
 
 ```CPP
@@ -26,13 +26,13 @@ Should be called this when "ctx" is no longer needed.
 
 It is thread-safe.
 
-## Memory management
+# Memory management
 
-## Command lists
+# Command lists
 
-## Weights packing
+# Weights packing
 
-## General information functions
+# General information functions
 This section contains general information functions.
 
 ### `dmp_dv_get_version_string`
