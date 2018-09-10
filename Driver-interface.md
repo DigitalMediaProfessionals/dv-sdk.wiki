@@ -26,6 +26,9 @@ It is thread-safe.
 * **`ctx`** Context for working with DV accelerator, when NULL it is ignored.
 
 ### `dmp_dv_context_retain`
+```CPP
+void dmp_dv_context_retain(dmp_dv_context *ctx);
+```
 Retains context for working with DV accelerator (increases reference counter).
 It is thread-safe.
 
