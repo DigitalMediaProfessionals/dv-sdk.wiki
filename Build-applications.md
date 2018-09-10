@@ -1,4 +1,15 @@
-# TODO
+Compilation of the example applications can be done directly on the board.
+
+For this, log in to the board (via ssh, serial console or with physical keyboard and monitor),
+then navigate to dv-sdk folder:
+```
+$ cd ~/dv-sdk
+```
+and execute make:
+```
+$ make
+```
+
 
 ### Below is from original manual, please edit it.
 The only thing to do on Linux is to compile the generated source code and the user-defined source
