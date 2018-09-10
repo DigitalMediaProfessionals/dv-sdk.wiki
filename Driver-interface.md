@@ -1,4 +1,12 @@
 ## Context
+To work with the device context must be created first.
+
+### dmp_dv_context* dmp_dv_context_create();
+Creates context for working with DV accelerator.
+
+Returns Non-NULL on success, NULL on error.
+
+It is thread-safe.
 
 ## Memory management
 
