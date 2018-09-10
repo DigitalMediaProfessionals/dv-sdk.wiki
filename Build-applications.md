@@ -1,9 +1,9 @@
 Compilation of the example applications can be done directly on the board.
 
 For this, log in to the board (via ssh, serial console or with physical keyboard and monitor),
-then navigate to dv-sdk folder:
+then navigate to dv-sdk/application folder:
 ```
-$ cd ~/dv-sdk
+$ cd ~/dv-sdk/application
 ```
 and execute make:
 ```
