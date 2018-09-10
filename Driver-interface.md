@@ -1,3 +1,5 @@
+Complete list of functions can be found in dmp_dv.h
+
 # Context
 To work with the device context must be created first.
 
