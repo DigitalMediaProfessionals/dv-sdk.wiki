@@ -86,8 +86,7 @@ Returns handle for the allocated memory or NULL on error.
 ```CPP
 void dmp_dv_mem_release(dmp_dv_mem *mem);
 ```
-Releases allocated memory (decreses reference counter). Should be called when `mem` is no longer needed.      
-`dmp_dv_mem_unmap()` will be called automatically before the memory is returned to the system.
+Releases allocated memory (decreses reference counter). Should be called when `mem` is no longer needed. `dmp_dv_mem_unmap()` will be called automatically before the memory is returned to the system.
 It is thread-safe.
 * `mem` Handle for the allocated memory, when NULL it is ignored.
 
