@@ -145,9 +145,11 @@ Returns size in bytes (can be greater than requested in `dmp_dv_mem_alloc()`) or
 
 
 # Command lists
+Command list contains several commands for execution, e.g. chain of convolution operations. It packs the commands in the hardware-specific ready for execution format allowing low-delay execution of multiple operations at once.
 
 
 # Weights packing
+This section contains functions for packing layer weights (Convolutional/Fully Connected) to the hardware specific layout.
 
 
 # General information functions
