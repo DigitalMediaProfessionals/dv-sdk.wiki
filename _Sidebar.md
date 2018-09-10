@@ -1,5 +1,10 @@
 # [Home](Home)
-## [Quick Start](Quick-Start)  
+## [Quick Start](Quick-Start)
+
+## Frequently Asked Questions
+* [Hardware related questions](Hardware-related-questions)
+* [SDK related questions](SDK-related-questions)
+
 ## [User Manuals](User-manual)  
 ### Quick setup
 * [Environment setup](Environment-setup)
