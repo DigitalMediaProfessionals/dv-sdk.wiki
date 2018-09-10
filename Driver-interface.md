@@ -1,20 +1,28 @@
 ## Context
 To work with the device context must be created first.
 
-**dmp_dv_context*** is the data type for working with the context.
+```CPP
+dmp_dv_context*
+``` is the data type for working with the context.
 
-### dmp_dv_context* dmp_dv_context_create();
+### `dmp_dv_context_create`
+```CPP
+dmp_dv_context* dmp_dv_context_create();
+```
 Creates context for working with DV accelerator.
 
 **Return:** Non-NULL on success, NULL on error.
 
 It is thread-safe.
 
-### void dmp_dv_context_release(dmp_dv_context *ctx);
+### `dmp_dv_context_release`
+```CPP
+void dmp_dv_context_release(dmp_dv_context *ctx);
+```
 Releases context for working with DV accelerator (decreases reference counter).
 Should be called this when "ctx" is no longer needed.
 
-* **ctx** Context for working with DV accelerator, when NULL it is ignored.
+* **`ctx`** Context for working with DV accelerator, when NULL it is ignored.
 
 It is thread-safe.
 
