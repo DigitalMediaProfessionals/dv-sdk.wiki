@@ -97,6 +97,16 @@ void dmp_dv_mem_retain(dmp_dv_mem *mem);
 Retains allocated memory (increases reference counter). It is thread-safe.
 * `mem` Handle for the allocated memory, when NULL it is ignored.
 
+### `dmp_dv_mem_map`
+```CPP
+uint8_t *dmp_dv_mem_map(dmp_dv_mem *mem);
+```
+Maps previously allocated memory to the user address space.
+Retuned memory can be read or written, executable flag is not set. If the memory was already mapped, the same pointer will be returned. It is thread-safe only on different memory handles.
+* `mem` Handle to the allocated memory, when NULL the error is returned.
+
+Returns pointer to memory region in user address space or NULL on error.
+
 
 # Command lists
 
