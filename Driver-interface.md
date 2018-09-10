@@ -5,6 +5,7 @@
 ## Command lists
 
 ## General functions
+This section contains general information functions.
 
 ### const char* dmp_dv_get_version_string();
 Returns version string of the driver interface.
