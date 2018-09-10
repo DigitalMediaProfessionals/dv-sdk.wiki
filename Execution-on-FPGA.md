@@ -20,6 +20,6 @@ ls images/
 sudo ./CaffeGoogleNet
 ```
 NOTE: by default, running upplication under root (sudo) is required; to allow running application under different user the permissions of the following files must be adjusted accordingly:
-/dev/ion - for physically continuous memory allocation,
-/dev/dv_conv - for executing convolutional layers,
-/dev/dv_fc - for executing fully connected layers.
+* /dev/ion - for physically continuous memory allocation,
+* /dev/dv_conv - for executing convolutional layers,
+* /dev/dv_fc - for executing fully connected layers.
