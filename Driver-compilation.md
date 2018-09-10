@@ -10,4 +10,7 @@ $ make -j4
 ```
 
 To install the shared library and header files to system folders:
-* Execute `sudo make install`
+* Execute
+```
+$ sudo make install
+```
