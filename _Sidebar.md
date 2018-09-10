@@ -27,6 +27,7 @@
 
 ### Driver
 * [Introduction](Driver-interface-introduction)
+* [Compilation](Driver-compilation)
 * [Driver interface](Driver-interface)
 
 ### [Custom Layer](Custom-layer)
