@@ -10,7 +10,7 @@
 * [Environment setup](Environment-setup)
 * [SDK structure](SDK-structure)
 * [Network conversion](Network-conversion)
-* [Build application](Build-application)
+* [Build applications](Build-application)
 * [Execution on FPGA](Execution-on-FPGA)
 
 ### [Connecting FPGA to PC](Connecting-FPGA-PC)
