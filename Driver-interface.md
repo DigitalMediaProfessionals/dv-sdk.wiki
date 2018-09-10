@@ -298,6 +298,27 @@ Returns 0 on success, non-zero otherwise, known error codes:
 # Weights packing
 This section contains functions for packing layer weights (Convolutional/Fully Connected) to the hardware-specific layout.
 
+### `dmp_dv_pack_conv_weights`
+```CPP
+int dmp_dv_pack_conv_weights(
+    int n_channels, int kx, int ky, int n_kernels,
+    const uint16_t quant_map[256],
+    const void *weights, const uint16_t *bias,
+    uint8_t *packed_weights, size_t *packed_weights_size);
+```
+Packs convolution layer weights and biases into output array. It is thread-safe.
+* `n_channels` Number of input channels.
+* `kx` Kernel width.
+* `ky` Kernel height.
+* `n_kernels` Number of output channels.
+* `quant_map` Quantization table for weights (but not bias), 256 elements, can be NULL.
+* `weights` If `quant_map` is NULL, array of half precision floating point weights in NCHW format, else array of 1-byte indices.
+* `bias` Array of half precision floating point biases of size `n_kernels`.
+* `packed_weights` Output buffer for packed weights information (can be NULL if `packed_weights_size` is 0).
+* `packed_weights_size` On input, contains the size of the `packed_weights` buffer in bytes (can be 0, in such case it will be filled with the required buffer size), on output will contain the required buffer size.
+
+Returns 0 on success, non-zero otherwise.
+
 
 # General information functions
 This section contains general information functions.
