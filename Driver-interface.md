@@ -319,6 +319,30 @@ Packs convolution layer weights and biases into output array. It is thread-safe.
 
 Returns 0 on success, non-zero otherwise.
 
+### `dmp_dv_pack_fc_weights`
+```CPP
+int dmp_dv_pack_fc_weights(
+    int c_input, int h_input, int w_input,
+    int c_output, int h_output, int w_output,
+    const uint16_t quant_map[256],
+    const void *weights, const uint16_t *bias,
+    uint8_t *packed_weights, size_t *packed_weights_size);
+```
+Packs fully connected layer weights and biases into output array possibly rearranging them to match input and output shapes. The function packs weights in NCHW format to the DV input format WHC8 (n_channels / 8, width, height, 8 channels) with rearranging to produce output in DV format WHC8. It is thread-safe.
+* `c_input` Number of input channels.
+* `h_input` Input height (set to 1 for 1D input).
+* `w_input` Input width (set to 1 for 1D input).
+* `c_output` Number of output channels.
+* `h_output` Output height (set to 1 for 1D output).
+* `w_output` Output width (set to 1 for 1D output).
+* `quant_map` Quantization table for weights (but not bias), 256 elements, can be NULL.
+* `weights` If `quant_map` is NULL, array of half precision floating point weights in NCHW format (`N=output_size`), else array of 1-byte indices.
+* `bias` Array of half precision floating point biases of size `output_size=c_output*h_output*w_output`.
+* `packed_weights` Output buffer for packed weights information (can be NULL if `packed_weights_size` is 0).
+* `packed_weights_size` On input, contains the size of the `packed_weights` buffer in bytes (can be 0, in such case it will be filled with the required buffer size), on output will contain the required buffer size.
+
+Returns 0 on success, non-zero otherwise.
+
 
 # General information functions
 This section contains general information functions.
