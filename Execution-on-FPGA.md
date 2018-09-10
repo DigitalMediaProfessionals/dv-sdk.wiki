@@ -9,21 +9,17 @@ $ cd dv-sdk/application/bin
 ```
 $ ls
 ```
-
-
-### Below is from original manual, please edit it.
-The last step is to copy all the files to a SD card. One needs to copy the files from the `SDCard` folder
-(provided with the package) and all other files required to run the application:  
-1. Boot.bin (ZC706) or ghrd_10as066n2.core.rbf and ghrd_10as066n2.periph.rbf (Arria10): First
-level boot and bit image of DV700 core. **This file(s) must be placed at the root of the SD card**
-2. Program.bin: CONV module firmware that will be loaded when the application is executed
-3. CaffeGoogLeNet: The compiled application
-4. CaffeGoogLeNet_weights.bin: The packed network weights (output of the conversion tool)
-5. Other files related to application: the background image, the test images etc...
-6. Other files related to FPGA environment: kernels, bit image etc... and that should be placed at
-the root of the SD card, as Boot.bin.
-
-Using the SD card with all the above files, FGPA can be booted. After boot, simply go to the
-directory where the application is and run it. Typically, the SD card is accessible from the `/media/card` folder
-
-If a username/password is prompted after boot, use root/root to login.
+for CaffeGoogLeNet example CaffeGoogLeNet_weights.bin file must be present.
+4. Ensure that example images folder exists and contains some input images:
+```
+ls images/
+```
+5. Ensure that monitor is connected to the display port output of the board (example applications generate graphical output, so they fail to execute when no monitor is connected).
+6. Execute application:
+```
+sudo ./CaffeGoogleNet
+```
+NOTE: by default running upplication under root (sudo) is required; to allow running application under different user the permissions of the following files must be adjusted accordingly:
+/dev/ion - for physically continuous memory allocation,
+/dev/dv_conv - for executing convolutional layers,
+/dev/dv_fc - for executing fully connected layers.
