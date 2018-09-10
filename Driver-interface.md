@@ -21,10 +21,15 @@ void dmp_dv_context_release(dmp_dv_context *ctx);
 ```
 Releases context for working with DV accelerator (decreases reference counter).
 Should be called this when "ctx" is no longer needed.
+It is thread-safe.
 
 * **`ctx`** Context for working with DV accelerator, when NULL it is ignored.
 
+### `dmp_dv_context_retain`
+Retains context for working with DV accelerator (increases reference counter).
 It is thread-safe.
+
+* **`ctx`** Context for working with DV accelerator, when NULL it is ignored.
 
 # Memory management
 
