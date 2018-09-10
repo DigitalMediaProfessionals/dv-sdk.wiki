@@ -163,6 +163,22 @@ void dmp_dv_cmdlist_release(dmp_dv_cmdlist *cmdlist);
 Releases the command list (decreases reference counter). Should be called when `cmdlist` is no longer needed. It is thread-safe.
 * `cmdlist` Handle to command list, when NULL it is ignored.
 
+### `dmp_dv_cmdlist_retain`
+```CPP
+void dmp_dv_cmdlist_retain(dmp_dv_cmdlist *cmdlist);
+```
+Retains the command list (increases reference counter). It is thread-safe.
+* `cmdlist` Handle to command list, when NULL it is ignored.
+
+### `dmp_dv_cmdlist_commit`
+```CPP
+int dmp_dv_cmdlist_commit(dmp_dv_cmdlist *cmdlist);
+```
+Commits the command list, preparing device-specific structures for further execution. It is thread-safe only on different command lists.
+* `cmdlist` Handle to command list, when NULL the error is returned.
+
+Returns 0 on success, non-zero otherwise.
+
 
 # Weights packing
 This section contains functions for packing layer weights (Convolutional/Fully Connected) to the hardware-specific layout.
