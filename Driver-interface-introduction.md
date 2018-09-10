@@ -12,7 +12,7 @@ This chapter describes low-level User-space API for working with DV accelerator,
 3. Map memory to user virtual address space, see [dmp_dv_mem_map](Driver-interface#dmp_dv_mem_map).
 4. Fill weights:
     * Call [dmp_dv_mem_sync_start](Driver-interface#dmp_dv_mem_sync_start)
-    * Fill weights buffer with packed weights (pack them in advance with the [tool](Tool-procedures) or in runtime using [Driver API](Driver-interface#weights-packing))
+    * Fill weights buffer with packed weights (pack them in advance with the [tool](Tool-procedures) or at runtime using [Driver API](Driver-interface#weights-packing))
     * Call [dmp_dv_mem_sync_end](Driver-interface#dmp_dv_mem_sync_end).
 5. Optionally unmap weights buffer from user virtual address space, see [dmp_dv_mem_unmap](Driver-interface#dmp_dv_mem_unmap).
 6. Create command list, see [dmp_dv_cmdlist_create](Driver-interface#dmp_dv_cmdlist_create).
