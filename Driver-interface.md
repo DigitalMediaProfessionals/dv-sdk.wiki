@@ -69,6 +69,18 @@ Returns 0 on success, non-zero otherwise.
 
 
 # Memory management
+This section contains functions for allocating and working with memory accessible to the device.
+`dmp_dv_mem*` is the data type for memory allocation.
+
+### `dmp_dv_mem_alloc`
+```CPP
+dmp_dv_mem* dmp_dv_mem_alloc(dmp_dv_context *ctx, size_t size);
+```
+Allocates physically continuous chunk of memory accessible to the device. Memory is allocated using ION with CMA and is not yet mapped to user or kernel address space. It is thread-safe.
+* `ctx` Context for working with DV accelerator, when NULL the error is returned.
+* `size` Memory size in bytes.
+
+Returns handle for the allocated memory or NULL on error.
 
 
 # Command lists
