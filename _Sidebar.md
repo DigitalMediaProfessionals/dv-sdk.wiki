@@ -26,7 +26,7 @@
 * [Network input layout](Network-input-layout)
 
 ### Driver
-* [Driver interface](Driver-interface-introduction)
+* [Introduction](Driver-interface-introduction)
 * [Driver interface](Driver-interface)
 
 ### [Custom Layer](Custom-layer)
