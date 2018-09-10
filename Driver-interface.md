@@ -153,7 +153,15 @@ dmp_dv_cmdlist *dmp_dv_cmdlist_create(dmp_dv_context *ctx);
 ```
 Creates command list. It is thread-safe.
 * `ctx` Context for working with DV accelerator, when NULL the error is returned.
+
 Returns handle to command list or NULL on error.
+
+### `dmp_dv_cmdlist_release`
+```CPP
+void dmp_dv_cmdlist_release(dmp_dv_cmdlist *cmdlist);
+```
+Releases the command list (decreases reference counter). Should be called when `cmdlist` is no longer needed. It is thread-safe.
+* `cmdlist` Handle to command list, when NULL it is ignored.
 
 
 # Weights packing
