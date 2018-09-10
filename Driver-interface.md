@@ -2,11 +2,7 @@ Complete list of functions and structures can be found in `dmp_dv.h` and `dmp_dv
 
 # Context
 To work with the device context must be created first.
-
-```CPP
-dmp_dv_context*
-```
-is the data type for working with the context.
+`dmp_dv_context*` is the data type for working with the context.
 
 ### `dmp_dv_context_create`
 ```CPP
@@ -25,7 +21,7 @@ Releases context for working with DV accelerator (decreases reference counter).
 Should be called this when "ctx" is no longer needed.
 It is thread-safe.
 
-* **`ctx`** Context for working with DV accelerator, when NULL it is ignored.
+* `ctx` Context for working with DV accelerator, when NULL it is ignored.
 
 ### `dmp_dv_context_retain`
 ```CPP
@@ -33,8 +29,7 @@ void dmp_dv_context_retain(dmp_dv_context *ctx);
 ```
 Retains context for working with DV accelerator (increases reference counter).
 It is thread-safe.
-
-* **`ctx`** Context for working with DV accelerator, when NULL it is ignored.
+* `ctx` Context for working with DV accelerator, when NULL it is ignored.
 
 ### `dmp_dv_context_get_info_string`
 ```CPP
@@ -42,6 +37,16 @@ const char *dmp_dv_context_get_info_string(dmp_dv_context* ctx);
 ```
 Returns information about context as human-readable string.
 It is thread-safe.
+
+### dmp_dv_context_get_info
+```CPP
+int dmp_dv_context_get_info(dmp_dv_context* ctx, dmp_dv_info *info);
+```
+Fills structure with information about the context. On return, the version field will be set to maximum supported version less or equal to the requested, the fields of the corresponding structure will be set only if the size is enough. It is thread-safe.
+* `ctx` Context for working with DV accelerator, when NULL it is ignored.
+* `info` Structure to be filled, fields size and version must be set.
+
+Returns 0 on success, non-zero otherwise.
 
 
 # Memory management
