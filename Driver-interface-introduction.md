@@ -24,7 +24,7 @@
 11. Wait for the command list completion, see [dmp_dv_cmdlist_wait](Driver-interface#dmp_dv_cmdlist_wait).
 12. Read output:
     * Call [dmp_dv_mem_sync_start](Driver-interface#dmp_dv_mem_sync_start)
-    * Examine an output
+    * Examine an output (will be in WHC8 format)
     * Call [dmp_dv_mem_sync_end](Driver-interface#dmp_dv_mem_sync_end).
 13. Process next input if needed: step 9.
 14. Release command list, see [dmp_dv_cmdlist_release](Driver-interface#dmp_dv_cmdlist_release).
