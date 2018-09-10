@@ -107,6 +107,13 @@ Retuned memory can be read or written, executable flag is not set. If the memory
 
 Returns pointer to memory region in user address space or NULL on error.
 
+### `dmp_dv_mem_unmap`
+```CPP
+void dmp_dv_mem_unmap(dmp_dv_mem *mem);
+```
+Unmaps previously allocated and mapped memory from the user address space. Function can be called repeatedly. `dmp_dv_mem_sync_end()` will be called automatically before unmapping. It is thread-safe only on different memory handles.
+* `mem` Handle to the allocated memory, when NULL the error is returned.
+
 
 # Command lists
 
