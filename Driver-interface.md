@@ -30,7 +30,9 @@ It is thread-safe.
 
 ## Command lists
 
-## General functions
+## Weights packing
+
+## General information functions
 This section contains general information functions.
 
 ### `dmp_dv_get_version_string`
