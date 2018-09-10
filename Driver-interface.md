@@ -1,4 +1,4 @@
-Complete list of functions can be found in dmp_dv.h
+Complete list of functions and structures can be found in `dmp_dv.h` and `dmp_dv_cmdraw_v0.h`
 
 # Context
 To work with the device context must be created first.
