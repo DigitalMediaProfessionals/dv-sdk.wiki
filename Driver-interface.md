@@ -145,11 +145,19 @@ Returns size in bytes (can be greater than requested in `dmp_dv_mem_alloc()`) or
 
 
 # Command lists
-Command list contains several commands for execution, e.g. chain of convolution operations. It packs the commands in the hardware-specific ready for execution format allowing low-delay execution of multiple operations at once.
+Command list contains several commands for execution, e.g. chain of convolution operations. It packs the commands in the hardware-specific ready for execution format allowing low-delay execution of multiple operations at once. `dmp_dv_cmdlist*` is the data type for command list.
+
+### `dmp_dv_cmdlist_create`
+```CPP
+dmp_dv_cmdlist *dmp_dv_cmdlist_create(dmp_dv_context *ctx);
+```
+Creates command list. It is thread-safe.
+* `ctx` Context for working with DV accelerator, when NULL the error is returned.
+Returns handle to command list or NULL on error.
 
 
 # Weights packing
-This section contains functions for packing layer weights (Convolutional/Fully Connected) to the hardware specific layout.
+This section contains functions for packing layer weights (Convolutional/Fully Connected) to the hardware-specific layout.
 
 
 # General information functions
