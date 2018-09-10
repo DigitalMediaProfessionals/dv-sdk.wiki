@@ -288,7 +288,7 @@ int dmp_dv_cmdlist_add_raw(dmp_dv_cmdlist *cmdlist, dmp_dv_cmdraw *cmd);
 ```
 Adds raw command to the command list. It is thread-safe only on different command lists.
 * `cmdlist` Handle to command list, when NULL the error is returned.
-* `cmd` Raw command for execution, see dmp_dv_cmdraw_v0.h for the description of command version 0.
+* `cmd` Raw command for execution, see `dmp_dv_cmdraw_v0.h` for the description of command version 0.
 
 Returns 0 on success, non-zero otherwise, known error codes:
 * `EINVAL` Invalid argument such as structure size
