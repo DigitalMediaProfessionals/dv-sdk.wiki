@@ -179,6 +179,15 @@ Commits the command list, preparing device-specific structures for further execu
 
 Returns 0 on success, non-zero otherwise.
 
+### `dmp_dv_cmdlist_exec`
+```CPP
+int64_t dmp_dv_cmdlist_exec(dmp_dv_cmdlist *cmdlist);
+```
+Schedules command list for execution. Each context is associated with a single execution queue. It is thread-safe.
+* `cmdlist` Handle to command list, when NULL the error is returned.
+
+Returns `exec_id >= 0` for this execution on success, `< 0` on error.
+
 
 # Weights packing
 This section contains functions for packing layer weights (Convolutional/Fully Connected) to the hardware-specific layout.
