@@ -4,13 +4,13 @@ To compile the shared library for User-Space Driver:
 ```
 $ cd ~/dv-sdk/dv-user-driver
 ```
-3. Execute `make`
+3. Execute:
 ```
 $ make -j4
 ```
 
 To install the shared library and header files to system folders:
-* Execute
+* Execute:
 ```
 $ sudo make install
 ```
