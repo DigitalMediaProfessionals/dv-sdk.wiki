@@ -18,7 +18,7 @@ Returns Non-NULL on success, NULL on error.
 void dmp_dv_context_release(dmp_dv_context *ctx);
 ```
 Releases context for working with DV accelerator (decreases reference counter).
-Should be called this when "ctx" is no longer needed.
+Should be called this when `ctx` is no longer needed.
 It is thread-safe.
 
 * `ctx` Context for working with DV accelerator, when NULL it is ignored.
@@ -81,6 +81,22 @@ Allocates physically continuous chunk of memory accessible to the device. Memory
 * `size` Memory size in bytes.
 
 Returns handle for the allocated memory or NULL on error.
+
+### `dmp_dv_mem_release`
+```CPP
+void dmp_dv_mem_release(dmp_dv_mem *mem);
+```
+Releases allocated memory (decreses reference counter). Should be called when `mem` is no longer needed.      
+`dmp_dv_mem_unmap()` will be called automatically before the memory is returned to the system.
+It is thread-safe.
+* `mem` Handle for the allocated memory, when NULL it is ignored.
+
+### `dmp_dv_mem_retain`
+```CPP
+void dmp_dv_mem_retain(dmp_dv_mem *mem);
+```
+Retains allocated memory (increases reference counter). It is thread-safe.
+* `mem` Handle for the allocated memory, when NULL it is ignored.
 
 
 # Command lists
