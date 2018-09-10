@@ -188,6 +188,16 @@ Schedules command list for execution. Each context is associated with a single e
 
 Returns `exec_id >= 0` for this execution on success, `< 0` on error.
 
+### `dmp_dv_cmdlist_wait`
+```CPP
+int dmp_dv_cmdlist_wait(dmp_dv_cmdlist *cmdlist, int64_t exec_id);
+```
+Waits for the specific scheduled command to be completed. It is thread-safe.
+* `cmdlist` Handle to command list, when NULL the error is returned.
+* `exec_id` Id of the scheduled command to wait for completion.
+
+Returns 0 on success, non-zero otherwise.
+
 
 # Weights packing
 This section contains functions for packing layer weights (Convolutional/Fully Connected) to the hardware-specific layout.
