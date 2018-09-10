@@ -10,6 +10,7 @@ $ cd ~/dv-sdk/application/bin
 $ ls
 ```
 for CaffeGoogLeNet example CaffeGoogLeNet_weights.bin file must be present.
+
 4. Ensure that example images folder exists and contains some input images:
 ```
 ls images/
