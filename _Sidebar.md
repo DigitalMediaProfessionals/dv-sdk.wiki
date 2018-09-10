@@ -1,7 +1,7 @@
 # [Home](Home)
 ## [Quick Start](Quick-Start)
 
-## Frequently Asked Questions
+## FAQ
 * [Hardware related questions](Hardware-related-questions)
 * [SDK related questions](SDK-related-questions)
 
