@@ -1,10 +1,7 @@
 ## Environment Setup
 
 ### Python
-First, One needs to install Python with version >= 3.6 to run the CNN model conversion tool.  
-And the following modules are also needed: `numpy`, `protobuf`, `h5py` and `opencv-python`.  
-One can install these modules by the following command:  
-```python -m pip install numpy protobuf h5py opencv-python```
+The conversion tool is written as Python script, so one needs Python runtime to run them. For convenience, the Python runtime and required modules are pre-installed on the distributed SD card images.
 
 ### Build tools
 The distributed SD card images contains GCC, so one can build drivers and applications directly on the board.
