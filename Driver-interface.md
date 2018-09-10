@@ -121,9 +121,27 @@ int dmp_dv_mem_sync_start(dmp_dv_mem *mem, int rd, int wr);
 Starts Device <-> CPU synchronization of the memory buffer. When called multiple times with the same or less flags rd | wr, the function does nothing. It is thread-safe only on different memory handles.
 * `mem` Handle to the allocated memory, when NULL the error is returned.
 * `rd` If non-zero, the Device -> CPU synchronization will occur before this function returns.
-* `wr` If non-zero, the CPU -> Device synchronization will occur on dmp_dv_mem_sync_end().
+* `wr` If non-zero, the CPU -> Device synchronization will occur on `dmp_dv_mem_sync_end()`.
 
 Returns 0 on success, non-zero otherwise.
+
+### `dmp_dv_mem_sync_end`
+```CPP
+int dmp_dv_mem_sync_end(dmp_dv_mem *mem);
+```
+Finishes the last started Device <-> CPU synchronization. When calling second time before next call to `dmp_dv_mem_sync_start()`, the function does nothing. It is thread-safe only on different memory handles.
+* `mem` Handle to the allocated memory, when NULL the error is returned.
+
+Returns 0 on success, non-zero otherwise.
+
+### `dmp_dv_mem_get_size`
+```CPP
+size_t dmp_dv_mem_get_size(dmp_dv_mem *mem);
+```
+Returns allocated size in bytes for the provided memory handle. It is thread-safe.
+* `mem` Handle to the allocated memory, when NULL the function will return 0.
+
+Returns size in bytes (can be greater than requested in `dmp_dv_mem_alloc()`) or 0 if `mem` is NULL.
 
 
 # Command lists
