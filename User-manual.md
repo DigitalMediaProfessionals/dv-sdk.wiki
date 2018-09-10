@@ -7,8 +7,6 @@
 * [Build application](Build-application)
 * [Execution on FPGA](Execution-on-FPGA)
 
-## [Connecting FPGA to PC](Connecting-FPGA-PC)
-
 ## Network Convertor
 * [DV core architecture](Core-architecture)
 * [Tool procedures](Tool-procedures)
@@ -29,4 +27,8 @@
 * [Custom layer definition script](Custom-layer-definition-script)
 * [Runtime custom layer implementation](Runtime-custom-layer-implementation)
 
-## [Known Limitations](Known-limitations)
+## Appendix
+* [Known Limitations](Known-limitations)
+* [Connecting FPGA to PC](Connecting-FPGA-PC)
+* [Board specific instructions](Board-specific-instructions)
+
