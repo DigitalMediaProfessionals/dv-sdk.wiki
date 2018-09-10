@@ -1,3 +1,5 @@
+This chapter describes low-level User-space API for working with DV accelerator, for high level API for inference of neural networks trained using Caffe or Keras see the [Tool](Tool-procedures).
+
 ### User-space driver API provides:
 * Functions for interaction with the kernel module which issues hardware-specific commands to the device
 * Functions for allocating memory accessible to the device
