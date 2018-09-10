@@ -114,6 +114,17 @@ void dmp_dv_mem_unmap(dmp_dv_mem *mem);
 Unmaps previously allocated and mapped memory from the user address space. Function can be called repeatedly. `dmp_dv_mem_sync_end()` will be called automatically before unmapping. It is thread-safe only on different memory handles.
 * `mem` Handle to the allocated memory, when NULL the error is returned.
 
+### `dmp_dv_mem_sync_start`
+```CPP
+int dmp_dv_mem_sync_start(dmp_dv_mem *mem, int rd, int wr);
+```
+Starts Device <-> CPU synchronization of the memory buffer. When called multiple times with the same or less flags rd | wr, the function does nothing. It is thread-safe only on different memory handles.
+* `mem` Handle to the allocated memory, when NULL the error is returned.
+* `rd` If non-zero, the Device -> CPU synchronization will occur before this function returns.
+* `wr` If non-zero, the CPU -> Device synchronization will occur on dmp_dv_mem_sync_end().
+
+Returns 0 on success, non-zero otherwise.
+
 
 # Command lists
 
