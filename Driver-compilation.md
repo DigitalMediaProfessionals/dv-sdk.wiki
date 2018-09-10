@@ -8,8 +8,7 @@ $ cd ~/dv-sdk/dv-user-driver
 ```
 $ make -j4
 ```
-
-To install the shared library and header files to system folders:
+4. Install the shared library and header files to system folders:
 ```
 $ sudo make install
 ```
