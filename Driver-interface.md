@@ -3,17 +3,17 @@ To work with the device context must be created first.
 
 ```CPP
 dmp_dv_context*
-``` is the data type for working with the context.
+```
+is the data type for working with the context.
 
 ### `dmp_dv_context_create`
 ```CPP
 dmp_dv_context* dmp_dv_context_create();
 ```
 Creates context for working with DV accelerator.
-
-**Return:** Non-NULL on success, NULL on error.
-
 It is thread-safe.
+
+Returns Non-NULL on success, NULL on error.
 
 ### `dmp_dv_context_release`
 ```CPP
@@ -33,14 +33,18 @@ It is thread-safe.
 ## General functions
 This section contains general information functions.
 
-### const char* dmp_dv_get_version_string();
+### `dmp_dv_get_version_string`
+```CPP
+const char* dmp_dv_get_version_string();
+```
 Returns version string of the driver interface.
-
-Starts with MAJOR.MINOR.SUB for example "0.1.0 Initial release".
-
 It is thread-safe.
 
-### const char* dmp_dv_get_last_error_message();
-Returns last error message.
+The returned string starts with MAJOR.MINOR.SUB for example "0.1.0 Initial release".
 
+### `dmp_dv_get_last_error_message`
+```CPP
+const char* dmp_dv_get_last_error_message();
+```
+Returns last error message.
 It might return garbage if several functions will fail from multiple threads simultaneously during this function call.
