@@ -1,10 +1,10 @@
 ## Environment Setup
 
 ### Python
-The conversion tool is written as Python script, so one needs Python runtime to run them. For convenience, the Python runtime and required modules are pre-installed on the distributed SD card images.
+The conversion tool is written as Python script, so one needs to install Python run-time to run them. For convenience, the Python run-time and required modules are pre-installed on the distributed SD card images.
 
 ### Build tools
-The distributed SD card images contains GCC, so one can build drivers and applications directly on the board.
+The distributed SD card images already contains GCC tool chain, so one can build drivers and applications directly on the board.
 
 ## Board setup
 See [board specific instructions](Board-specific-instructions) for instructions to setup the FPGA board.
@@ -15,7 +15,7 @@ Open a terminal and connect to the FPGA board. One way to connect to it is descr
 After the FPGA board is turned on, The default username and password to login to the system is `ubuntu`:`ubuntu`.
 
 ## DV SDK folder
-In the distributed SD card images, the DV SDK folder named `dv-sdk` is already there under the home directory.
+In the distributed SD card images, the DV SDK folder named `dv-sdk` is already there under the home folder.
 The DV SDK sturcture is describe in [this page](SDK-structure).
 The following steps will assume one is currently in the home folder.
 
@@ -27,7 +27,7 @@ $ cd dv-sdk
 $ make
 ```
 To make them individually, run `make` in their corresponding sub-folders.  
-For example, to make applications:
+For example, to build sample applications:
 ```console
 $ cd dv-sdk/application
 $ make
