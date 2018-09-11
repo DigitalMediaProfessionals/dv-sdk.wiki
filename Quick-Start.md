@@ -12,7 +12,7 @@ See [board specific instructions](Board-specific-instructions) for instructions 
 ## Connect to the FPGA
 Open a terminal and connect to the FPGA board. One way to connect to it is described in [Connecting FPGA to PC](Connecting-FPGA-PC) page.
 
-After the FPGA board is turned on, a username/password is required to login to the system. The default username and password is ubuntu:ubuntu.
+After the FPGA board is turned on, a username/password is required to login to the system. The default username and password is `ubuntu`:`ubuntu`.
 
 ## DV SDK folder
 In the distributed SD card images, the DV SDK folder named `dv-sdk` is already there under the home directory.
