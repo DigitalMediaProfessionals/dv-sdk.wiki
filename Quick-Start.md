@@ -21,12 +21,12 @@ The following steps will assume one is currently in the home folder.
 
 ## Build
 
-Just type `make` in the SDK root folder will compile the driver, the utility library and all demo applications in the SDK.
+Just type `make` in the SDK root folder will build the driver, the utility library and all demo applications in the SDK.
 ```console
 $ cd dv-sdk
 $ make
 ```
-To make them individually, run `make` in their corresponding sub-folders.  
+To build them individually, run `make` in their corresponding sub-folders.  
 For example, to build sample applications:
 ```console
 $ cd dv-sdk/application
