@@ -11,4 +11,4 @@ $ python -m pip install numpy protobuf h5py opencv-python
 To compile the sample applications for the FPGA, one can use the Ubuntu environment loaded on the SD card.  
 
 ## Ubuntu login username and password
-The default Ubuntu username and password is ubuntu:ubuntu.
+The default Ubuntu username and password is `ubuntu`:`ubuntu`.
