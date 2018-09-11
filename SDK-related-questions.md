@@ -1,5 +1,5 @@
 # FAQ lists
-1. [How to login to the system?](#how-to-login-to-the-system-usernamepassword)
+1. [How to login to the system (username/password)?](#how-to-login-to-the-system-usernamepassword)
 2. [Can I cross compile the drivers and applications on my host PC?](#can-i-cross-compile-the-drivers-and-applications-on-my-host-pc)
 
 ## How to login to the system (username/password)?
