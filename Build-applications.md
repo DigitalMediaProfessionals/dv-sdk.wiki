@@ -29,4 +29,4 @@ scp ubuntu@board:/usr/lib/libdmpdv.so dv-sdk/dv-user-driver/
 $ cd dv-sdk/application
 $ make
 ```
-NOTE: Depending on the cross-compiler, additional steps might be needed, such as copying cross-compiler runtime libraries to the board, or use static linking. Common compiling option can be changed in dv-sdk/env.mk.
+NOTE: Depending on the cross-compiler, additional steps might be needed, such as copying cross-compiler runtime libraries to the board, or use static linking. Common compiling option can be changed in [dv-sdk/env.mk](https://github.com/DigitalMediaProfessionals/dv-sdk/blob/master/env.mk).
