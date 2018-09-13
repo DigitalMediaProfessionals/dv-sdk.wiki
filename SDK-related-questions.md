@@ -6,4 +6,5 @@
 Ans: The default user account ans password is `ubuntu`:`ubuntu`. 
 
 ## Can I cross compile the drivers and applications on my host PC?
-Ans: DMP has not tried cross compile yet, so not sure about it.
+Ans: It is possible, please see [this section](https://Build-applications#cross-compiling) for detail.  
+**NOTE: DMP does not support build with cross compile tools.**
