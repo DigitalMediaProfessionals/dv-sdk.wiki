@@ -5,7 +5,7 @@ The tool executes the network in Keras, and provides sub-layer outputs to match 
 
 Debugging Tool Installation
 
-The debugging tool is available at the debug_tool a branch of the network conversion tool. [It is available here](https://github.com/DigitalMediaProfessionals/tool/tree/debug_tool).
+The debugging tool is available at the debug_tool branch of the network conversion tool. [It is available here](https://github.com/DigitalMediaProfessionals/tool/tree/debug_tool).
 
 The debugging tool requires additional components on top of the conversion tool. 
 These are:
@@ -29,8 +29,39 @@ example
 $dv-sdk> python debug_tool/debug_tool.py application/model/keras_mobilenet.ini –-debug 1 –-input_file image.jpg –-r_offs -127.5 –-g_offs -127.5 –-b_offs -127.5 –-scale 0.0078431
 ```
 
-This will convert the network to FPGA and output as usual. In addition, a folder will be created inside the debug folder. This contains:
+This will convert the network to FPGA and output as usual. In addition, a network debug folder will be created inside the debug folder. This contains:
 * **keras_networks/** : Folder containing Keras models corresponding to each FPGA node/sub-layer
 * **keras_outputs/**  : Folder containing Numpy outputs of each Keras sub-model
-* **keras_outputs_float16/**  : Folder containing Numpy outputs of each Keras sub-model
+* **keras_outputs_float16/**  : Folder containing Numpy outputs of each Keras sub-model, converted to float16 between layers. 
+* **PLACE_FPGA_DUMPS_HERE/**  : Empty folder for FPGA dump files.
+* _debug_img_original.jpg_  : Copy of the original test image file.
+* _input_image_processed.jpg_  : Copy of the processed image file used for testing (after RGB offset, scaling)
+* _input.npy_  : Numpy array of the processed image. This is the raw input to the Keras model.
+* _pose_network_complete_map.json_  : This maps the inputs and outputs of each layer. Required for later debugging steps.
+* _pose_network_complete_model.png_  : Image of the network structure, showing all layers, their dimensions, and connections. Note that this is based on the original Keras model, and may show additional sub-layers compared to the output files. This is due to how some layers are grouped by the FPGA structure. 
+* _pose_network_complete_original_model.h5_  : Copy of the original Keras model file.
 
+## Run FPGA network
+The network should be run on the FPGA as usual, with the program set to dump layer outputs. The test image used in the previous step should be run on the FPGA. 
+The layer dump files should then be copied to the network debug FPGA dump folder.
+
+## Run FPGA Data on each Keras layer (optional)
+It is possible to pass each layer of FPGA data to the next layer of Keras models. This allows creation of another set of output data that minimises potential error accumulation. 
+
+This can be created with the following command (with mobilenet as an example):
+
+```console
+$dv-sdk> python debug_tool_run_debug_layers.py debug/mobilenet
+```
+
+## Visualisation
+Visualisation is possible using Bokeh, which creates a server to access and present available data.
+
+```console
+$dv-sdk> bokeh serve tool/layer_check/visualisation --show --args debug/mobilenet
+```
+This will launch a web page showing the network data. Navigation through each layer is possible with the Layer drop-down menu. Datasets can be selected with the Dataset menus
+The View menu allows display of:
+* Data1/Data2 : Raw data of only one dataset. Colour scale is variable with input data
+* Difference : Dataset 1 - Dataset 2. This is raw pointwise subtraction, colour scales with input data
+* Normalised Difference : (Data1 - Data2) / (abs(Data1) + abs(Data2)). Pointwise difference divided by the sum of absolutes. This is a scale from -1 to +1. Ideal result is 0. Extreme values occur when only one value is 0, or one value is much larger than the other.
