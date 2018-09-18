@@ -41,9 +41,20 @@ This will convert the network to FPGA and output as usual. In addition, a networ
 * _pose_network_complete_model.png_  : Image of the network structure, showing all layers, their dimensions, and connections. Note that this is based on the original Keras model, and may show additional sub-layers compared to the output files. This is due to how some layers are grouped by the FPGA structure. 
 * _pose_network_complete_original_model.h5_  : Copy of the original Keras model file.
 
-## Run FPGA network
+## Run FPGA network and dump layer outputs
 The network should be run on the FPGA as usual, with the program set to dump layer outputs. The test image used in the previous step should be run on the FPGA. 
-The layer dump files should then be copied to the network debug FPGA dump folder.
+
+To dump FPGA layers, add network.WantLayerOutputs() after network.Verbose(0) in the network software. 
+```c++
+  network.Verbose(0);
+  const bool dump_outputs = true;
+  if (dump_outputs) {
+    network.WantLayerOutputs();
+  }
+
+```
+
+The layer dump files will be generated on the FPGA and should then be copied to the network debug FPGA dump folder.
 
 ## Run FPGA Data on each Keras layer (optional)
 It is possible to pass each layer of FPGA data to the next layer of Keras models. This allows creation of another set of output data that minimises potential error accumulation. 
