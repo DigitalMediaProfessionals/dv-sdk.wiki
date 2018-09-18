@@ -71,8 +71,8 @@ Visualisation is possible using Bokeh, which creates a server to access and pres
 ```console
 $dv-sdk> bokeh serve tool/layer_check/visualisation --show --args debug/mobilenet
 ```
-This will launch a web page showing the network data. Navigation through each layer is possible with the Layer drop-down menu. Datasets can be selected with the Dataset menus
+This will launch a web page showing the network data. Navigation through each layer is possible with the Layer drop-down menu. Datasets can be selected with the Dataset menus. All channels are displayed as a single image. Each channel has a border with the maximum value within that channel. 
 The View menu allows display of:
-* Data1/Data2 : Raw data of only one dataset. Colour scale is variable with input data
-* Difference : Dataset 1 - Dataset 2. This is raw pointwise subtraction, colour scales with input data
+* Data1/Data2 : Raw data of only one dataset. Colour scale of complete image is variable with input data. Max/Min values are taken from the ENTIRE dataset
+* Difference : Dataset 1 - Dataset 2. This is raw pointwise subtraction. Colour scale of complete image is variable with input data. Max/Min values are taken from the ENTIRE dataset
 * Normalised Difference : (Data1 - Data2) / (abs(Data1) + abs(Data2)). Pointwise difference divided by the sum of absolutes. This is a scale from -1 to +1. Ideal result is 0. Extreme values occur when only one value is 0, or one value is much larger than the other.
