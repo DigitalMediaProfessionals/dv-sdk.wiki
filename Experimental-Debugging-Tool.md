@@ -26,7 +26,7 @@ The debugging tool is used by running the conversion tool with additional comman
 example
 
 ```console
-$dv-sdk> python debug_tool/debug_tool.py application/model/keras_mobilenet.ini –-debug 1 –-input_file image.jpg –-r_offs -127.5 –-g_offs -127.5 –-b_offs -127.5 –-scale 0.0078431
+$dv-sdk> python tool/convertor.py application/model/keras_mobilenet.ini –-debug 1 –-input_file image.jpg –-r_offs -127.5 –-g_offs -127.5 –-b_offs -127.5 –-scale 0.0078431
 ```
 
 This will convert the network to FPGA and output as usual. In addition, a network debug folder will be created inside the debug folder. This contains:
