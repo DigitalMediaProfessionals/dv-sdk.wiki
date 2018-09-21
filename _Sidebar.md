@@ -40,5 +40,7 @@
 * [Connecting FPGA to PC](Connecting-FPGA-PC)
 * [Board specific instructions](Board-specific-instructions)
 
+## [Tool Internals](Tool-Internals)
+
 ## Contribute
 * [Commit Rules](Commit-rules)
