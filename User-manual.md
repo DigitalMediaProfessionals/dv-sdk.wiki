@@ -4,7 +4,7 @@
 * [Environment setup](Environment-setup)
 * [SDK structure](SDK-structure)
 * [Network conversion](Network-conversion)
-* [Build application](Build-application)
+* [Build applications](Build-applications)
 * [Execution on FPGA](Execution-on-FPGA)
 
 ## Network Convertor
