@@ -23,7 +23,7 @@
 ### Converted Network Usage
 * [Layer data structure](Layer-data-structure)
 * [Network class interface](Network-class-interface)
-* [Network input layout](Network-input-layout)
+* [Network input output layout](Network-input-output-layout)
 
 ### Driver
 * [Introduction](Driver-interface-introduction)
