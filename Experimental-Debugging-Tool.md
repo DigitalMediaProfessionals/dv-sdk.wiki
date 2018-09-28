@@ -78,9 +78,9 @@ The View menu allows display of:
 * Activation Difference : (Data1 - Data2) / (abs(Data1) + abs(Data2)). Pointwise difference divided by the sum of absolutes. This is a scale from -1 to +1. Ideal result is 0. Extreme values occur when only one value is 0. Close to extreme values occur when values are similar but have opposite signs. This can be used to highlight ReLU activation differences. 
 * Difference - Limited ColorRange : This displays the difference (Data1 - Data2) with the color scale constrained to 1 standard deviation of Data1 (+std/2 to -std/2). This prevents extreme values from skewing the color range, and creates a color range that is related to the original dataset. This may help to identify irregularities.
 
-Multiple Channel Visualisation
-![Visualisation](/img/visualisation_example.png)
-_An example of the visualisation screen. _
+### Multiple Channel Visualisation
+![Visualisation](https://raw.githubusercontent.com/wiki/DigitalMediaProfessionals/dv-sdk/img/visualisation_example.png)
+_A multi channel visualisation._
 
 * 1-16: These are the first 16 channels of this example. Channels are arranged in 8 columns, from top to bottom. Each channel has a border with value equal to the maximum of that channel
 * A: Layers, View options, and Datasets can be selected from the top menus. 
@@ -89,8 +89,9 @@ _An example of the visualisation screen. _
 * D: When the Hover tool is selected, the value at each pixel is shown.
 
 
-1D Output Visualisation]
-
+### 1D Output Vis]ualisation
+![Visualisation](https://raw.githubusercontent.com/wiki/DigitalMediaProfessionals/dv-sdk/img/visualisation1d_example.png)
+_1D visualisation view._
 
 Data is displayed as a line graph for 1D data (eg softmax output). All datasets are overlaid on each other. 
 * A: When the Hover tool is selected, the value at each data point can be found.
