@@ -21,9 +21,9 @@ graphviz_path = C:/graphviz-2.38/release/bin ;	Path to graphwiz executable for g
 | Field | Description |
 |:----- |:----------- |
 | origin | Specify from which API the network was exported (Caffe or Keras). |
-| name | Name of the network (if needed, can be different from the names defined in the json/prototxt file). |
-| definition | File name containing the network definition, may be a json or a prototxt file. |
-| data | File name containing the network weights. Can be omitted for Keras networks since it put network definition and weights in the same file. |
+| name | Name of the network (if needed, can be different from the names defined in the hdf5/prototxt file). |
+| definition | File name containing the network definition, may be a hdf5 or a prototxt file. |
+| data | File name containing the network weights. For Caffe networks can be .caffemodel or .protobuf files. Can be omitted for Keras networks since it put network definition and weights in the same file. |
 | custom_layer | If provided, refers to a Python script that provides definition of customlayers for the tool to parse. See [Custom Layer](Export-custom-layer-parameters) for details about how to support custom layers. |
 | width_override | If both width_override and height_override are provided, will override the input dimension setting of the network. |
 | height_override | See above. |
