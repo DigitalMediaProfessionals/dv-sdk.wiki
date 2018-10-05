@@ -9,6 +9,9 @@ The distributed SD card images already contains GCC tool chain, so one can build
 ## Board setup
 See [board specific instructions](Board-specific-instructions) for instructions to setup the FPGA board.
 
+## Create Boot-able SD Card
+See [create boot-able SD card](Create-boot-able-SD-card) for instructions to create SD card to boot the FPGA.
+
 ## Connect to the FPGA
 Open a terminal and connect to the FPGA board. One way to connect to it is described in [Connecting FPGA to PC](Connecting-FPGA-PC) page.
 
