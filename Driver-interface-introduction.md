@@ -32,3 +32,9 @@ This chapter describes low-level User-space API for working with DV accelerator,
 14. Release command list, see [dmp_dv_cmdlist_release](Driver-interface#dmp_dv_cmdlist_release).
 15. Release allocated memory, see [dmp_dv_mem_release](Driver-interface#dmp_dv_mem_release).
 16. Release context, see [dmp_dv_context_release](Driver-interface#dmp_dv_context_release).
+
+### Compiling applications:
+1. `#include <dmpdv.h>`
+2. Link with:
+   * if using C++: `-ldmpdv`
+   * if using C: `-ldmpdv -lstdc++`
