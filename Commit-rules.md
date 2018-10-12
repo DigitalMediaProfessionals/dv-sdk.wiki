@@ -6,7 +6,7 @@ When you start developing, first check out a new branch to work:
 
 Please test your code before you commit.
 
-`dv-user-driver` headers must be plain C99 compatible, functions and structures should be prefixed with `dmp_dv_`, constants with `DMP_DV_`. Subject of the function should follow prefix, for example `dmp_dv_mem_get_size` is better than `dmp_dv_get_mem_size`.
+`dv-user-driver` API headers must be plain C99 compatible, functions and structures should be prefixed with `dmp_dv_`, constants with `DMP_DV_`. Subject of the function should follow prefix, for example `dmp_dv_mem_get_size` is better than `dmp_dv_get_mem_size`.
 
 `dv-user-driver` source code and C++ files in other projects in general should follow [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html) and be C++11 compatible.
 
