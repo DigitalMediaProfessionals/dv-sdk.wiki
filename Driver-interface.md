@@ -205,7 +205,7 @@ struct dmp_dv_buf {
     dmp_dv_mem mem;  // memory handle
     uint64_t rsvd;   // padding to 64-bit size
   };
-  uint64_t offs;      // offset from the start of the buffer, must be 16-bit aligned
+  uint64_t offs;  // offset from the start of the buffer, must be 16-bit aligned
 };
 
 // Convolutional device type id.
