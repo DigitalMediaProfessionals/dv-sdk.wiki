@@ -2,11 +2,11 @@ Complete list of functions and structures can be found in `dmp_dv.h` and `dmp_dv
 
 # Context
 To work with the device context must be created first.
-`dmp_dv_context*` is the data type for working with the context.
+`dmp_dv_context` is the data type for working with the context.
 
 ### `dmp_dv_context_create`
 ```CPP
-dmp_dv_context* dmp_dv_context_create();
+dmp_dv_context dmp_dv_context_create();
 ```
 Creates context for working with DV accelerator.
 It is thread-safe.
@@ -15,7 +15,7 @@ Returns Non-NULL on success, NULL on error.
 
 ### `dmp_dv_context_release`
 ```CPP
-void dmp_dv_context_release(dmp_dv_context *ctx);
+void dmp_dv_context_release(dmp_dv_context ctx);
 ```
 Releases context for working with DV accelerator (decreases reference counter).
 Should be called this when `ctx` is no longer needed.
@@ -25,7 +25,7 @@ It is thread-safe.
 
 ### `dmp_dv_context_retain`
 ```CPP
-void dmp_dv_context_retain(dmp_dv_context *ctx);
+void dmp_dv_context_retain(dmp_dv_context ctx);
 ```
 Retains context for working with DV accelerator (increases reference counter).
 It is thread-safe.
@@ -33,7 +33,7 @@ It is thread-safe.
 
 ### `dmp_dv_context_get_info_string`
 ```CPP
-const char *dmp_dv_context_get_info_string(dmp_dv_context* ctx);
+const char *dmp_dv_context_get_info_string(dmp_dv_context ctx);
 ```
 Returns information about context as human-readable string.
 It is thread-safe.
@@ -41,14 +41,14 @@ It is thread-safe.
 ### dmp_dv_context_get_info
 ```CPP
 // Structure with information about the context.
-typedef struct dmp_dv_info_impl {
+struct dmp_dv_info {
   uint32_t size;            // size of this structure
   uint32_t version;         // version of this structure
-} dmp_dv_info;
+};
 
 
 // Structure with information about the context (version 0).
-typedef struct dmp_dv_info_v0_impl {
+struct dmp_dv_info_v0 {
   uint32_t size;               // size of this structure
   uint32_t version;            // version of this structure (set to 0)
   int32_t ub_size;             // unified buffer size
@@ -57,9 +57,9 @@ typedef struct dmp_dv_info_v0_impl {
   int32_t fc_freq;             // fully connected block frequency in MHz
   int32_t max_fc_vector_size;  // fully connected block maximum input vector size in elements
   int32_t rsvd;                // padding to 64-bits
-} dmp_dv_info_v0;
+};
 
-int dmp_dv_context_get_info(dmp_dv_context* ctx, dmp_dv_info *info);
+int dmp_dv_context_get_info(dmp_dv_context ctx, struct dmp_dv_info *info);
 ```
 Fills structure with information about the context. On return, the version field will be set to maximum supported version less or equal to the requested, the fields of the corresponding structure will be set only if the size is enough. It is thread-safe.
 * `ctx` Context for working with DV accelerator, when NULL it is ignored.
@@ -70,11 +70,11 @@ Returns 0 on success, non-zero otherwise.
 
 # Memory management
 This section contains functions for allocating and working with memory accessible to the device.
-`dmp_dv_mem*` is the data type for memory allocation.
+`dmp_dv_mem` is the data type for memory allocation.
 
 ### `dmp_dv_mem_alloc`
 ```CPP
-dmp_dv_mem* dmp_dv_mem_alloc(dmp_dv_context *ctx, size_t size);
+dmp_dv_mem dmp_dv_mem_alloc(dmp_dv_context ctx, size_t size);
 ```
 Allocates physically continuous chunk of memory accessible to the device. Memory is allocated using ION with CMA and is not yet mapped to user or kernel address space. It is thread-safe.
 * `ctx` Context for working with DV accelerator, when NULL the error is returned.
@@ -84,7 +84,7 @@ Returns handle for the allocated memory or NULL on error.
 
 ### `dmp_dv_mem_release`
 ```CPP
-void dmp_dv_mem_release(dmp_dv_mem *mem);
+void dmp_dv_mem_release(dmp_dv_mem mem);
 ```
 Releases allocated memory (decreses reference counter). Should be called when `mem` is no longer needed. `dmp_dv_mem_unmap()` will be called automatically before the memory is returned to the system.
 It is thread-safe.
@@ -92,14 +92,14 @@ It is thread-safe.
 
 ### `dmp_dv_mem_retain`
 ```CPP
-void dmp_dv_mem_retain(dmp_dv_mem *mem);
+void dmp_dv_mem_retain(dmp_dv_mem mem);
 ```
 Retains allocated memory (increases reference counter). It is thread-safe.
 * `mem` Handle for the allocated memory, when NULL it is ignored.
 
 ### `dmp_dv_mem_map`
 ```CPP
-uint8_t *dmp_dv_mem_map(dmp_dv_mem *mem);
+uint8_t *dmp_dv_mem_map(dmp_dv_mem mem);
 ```
 Maps previously allocated memory to the user address space.
 Retuned memory can be read or written, executable flag is not set. If the memory was already mapped, the same pointer will be returned. It is thread-safe only on different memory handles.
@@ -109,14 +109,14 @@ Returns pointer to memory region in user address space or NULL on error.
 
 ### `dmp_dv_mem_unmap`
 ```CPP
-void dmp_dv_mem_unmap(dmp_dv_mem *mem);
+void dmp_dv_mem_unmap(dmp_dv_mem mem);
 ```
 Unmaps previously allocated and mapped memory from the user address space. Function can be called repeatedly. `dmp_dv_mem_sync_end()` will be called automatically before unmapping. It is thread-safe only on different memory handles.
 * `mem` Handle to the allocated memory, when NULL the error is returned.
 
 ### `dmp_dv_mem_sync_start`
 ```CPP
-int dmp_dv_mem_sync_start(dmp_dv_mem *mem, int rd, int wr);
+int dmp_dv_mem_sync_start(dmp_dv_mem mem, int rd, int wr);
 ```
 Starts Device <-> CPU synchronization of the memory buffer. When called multiple times with the same or less flags rd | wr, the function does nothing. It is thread-safe only on different memory handles.
 * `mem` Handle to the allocated memory, when NULL the error is returned.
@@ -127,7 +127,7 @@ Returns 0 on success, non-zero otherwise.
 
 ### `dmp_dv_mem_sync_end`
 ```CPP
-int dmp_dv_mem_sync_end(dmp_dv_mem *mem);
+int dmp_dv_mem_sync_end(dmp_dv_mem mem);
 ```
 Finishes the last started Device <-> CPU synchronization. When calling second time before next call to `dmp_dv_mem_sync_start()`, the function does nothing. It is thread-safe only on different memory handles.
 * `mem` Handle to the allocated memory, when NULL the error is returned.
@@ -136,7 +136,7 @@ Returns 0 on success, non-zero otherwise.
 
 ### `dmp_dv_mem_get_size`
 ```CPP
-size_t dmp_dv_mem_get_size(dmp_dv_mem *mem);
+size_t dmp_dv_mem_get_size(dmp_dv_mem mem);
 ```
 Returns allocated size in bytes for the provided memory handle. It is thread-safe.
 * `mem` Handle to the allocated memory, when NULL the function will return 0.
@@ -145,11 +145,11 @@ Returns size in bytes (can be greater than requested in `dmp_dv_mem_alloc()`) or
 
 
 # Command lists
-Command list contains several commands for execution, e.g. chain of convolution operations. It packs the commands in the hardware-specific ready for execution format allowing low-delay execution of multiple operations at once. `dmp_dv_cmdlist*` is the data type for command list.
+Command list contains several commands for execution, e.g. chain of convolution operations. It packs the commands in the hardware-specific ready for execution format allowing low-delay execution of multiple operations at once. `dmp_dv_cmdlist` is the data type for command list.
 
 ### `dmp_dv_cmdlist_create`
 ```CPP
-dmp_dv_cmdlist *dmp_dv_cmdlist_create(dmp_dv_context *ctx);
+dmp_dv_cmdlist dmp_dv_cmdlist_create(dmp_dv_context ctx);
 ```
 Creates command list. It is thread-safe.
 * `ctx` Context for working with DV accelerator, when NULL the error is returned.
@@ -158,21 +158,21 @@ Returns handle to command list or NULL on error.
 
 ### `dmp_dv_cmdlist_release`
 ```CPP
-void dmp_dv_cmdlist_release(dmp_dv_cmdlist *cmdlist);
+void dmp_dv_cmdlist_release(dmp_dv_cmdlist cmdlist);
 ```
 Releases the command list (decreases reference counter). Should be called when `cmdlist` is no longer needed. It is thread-safe.
 * `cmdlist` Handle to command list, when NULL it is ignored.
 
 ### `dmp_dv_cmdlist_retain`
 ```CPP
-void dmp_dv_cmdlist_retain(dmp_dv_cmdlist *cmdlist);
+void dmp_dv_cmdlist_retain(dmp_dv_cmdlist cmdlist);
 ```
 Retains the command list (increases reference counter). It is thread-safe.
 * `cmdlist` Handle to command list, when NULL it is ignored.
 
 ### `dmp_dv_cmdlist_commit`
 ```CPP
-int dmp_dv_cmdlist_commit(dmp_dv_cmdlist *cmdlist);
+int dmp_dv_cmdlist_commit(dmp_dv_cmdlist cmdlist);
 ```
 Commits the command list, preparing device-specific structures for further execution. It is thread-safe only on different command lists.
 * `cmdlist` Handle to command list, when NULL the error is returned.
@@ -181,7 +181,7 @@ Returns 0 on success, non-zero otherwise.
 
 ### `dmp_dv_cmdlist_exec`
 ```CPP
-int64_t dmp_dv_cmdlist_exec(dmp_dv_cmdlist *cmdlist);
+int64_t dmp_dv_cmdlist_exec(dmp_dv_cmdlist cmdlist);
 ```
 Schedules command list for execution. Each context is associated with a single execution queue. It is thread-safe.
 * `cmdlist` Handle to command list, when NULL the error is returned.
@@ -190,7 +190,7 @@ Returns `exec_id >= 0` for this execution on success, `< 0` on error.
 
 ### `dmp_dv_cmdlist_wait`
 ```CPP
-int dmp_dv_cmdlist_wait(dmp_dv_cmdlist *cmdlist, int64_t exec_id);
+int dmp_dv_cmdlist_wait(dmp_dv_cmdlist cmdlist, int64_t exec_id);
 ```
 Waits for the specific scheduled command to be completed. It is thread-safe.
 * `cmdlist` Handle to command list, when NULL the error is returned.
@@ -201,13 +201,13 @@ Returns 0 on success, non-zero otherwise.
 ### `dmp_dv_cmdlist_add_raw`
 ```CPP
 // Memory buffer specification.
-typedef struct dmp_dmp_dv_buf_impl {
+struct dmp_dv_buf {
   union {
-    dmp_dv_mem *mem;  // memory handle
-    uint64_t rsvd;    // padding to 64-bit size
+    dmp_dv_mem mem;  // memory handle
+    uint64_t rsvd;   // padding to 64-bit size
   };
   uint64_t offs;      // offset from the start of the buffer, must be 16-bit aligned
-} dmp_dv_buf;
+};
 
 // Convolutional device type id.
 #define DMP_DV_DEV_CONV 1
@@ -219,15 +219,15 @@ typedef struct dmp_dmp_dv_buf_impl {
 #define DMP_DV_DEV_COUNT 3
 
 /// Raw command for execution.
-typedef struct dmp_dmp_dv_cmdraw_impl {
+struct dmp_dv_cmdraw {
   uint32_t size;        // size of this structure
   uint8_t device_type;  // device type
   uint8_t version;      // version of this structure
   uint8_t rsvd[2];      // padding to 64-bit size
-} dmp_dv_cmdraw;
+};
 
 // Convolution layer runs.
-typedef struct dmp_dv_cmdraw_conv_v0_run_impl {
+struct dmp_dv_cmdraw_conv_v0_run {
   dmp_dv_buf weight_buf;    // Buffer with packed weights
   uint32_t conv_pad;        // Bits [7:0] = left padding, bits [15:8] = right padding, bits [23:16] = top padding, bits [31:24] = bottom padding
   uint32_t pool_pad;        // Bits [7:0] = left padding, bits [15:8] = right padding, bits [23:16] = top padding, bits [31:24] = bottom padding
@@ -247,10 +247,10 @@ typedef struct dmp_dv_cmdraw_conv_v0_run_impl {
   uint16_t rectifi_en;      // Rectification, i.e. max(0, x) (NOTE: Can be applied after non-ReLU activation function)
   uint16_t lrn;             // Bits [0]: 1 = LRN enable, 0 = LRN disable, [1]: 1 = incl. power func, 0 = excl., [8:11]: x^2 scale factor log2
   uint16_t rsvd;            // padding to 64-bit size
-} dmp_dv_cmdraw_conv_v0_run;
+};
 
 // Raw command for convolutional block version 0.
-typedef struct dmp_dv_cmdraw_conv_v0_impl {
+struct dmp_dv_cmdraw_conv_v0 {
   dmp_dv_cmdraw header;               // General structure information
 
   dmp_dv_buf input_buf;               // Input buffer
@@ -264,10 +264,10 @@ typedef struct dmp_dv_cmdraw_conv_v0_impl {
   uint16_t input_circular_offset;     // Input Depth circular offset
   uint16_t output_mode;               // 0 = concat, 1 = elementwise add
   dmp_dv_cmdraw_conv_v0_run run[32];  // description of each run
-} dmp_dv_cmdraw_conv_v0;
+};
 
 // Raw command for fully connected block version 0.
-typedef struct dmp_dv_cmdraw_fc_v0_impl {
+typedef struct dmp_dv_cmdraw_fc_v0 {
   dmp_dv_cmdraw header;    // General structure information
 
   dmp_dv_buf weight_buf;   // Buffer with packed weights
@@ -282,9 +282,9 @@ typedef struct dmp_dv_cmdraw_fc_v0_impl {
   uint16_t actfunc;        // Activation Function: 0 = None, 1 = ReLU, 2 = Tanh, 3 = Leaky ReLU, 4 = Sigmoid, 5 = PReLU (PReLU must be used with POST-OP=1)
   uint16_t actfunc_param;  // Leaky ReLU parameter (in FP16 format), 0 = non-leaky
   uint16_t rsvd[3];        // padding to 64-bit size
-} dmp_dv_cmdraw_fc_v0;
+};
 
-int dmp_dv_cmdlist_add_raw(dmp_dv_cmdlist *cmdlist, dmp_dv_cmdraw *cmd);
+int dmp_dv_cmdlist_add_raw(dmp_dv_cmdlist cmdlist, struct dmp_dv_cmdraw *cmd);
 ```
 Adds raw command to the command list. It is thread-safe only on different command lists.
 * `cmdlist` Handle to command list, when NULL the error is returned.
@@ -307,6 +307,27 @@ int dmp_dv_pack_conv_weights(
     uint8_t *packed_weights, size_t *packed_weights_size);
 ```
 Packs convolution layer weights and biases into output array. It is thread-safe.
+* `n_channels` Number of input channels.
+* `kx` Kernel width.
+* `ky` Kernel height.
+* `n_kernels` Number of output channels.
+* `quant_map` Quantization table for weights (but not bias), 256 elements, can be NULL.
+* `weights` If `quant_map` is NULL, array of half precision floating point weights in NCHW format, else array of 1-byte indices.
+* `bias` Array of half precision floating point biases of size `n_kernels`.
+* `packed_weights` Output buffer for packed weights information (can be NULL if `packed_weights_size` is 0).
+* `packed_weights_size` On input, contains the size of the `packed_weights` buffer in bytes (can be 0, in such case it will be filled with the required buffer size), on output will contain the required buffer size.
+
+Returns 0 on success, non-zero otherwise.
+
+### `dmp_dv_pack_dil_weights`
+```CPP
+int dmp_dv_pack_dil_weights(
+    int n_channels, int kx, int ky, int n_kernels,
+    const uint16_t quant_map[256],
+    const void *weights, const uint16_t *bias,
+    uint8_t *packed_weights, size_t *packed_weights_size);
+```
+Packs dilated convolution layer weights and biases into output array. It is thread-safe.
 * `n_channels` Number of input channels.
 * `kx` Kernel width.
 * `ky` Kernel height.
@@ -349,7 +370,7 @@ This section contains general information functions.
 
 ### `dmp_dv_get_version_string`
 ```CPP
-const char* dmp_dv_get_version_string();
+const char *dmp_dv_get_version_string();
 ```
 Returns version string of the driver interface.
 It is thread-safe.
@@ -358,7 +379,7 @@ The returned string starts with MAJOR.MINOR.SUB for example "0.1.0 Initial relea
 
 ### `dmp_dv_get_last_error_message`
 ```CPP
-const char* dmp_dv_get_last_error_message();
+const char *dmp_dv_get_last_error_message();
 ```
 Returns last error message.
 It might return garbage if several functions will fail from multiple threads simultaneously during this function call.
