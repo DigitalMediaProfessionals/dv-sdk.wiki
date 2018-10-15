@@ -313,7 +313,7 @@ Packs convolution layer weights and biases into output array. It is thread-safe.
 * `ky` Kernel height.
 * `n_kernels` Number of output channels.
 * `quant_map` Quantization table for weights (but not bias), 256 elements, can be NULL.
-* `weights` If `quant_map` is NULL, array of half precision floating point weights in NCHW format, else array of 1-byte indices.
+* `weights` If `quant_map` is NULL, array of half precision floating point weights in NCHW format (`N=output_channel_size`), else array of 1-byte indices.
 * `bias` Array of half precision floating point biases of size `n_kernels`.
 * `packed_weights` Output buffer for packed weights information (can be NULL if `packed_weights_size` is 0).
 * `packed_weights_size` On input, contains the size of the `packed_weights` buffer in bytes (can be 0, in such case it will be filled with the required buffer size), on output will contain the required buffer size.
@@ -334,7 +334,7 @@ Packs dilated convolution layer weights and biases into output array. It is thre
 * `ky` Kernel height.
 * `n_kernels` Number of output channels.
 * `quant_map` Quantization table for weights (but not bias), 256 elements, can be NULL.
-* `weights` If `quant_map` is NULL, array of half precision floating point weights in NCHW format, else array of 1-byte indices.
+* `weights` If `quant_map` is NULL, array of half precision floating point weights in NCHW format (`N=output_channel_size`), else array of 1-byte indices.
 * `bias` Array of half precision floating point biases of size `n_kernels`.
 * `packed_weights` Output buffer for packed weights information (can be NULL if `packed_weights_size` is 0).
 * `packed_weights_size` On input, contains the size of the `packed_weights` buffer in bytes (can be 0, in such case it will be filled with the required buffer size), on output will contain the required buffer size.
@@ -358,7 +358,7 @@ Packs fully connected layer weights and biases into output array possibly rearra
 * `h_output` Output height (set to 1 for 1D output).
 * `w_output` Output width (set to 1 for 1D output).
 * `quant_map` Quantization table for weights (but not bias), 256 elements, can be NULL.
-* `weights` If `quant_map` is NULL, array of half precision floating point weights in NCHW format (`N=output_size`), else array of 1-byte indices.
+* `weights` If `quant_map` is NULL, array of half precision floating point weights in NCHW format (`N=output_channel_size`), else array of 1-byte indices.
 * `bias` Array of half precision floating point biases of size `output_size=c_output*h_output*w_output`.
 * `packed_weights` Output buffer for packed weights information (can be NULL if `packed_weights_size` is 0).
 * `packed_weights_size` On input, contains the size of the `packed_weights` buffer in bytes (can be 0, in such case it will be filled with the required buffer size), on output will contain the required buffer size.
