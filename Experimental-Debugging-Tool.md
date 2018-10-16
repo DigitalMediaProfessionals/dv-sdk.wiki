@@ -89,7 +89,7 @@ _A multi channel visualisation._
 * D: When the Hover tool is selected, the value at each pixel is shown.
 
 
-### 1D Output Vis]ualisation
+### 1D Output Visualisation
 ![Visualisation](https://raw.githubusercontent.com/wiki/DigitalMediaProfessionals/dv-sdk/img/visualisation1d_example.png)
 _1D visualisation view._
 
