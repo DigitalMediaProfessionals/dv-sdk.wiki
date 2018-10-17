@@ -11,7 +11,7 @@ $ ls
 ```
 CaffeGoogLeNet の例では、CaffeGoogLeNet_weights.bin が存在しなくてはなりません。
 
-4. **image** ディレクトリ内に入力画像があることを確認してください。
+4. `images` ディレクトリ内に入力画像があることを確認してください。
 ```console
 $ ls images/
 ```
