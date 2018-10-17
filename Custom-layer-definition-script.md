@@ -14,7 +14,7 @@ def compute_output_shape(params, input_shape):
     # output_shape is a tuple of the output shape
     return output_shape
 ```
-`params` is a dictionary of custom parameters that will be passed in by the tool.  
+`params` is a dictionary of parameters of the custom layer which is passed in by the tool.  
 `input_shape` is a tuple of input dimensions.  
 The function should return a tuple of output dimensions that calculated from the given input dimensions and parameters.
 
