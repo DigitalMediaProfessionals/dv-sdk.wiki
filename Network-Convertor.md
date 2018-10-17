@@ -5,15 +5,12 @@ See [Environment setup](Environment-setup) to setup Python environment.
 
 ## Run the script
 
-The conversion tool is written in Python. To run the tool, simply type the following commands in console:
+The conversion tool is written in Python. To run the tool, simply type the following commands in console.(See [Input Config](Input-config) for the details of the input config file.)
 
 ```console
 $ cd tool
 $ python convertor.py <path to the input config .ini file>
 ```
-
-See [Input Config](Input-config) for the details of the input config file.
-
 
 ![Tool architecture](img/tool_arch.png)
 
