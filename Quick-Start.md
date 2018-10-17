@@ -42,7 +42,7 @@ The corresponding weight files needs to be put in the same folder (`*_weights.bi
 For example, to generate the weight file for `CaffeMobileNet` application, run this command:
 ```console
 $ cd dv-sdk/tool
-$ python convertor.py ../application/model/caffe_mobilenet.ini
+$ python3 convertor.py ../application/model/caffe_mobilenet.ini
 ```
 
 Then one can execute the sample applications to verify the SDK is correctly setup.
