@@ -378,4 +378,4 @@ const char* dmp_dv_get_version_string();
 const char* dmp_dv_get_last_error_message();
 ```
 最後のエラーメッセージが返されます。
-It might return garbage if several functions will fail from multiple threads simultaneously during this function call.
+この関数の呼び出し中に、複数の関数がいくつかあるスレッドにより失敗したとき、この関数は有効な値を返さないことがあります。
