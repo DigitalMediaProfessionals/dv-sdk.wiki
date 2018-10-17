@@ -1,10 +1,6 @@
 ## Environment Setup
 
-### Python
-The conversion tool is written as Python script, so one needs to install Python run-time to run them. For convenience, the Python run-time and required modules are pre-installed on the distributed SD card images.
-
-### Build tools
-The distributed SD card images already contains GCC tool chain, so one can build drivers and applications directly on the board.
+If you are using the SD card image disributed by DMP, all environment for runnning sample applications are available on the FPGA board.
 
 ## Board setup
 See [board specific instructions](Board-specific-instructions) for instructions to setup the FPGA board.
