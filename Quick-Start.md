@@ -1,6 +1,8 @@
 ## Environment Setup
 
-If you are using the SD card image disributed by DMP, all environment for runnning sample applications are available on the FPGA board.
+If you use the SD card image disributed by DMP, all environment for runnning sample applications are available on the FPGA board.
+
+To run the converter tool on your PC, see [Environment setup](Environment-setup).
 
 ## Board setup
 See [board specific instructions](Board-specific-instructions) for instructions to setup the FPGA board.
