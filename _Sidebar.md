@@ -1,45 +1,45 @@
-# [Home](Home)
-## [Quick Start](Quick-Start)
+# [ホーム](ホーム) / [Home](Home)
+## [クイックスタート](クイックスタート) / [Quick Start](Quick-Start)
 
 ## FAQ
-* [Hardware related questions](Hardware-related-questions)
-* [SDK related questions](SDK-related-questions)
+* [ハードウェア関連](ハードウェアに関する質問) / [Hardware related questions](Hardware-related-questions)
+* [SDK 関連](SDK-に関する質問) / [SDK related questions](SDK-related-questions)
 
-## [User Manuals](User-manual)  
-### Quick setup
-* [Environment setup](Environment-setup)
-* [Create boot-able SD card](Create-boot-able-SD-card)
-* [SDK structure](SDK-structure)
-* [Network conversion](Network-conversion)
-* [Build applications](Build-applications)
-* [Execution on FPGA](Execution-on-FPGA)
+## [ユーザーマニュアル](ユーザーマニュアル) / [User Manuals](User-manual)  
+### クイックセットアップ / Quick setup
+* [環境設定](環境設定) / [Environment setup](Environment-setup)
+* [ブート用SD カードイメージを作成する](ブート可能なSD-カードを作成する) / [Create boot-able SD card](Create-boot-able-SD-card)
+* [SDK ディレクトリの構造](SDK-ディレクトリの構造) / [SDK structure](SDK-structure)
+* [ネットワークの変換](ネットワークの変換) / [Network conversion](Network-conversion)
+* [アプリケーションのビルド](アプリケーションのビルド) / [Build applications](Build-applications)
+* [FPGA 上での実行](FPGA-上での実行) / [Execution on FPGA](Execution-on-FPGA)
 
-### [Network Convertor](Network-Convertor)
-* [Input config](Input-config)
-* [Converted network configuration](Converted-network-configuration)
-* [DV core architecture](Core-architecture)
-* [Supported layer types](Supported-layer-types)
+### [ネットワーク変換ツール](ネットワーク変換ツール) / [Network Convertor](Network-Convertor)
+* [設定ファイル](ネットワーク変換ツールへの入力ファイル) / [Input config](Input-config)
+* [変換されたネットワークの設定](変換されたネットワークの設定) / [Converted network configuration](Converted-network-configuration)
+* [DV コアアーキテクチャ](コアアーキテクチャ) / [DV core architecture](Core-architecture)
+* [サポートしている層の種類](サポートしている層の種類) / [Supported layer types](Supported-layer-types)
 
-### [Converted Network Usage](Converted-Network-Usage)
-* [Network input output layout](Network-input-output-layout)
-* [Network API](Network-API)
+### [変換されたネットワークの利用方法](変換されたネットワークの利用方法) / [Converted Network Usage](Converted-Network-Usage)
+* [ネットワークの入出力レイアウト](ネットワークの入出力レイアウト) / [Network input output layout](Network-input-output-layout)
+* [ネットワークAPI](ネットワークAPI) / [Network API](Network-API)
 
-### [Custom Layer](Custom-layer)
-* [Export custom layer parameters](Export-custom-layer-parameters)
-* [Custom layer definition script](Custom-layer-definition-script)
-* [Runtime custom layer implementation](Runtime-custom-layer-implementation)
+### [カスタムレイヤ](カスタムレイヤ) / [Custom Layer](Custom-layer)
+* [カスタムレイヤのパラメータをエクスポートする](カスタムレイヤのパラメータをエクスポートする) / [Export custom layer parameters](Export-custom-layer-parameters)
+* [カスタムレイヤ定義スクリプト](カスタムレイヤ定義スクリプト) / [Custom layer definition script](Custom-layer-definition-script)
+* [実行時のカスタムレイヤの実装](実行時のカスタムレイヤの実装) / [Runtime custom layer implementation](Runtime-custom-layer-implementation)
 
-### [User Space Driver](User-Space-Driver)
-* [Compilation](Driver-compilation)
-* [Driver interface API](Driver-interface-API)
+### [ユーザドライバ](ユーザドライバ) / [User Space Driver](User-Space-Driver)
+* [コンパイル](ドライバをコンパイルする) / [Compilation](Driver-compilation)
+* [ドライバインターフェースAPI](ドライバインターフェースAPI) / [Driver interface API](Driver-interface-API)
 
 
 ### Appendix
-* [Known Limitations](Known-limitations)
-* [Connecting FPGA to PC](Connecting-FPGA-PC)
-* [Board specific instructions](Board-specific-instructions)
+* [SDK の制限](SDK-の制限) / [Known Limitations](Known-limitations)
+* [FPGA をPC に接続する](FPGA-をPC-に接続する) / [Connecting FPGA to PC](Connecting-FPGA-PC)
+* [ボードごとのイントロダクション](ボードごとのイントロダクション) / [Board specific instructions](Board-specific-instructions)
 
-## [Tool Internals](Tool-Internals)
+## [ネットワーク変換ツールの内部](ネットワーク変換ツールの内部) / [Tool Internals](Tool-Internals)
 
 ## Contribute
-* [Commit Rules](Commit-rules)
+* [コミットルール](コミットルール) / [Commit Rules](Commit-rules)
