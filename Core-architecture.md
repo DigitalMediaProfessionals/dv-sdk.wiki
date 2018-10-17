@@ -6,7 +6,7 @@ In addition, it contains 2 core modules for performing the calculation required 
 
 The second module is the Convolutionmodule, CONV for short. The module is the most complex one and is used to evaluate different layer types, including convolution, batch normalization, scale or LRN, then pooling function and finally activation function.
 
-All the challenge of the conversion tool is to map the network definition to the CONV module in a optimal way. As the following image illustrated. As an input, a part of a network contains 3 layers, Convolution, Relu and Poooling layers. The tool, after some analysis, maps those 3 layers to a single CONV layer with ad-hoc configuration in order to be equivalent to initial 3 layers.
+The tool, after some analysis, maps Convolution, ReLU and Pooling layers to a single CONV layer with ad-hoc configuration in order to be equivalent to initial 3 layers.
 
 ![Layer mapping](img/layer_map.png)
 
