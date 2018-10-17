@@ -1,3 +1,5 @@
+Here we introduce how to run sample application on the FPGA board shortly.
+
 ## Environment Setup
 
 If you use the SD card image disributed by DMP, all environment for runnning sample applications are available on the FPGA board.
