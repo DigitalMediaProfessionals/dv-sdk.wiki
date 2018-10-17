@@ -25,3 +25,4 @@ analysis based on heuristic rules, so the results may not be perfect yet.
 
 ## Supported Deep Learning framework
 Currently the tool supports networks of [Caffe](http://caffe.berkeleyvision.org/) or [Keras](https://keras.io/) frameworks.
+You can find supported layer type in [Supported layer types](Supported-layer-types).
