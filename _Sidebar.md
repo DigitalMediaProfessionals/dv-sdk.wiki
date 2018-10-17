@@ -24,14 +24,15 @@
 * [Network input output layout](Network-input-output-layout)
 * [Network API](Network-API)
 
-### [User Space Driver](User-Space-Driver)
-* [Compilation](Driver-compilation)
-* [Driver interface API](Driver-interface-API)
-
 ### [Custom Layer](Custom-layer)
 * [Export custom layer parameters](Export-custom-layer-parameters)
 * [Custom layer definition script](Custom-layer-definition-script)
 * [Runtime custom layer implementation](Runtime-custom-layer-implementation)
+
+### [User Space Driver](User-Space-Driver)
+* [Compilation](Driver-compilation)
+* [Driver interface API](Driver-interface-API)
+
 
 ### Appendix
 * [Known Limitations](Known-limitations)
