@@ -166,7 +166,7 @@ std::vector<float> networkOutput;
 network.get_final_output(networkOutput);
 ```
 
-# 層のデータ構造
+## 層のデータ構造
 `fpga_layer` 構造体は`application/common/include/dmp_network.h` で次のように定義されています。
 
 ```CPP
