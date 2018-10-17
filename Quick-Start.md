@@ -1,4 +1,4 @@
-Here we introduce how to run sample application on the FPGA board shortly.
+Here we introduce how to build and run sample application on the FPGA board shortly.
 
 ## Environment Setup
 
