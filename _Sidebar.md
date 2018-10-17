@@ -22,7 +22,7 @@
 
 ### [Converted Network Usage](Converted-Network-Usage)
 * [Network input output layout](Network-input-output-layout)
-* [NetworkAPI](NetworkAPI)
+* [Network API](Network-API)
 
 ### Driver
 * [Introduction](Driver-interface-introduction)
