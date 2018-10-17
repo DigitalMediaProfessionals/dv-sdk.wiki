@@ -329,7 +329,7 @@ int dmp_dv_pack_conv_weights(
 * `weights` `quant_map` がNULL ならば、NCDW フォーマットの半精度浮動小数点数であらわされる重みの配列、そうでなければ1バイトインデックスの配列
 * `bias` 半精度浮動小数点数のバイアスの、サイズが`n_kernels` の配列
 * `packed_weights` パックされた重み情報のための出力バッファ。もし`packed_weights_size が0 ならばNULL を指定できます。
-* `packed_weights_size` On input, contains the size of the `packed_weights` buffer in bytes (can be 0, in such case it will be filled with the required buffer size), on output will contain the required buffer size.
+* `packed_weights_size` 入力としては`packed_weights` バッファの大きさ（バイト単位）です。0 を指定することもできます。出力としては、必要なバッファサイズが与えられます。
 
 成功時には0 が、そうでなければ0 以外の値が返されます。
 
@@ -355,7 +355,7 @@ int dmp_dv_pack_fc_weights(
 * `weights` `quant_map` がNULL ならば、NCDW フォーマットの半精度浮動小数点数であらわされる重みの配列、そうでなければ1バイトインデックスの配列
 * `bias`半精度浮動小数点数のバイアスの、サイズが`output_size=c_output*h_output*w_output` の配列 
 * `packed_weights` パックされた重み情報のための出力バッファ。もし`packed_weights_size が0 ならばNULL を指定できます。
-* `packed_weights_size` On input, contains the size of the `packed_weights` buffer in bytes (can be 0, in such case it will be filled with the required buffer size), on output will contain the required buffer size.
+* `packed_weights_size` 入力としては`packed_weights` バッファの大きさ（バイト単位）です。0 を指定することもできます。出力としては、必要なバッファサイズが与えられます。
 
 成功時には0 が、そうでなければ0 以外の値が返されます。
 
