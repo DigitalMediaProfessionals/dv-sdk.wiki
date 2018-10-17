@@ -18,10 +18,10 @@
 * [Network input output layout](Network-input-output-layout)
 * [Network API](Network-API)
 
-## Driver
-* [Introduction](Driver-interface-introduction)
+
+## [Driver](Driver-interface-introduction)
 * [Compilation](Driver-compilation)
-* [Driver interface](Driver-interface)
+* [Driver interface API](Driver-interface-API)
 
 ## [Custom Layer](Custom-layer)
 * [Export custom layer parameters](Export-custom-layer-parameters)
