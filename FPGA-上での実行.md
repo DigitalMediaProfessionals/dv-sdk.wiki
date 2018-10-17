@@ -13,12 +13,12 @@ CaffeGoogLeNet の例では、CaffeGoogLeNet_weights.bin が存在しなくて�
 
 4. **image** ディレクトリ内に入力画像があることを確認してください。
 ```console
-ls images/
+$ ls images/
 ```
 5. モニターをボードのディスプレイポートに接続してください。サンプルアプリケーションは映像を出力するので、モニターに接続されてないときは失敗します。
 6. アプリケーションを実行してください。
 ```console
-sudo ./CaffeGoogleNet
+$ sudo ./CaffeGoogleNet
 ```
 サンプルアプリケーションは **ESC** により終了し、**SPACE** により一時停止します。
 
