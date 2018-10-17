@@ -20,6 +20,9 @@ The tool converts the input network into internal format, and then will do an an
 It will try to merge nodes to the same layer as consequent runs. Current implementation do the
 analysis based on heuristic rules, so the results may not be perfect yet.
 
+## DV Core architecture
+see [DV Core architecture](Core-architecture) for the detail of DV core.
+
 ## Supported Deep Learning framework
 Currently the tool supports networks of [Caffe](http://caffe.berkeleyvision.org/) or [Keras](https://keras.io/) frameworks.
 See [this page](Supported-layer-types) for supported layer types.
