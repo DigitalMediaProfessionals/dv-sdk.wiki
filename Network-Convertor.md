@@ -1,4 +1,4 @@
-The network converter tool converts network models and weights from Deep Learning frameworks into the format that our FPGA board can run.
+The network converter tool converts network models and weights from Deep Learning frameworks into the format that our FPGA boards can run.
 The basic stages of the convertor tool is shown in the following image:
 
 ![Tool architecture](img/tool_arch.png)
