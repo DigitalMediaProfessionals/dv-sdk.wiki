@@ -8,8 +8,7 @@ Also the FPGA performcalculations in 16-bits floating points numbers. So the inp
 The DV convolution module use the following layout for I/O buffers:
 * If the channels of the image <= 8
   + The image data is DWHC format, with each pixel using 16-bits floating point number. D refers to Depth (for 3D input). W refers to Width. H refers to Height. And C refers to Channel.
-    - The right most dimension changes first, the left most dimension changes last, just like C multiple dimension arrays.
-    - For example, the pixel data of `(x, y, n)` will be located at offset = `(x * (H * C) + y * C + n) * 2` bytes from the beginning of the image.
+    - For example, the pixel data of `(d, w, h, c)` will be located at offset = `(d * (W * H * C) + w * (H * C) + h * C + c) * 2` bytes from the beginning of the image.
 * If the channels of the image > 8
   + The image will be divided to several chunks, with each chunk contains at most 8 channels of data. Each chunk of the image data use the DWHC format, as  described above.
     - For example, if the channels of the image is 20, it will be divided into 3 chunks, where the first chunk contains image data of 0-7 channels, the second chunk contains image data of 8-15 channels, and the last chunk contains image data of 16-19 channels.
