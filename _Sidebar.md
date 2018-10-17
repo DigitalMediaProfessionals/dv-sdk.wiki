@@ -20,10 +20,9 @@
 * [DV core architecture](Core-architecture)
 * [Supported layer types](Supported-layer-types)
 
-### Converted Network Usage
-* [Layer data structure](Layer-data-structure)
-* [Network class interface](Network-class-interface)
+### [Converted Network Usage](Converted-Network-Usage)
 * [Network input output layout](Network-input-output-layout)
+* [NetworkAPI](NetworkAPI)
 
 ### Driver
 * [Introduction](Driver-interface-introduction)
