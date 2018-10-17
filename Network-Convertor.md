@@ -12,6 +12,9 @@ $ cd tool
 $ python convertor.py <path to the input config .ini file>
 ```
 
+The convertor generates source files of the network, packed weight file and doxygen-related files.
+see [Converted network configuration](Converted-network-configuration) for more details.
+
 ![Tool architecture](img/tool_arch.png)
 
 The above image shows the basic stages of the convertor tools
