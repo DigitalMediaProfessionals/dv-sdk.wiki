@@ -8,11 +8,10 @@
 * [Build applications](Build-applications)
 * [Execution on FPGA](Execution-on-FPGA)
 
-## Network Convertor
-* [DV core architecture](Core-architecture)
-* [Tool procedures](Tool-procedures)
+## [Network Convertor](Network-Convertor)
 * [Input config](Input-config)
 * [Converted network configuration](Converted-network-configuration)
+* [DV core architecture](Core-architecture)
 * [Supported layer types](Supported-layer-types)
 
 ## Converted Network Usage
