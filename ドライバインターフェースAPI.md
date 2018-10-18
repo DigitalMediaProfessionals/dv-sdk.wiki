@@ -28,9 +28,9 @@ DV アクセラレータのためのコンテキストが解放されます（�
 void dmp_dv_context_retain(dmp_dv_context *ctx);
 ```
 
-Retains context for working with DV accelerator (increases reference counter).
-It is thread-safe.
-* `ctx` Context for working with DV accelerator, when NULL it is ignored.
+DV アクセラレータのためのコンテキストをretain します（参照カウンタを増やします）。
+この関数はスレッドセーフです。
+* `ctx` DV アクセラレータのためのコンテキストです。NULL のときには無視されます。
 
 ### `dmp_dv_context_get_info_string`
 ```CPP
@@ -95,8 +95,9 @@ void dmp_dv_mem_release(dmp_dv_mem *mem);
 ```CPP
 void dmp_dv_mem_retain(dmp_dv_mem *mem);
 ```
-Retains allocated memory (increases reference counter). It is thread-safe.
-* `mem` Handle for the allocated memory, when NULL it is ignored.
+確保されたをメモリをretain します（参照カウンタを増やします）。
+この関数はスレッドセーフです。
+* `mem` 確保されたメモリのハンドルです。NULLのときは無視されます。
 
 ### `dmp_dv_mem_map`
 ```CPP
@@ -179,8 +180,9 @@ void dmp_dv_cmdlist_release(dmp_dv_cmdlist *cmdlist);
 ```CPP
 void dmp_dv_cmdlist_retain(dmp_dv_cmdlist *cmdlist);
 ```
-Retains the command list (increases reference counter). It is thread-safe.
-* `cmdlist` Handle to command list, when NULL it is ignored.
+コマンドリストをretain します（参照カウンタを増やします）。
+この関数はスレッドセーフです。
+* `cmdlist` コマンドリストのハンドルです。NULL のときは無視されます。
 
 ### `dmp_dv_cmdlist_commit`
 ```CPP
