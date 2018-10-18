@@ -47,7 +47,7 @@ $ cd dv-sdk/tool
 $ python3 convertor.py ../application/model/caffe_mobilenet.ini
 ```
 
-Then one can execute the sample applications to verify the SDK is correctly setup.
+Then after a minitor is connected to the board via DisplayPort, one can execute the sample applications to verify the SDK is correctly setup.
 
 For example, to run the Caffe MobileNet sample application, run this command:
 ```console
