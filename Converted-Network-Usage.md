@@ -27,6 +27,17 @@ std::vector<float> networkOutput;
 network.get_final_output(networkOutput);
 ```
 
+Note: some networks may have more than one output buffers. In this case, one need to pass the index as the secondary parater to `get_final_output()` method, as follows:
+
+```CPP
+// Get number of network output layers
+count = network.get_output_layer_count();
+//...
+network.get_final_output(networkOutput, index);
+```
+
+The generated doxygen document will also give informations of index and output buffer mapping.
+
 See [Network API](Network-API) for details of the each functions.
 
 * @1 Give your input image to network in correct way as describeld in [Network input output layout](Network-input-output-layout).
