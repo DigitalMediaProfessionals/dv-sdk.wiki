@@ -135,34 +135,4 @@ The configuration is done by setting simple data structure and corresponding fie
 
 The `fpga_layer` struct defines information of converted network. See [Layer data structure](Network-API#layer-data-structure) for detailed documentation.
 
-To use the actual generated network, one needs to include it in an custom application, which handles the input (typically reading an image) and output, i.e. what to do with the network output. Inside the application, the DV core and the network should be initialized, using the following functions:
-
-```CPP
-#include "CaffeGoogLeNet_gen.h"
-// Define and initialize the network object
-CCaffeGoogLeNet network;
-if (!network.Initialize())
-  return -1;
-if (!network.LoadWeights(FILENAME_WEIGHTS))
-  return -1;
-// Get input buffer address
-void* ddr_buf_a_cpu = network.get_network_input_addr_cpu();
-// Copy image data to input buffer
-memcpy(ddr_buf_a_cpu, imgProc, IMAGE_W * IMAGE_H * 3 * 2);
-// Running the network
-network.RunNetwork();
-// Get the result
-std::vector<float> networkOutput;
-network.get_final_output(networkOutput);
-```
-
-Note: some networks may have more than one output buffers. In this case, one need to pass the index as the secondary parater to `get_final_output()` method, as follows:
-
-```CPP
-// Get number of network output layers
-count = network.get_output_layer_count();
-//...
-network.get_final_output(networkOutput, index);
-```
-
-The generated doxygen document will also give informations of index and output buffer mapping.
+To use the actual generated network, see [Converted Network Usage](Converted-Network-Usage).
