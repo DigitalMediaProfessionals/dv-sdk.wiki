@@ -19,5 +19,5 @@
 | YOLOv3                               | 2.74                                                                                | 5.39          | 7.40          | #DIV/0!                          | 2.73                                                                                | 4.46          | 6.05          | #DIV/0!                          | 1.92                                                                                     | #DIV/0!       | #DIV/0!       | #DIV/0!       | 2.66                                                                                     | 6.30          | 10.15         | 18.86         | 1.18                                                                              | 2.96          | 5.34          | 6.90          | 0.21                                   | 0.31                                      | 2.17                       | #DIV/0!           |
 
 
-![fpd](img/fps.png)
+![fps](img/fps.png)
 ![Tool architecture](img/tool_arch.png)
