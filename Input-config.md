@@ -36,6 +36,7 @@ graphviz_path = C:/graphviz-2.38/release/bin ;	Path to graphwiz executable for g
 | generate_doxy | 0 | If enabled, generate the doxygen configuration. |
 | generate_dot | 0 | If enabled, generate the dot file of the network. |
 | quantization | 1 | If enabled, the weight generated will be quantized. |
+| python_module | | Specify the Python wrapper module name. When this field is not given, the tool does not generate the source code for the Python wrapper. |
 
 If quantization is enabled, the tool will compress the weights by using K-means to calculate 255 closes numbers, and each weight is replaced to an index to one of these numbers. This is to save memory bandwidths in runtime; in exchange of the inference quality. If this is not the desired behavior, one should disable this option, then the tool will only convert the weights to 16-bits floating points numbers.
 
