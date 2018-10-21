@@ -42,5 +42,5 @@
 ## [ネットワーク変換ツールの内部](ネットワーク変換ツールの内部) / [Tool Internals](Tool-Internals)
 
 ## Contribute
-* [コミットルール](コミットルール) / [Commit Rules](Commit-rules)
+* / [Commit Rules](Commit-rules)
 * / [Experimental Debugging Tool](Experimental-Debugging-Tool)
