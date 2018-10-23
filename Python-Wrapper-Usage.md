@@ -1,6 +1,6 @@
 This sections describes usage of Python wrapper module for DV network using example.
 
-In the example, .ini file given to the DMP tool is assumed to contain gnet_wrap.cpp as a value of **python_module**.
+In the example, .ini file given to the DMP tool is assumed to contain  **python_module = gnet_wrap.cpp** entry.
 
 # PreRequisite
 - Boost.Python, Boost.Numpy
