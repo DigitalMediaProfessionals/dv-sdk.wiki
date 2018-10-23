@@ -6,7 +6,7 @@ One can install latest Python from the [Python official site](https://www.python
 
 After Python is installed, run this command to install necessary modules:
 ```console
-$ python -m pip install numpy protobuf h5py opencv-python
+$ python -m pip install numpy protobuf h5py opencv-python jinja2
 ```
 
 ## Build tools
