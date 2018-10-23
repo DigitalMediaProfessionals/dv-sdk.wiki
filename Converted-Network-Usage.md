@@ -50,7 +50,7 @@ This section shows how to build your application which uses DV network with an e
 The CaffeGoogLeNet application mainly consists of `CaffeGoogLeNet_gen.cpp` (DV network part) and `googleNet.cpp` (application part).
 In addition, `CaffeGoogLeNet_gen.cpp` depends on `dv-sdk/application/common/src/dmp_network.cpp`.
 Therefore you can build the application by compiling these three sources and linking them.
-Of course, you can make the application by building dynamic shared libraries for each sources as the sample code does.
+Of course, you can make the application by building shared libraries for each sources as the sample application does.
 
 On compiling each source code, please make the compiler to include header files of DV user-space driver and `dmp_network.h` by specifying options such as `-I../../dv-user-driver/include -I../common/include`.
 `CaffeGoogLeNet_gen.cpp` and `dmp_network.cpp` depends on `dmp_network.h` and headers of the driver respectively.
