@@ -12,14 +12,14 @@ To create Python wrapper module, please follow the below steps.
 (The example code is assumed to be executed in the board.)
 
 1. Generate Python wrapper c++ source by the DMP tool with **python_module** option.
-2. Compile the DV network class sources with position independent code(PIC) option and `-ldmpdv -lboost_python3 -lboost_numpy3` option. See [Build an Application](Converted-Network-Usage#build-an-application) for how to build.
+2. Compile the DV network class sources with position independent code(PIC) option. See [Build an Application](Converted-Network-Usage#build-an-application) for how to build.
 3. Compile the Python wrapper source with PIC option. Take care that appropriate Python include directory have to be passed to the compiler because the source file depends on python library.
 ```console
 # on the board
 $ g++ -std=c++11 -O3 -fPIC -c -I/usr/include/python3.6 -o gnet_wrap.o gnet_wrap.cpp
 ```
 
-4. Link the compiled object files to build the dynamic shared library.
+4. Link the compiled object files to build the dynamic shared library with the `-ldmpdv -lboost_python3 -lboost_numpy3` option.
 	The name of .so file must be gnet_wrap.so. 
 	For other network, you replace *gnet_wrap* with the value of **python_module** in the input file for the tool.
 ```console
