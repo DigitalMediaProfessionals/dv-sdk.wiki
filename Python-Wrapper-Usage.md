@@ -44,9 +44,9 @@ import gnet_wrap as gnw
 
 net = gnw.create()
 try:
-	# initalize
-	gnw.initalize(net)
-	gnw.load_weight("path/to/DV_weight.bin/")
+	# initialize
+	gnw.initialize(net)
+	gnw.load_weights("path/to/DV_weight.bin/")
 	gnw.commit()
 
 	# get image
