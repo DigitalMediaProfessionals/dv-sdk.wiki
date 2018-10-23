@@ -12,7 +12,7 @@ To create Python wrapper module, please follow the below steps.
 (The example code is assumed to be executed in the board.)
 
 1. Generate Python wrapper c++ source by the DMP tool with **python_module** option.
-2. Compile the DV network class sources with position independent code(PIC) option. See [Build an Application](Converted-Network-Usage#build-an-application) for how to build.
+2. Compile the DV network class sources with position independent code(PIC) option and `-ldmp_dv -lboost_python3 -lboost_numpy3` option. See [Build an Application](Converted-Network-Usage#build-an-application) for how to build.
 3. Compile the Python wrapper source with PIC option. Take care that appropriate Python include directory have to be passed to the compiler because the source file depends on python library.
 ```console
 # on the board
@@ -38,6 +38,7 @@ NOTE: A Python code can import the shared library by its name like a normal Pyth
 # -*- coding: utf-8 -*-
 
 import cv2
+import numpy as np
 
 import gnet_wrap as gnw
 
@@ -155,9 +156,9 @@ def get_conv_usec(id: int) -> int:
 
 Returns last time spent for executing convolutional layers in microseconds.
 
-### get_conv_fc_usec()
+### get_fc_usec()
 ```Python
-def get_conv_fc_usec(id: int) -> int:
+def get_fc_usec(id: int) -> int:
 ```
 * `id` ID number of a network object
 
