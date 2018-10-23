@@ -45,7 +45,7 @@ See [Network API](Network-API) for details of the each functions.
 
 
 ## Build an application
-This section shows how to build your application which uses DV network with an example of `dv-sdk/application/CaffeGoogLeNet`.
+This section shows how to build your application which uses DV network with an example of `dv-sdk/application/CaffeGoogLeNet` of sample applications.
 
 The CaffeGoogLeNet application mainly consists of `CaffeGoogLeNet_gen.cpp` (DV network part) and `googleNet.cpp` (application part).
 In addition, `CaffeGoogLeNet_gen.cpp` depends on `dv-sdk/application/common/src/dmp_network.cpp`.
