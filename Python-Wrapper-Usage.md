@@ -21,7 +21,7 @@ $ g++ -std=c++11 -O3 -fPIC -c -I/usr/include/python3.6 -o gnet_wrap.o gnet_wrap.
 
 4. Link the compiled object files to build the dynamic shared library.
 	The name of .so file must be gnet_wrap.so. 
-	For other network, you replace *gnet_wrap* with the value of **python_module** in input file for the tool.
+	For other network, you replace *gnet_wrap* with the value of **python_module** in the input file for the tool.
 ```console
 # on the board
 $ g++ -std=c++11 -shared -fPIC gnet_wrap.o CaffeGoogLeNet_gen.o dmp_network.o -o gnet_wrap.so
