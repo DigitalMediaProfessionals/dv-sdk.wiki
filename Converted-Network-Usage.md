@@ -52,6 +52,6 @@ In addition, `CaffeGoogLeNet_gen.cpp` depends on `dv-sdk/application/common/src/
 Therefore you can build the application by compiling these three sources and linking them.
 Of course, you can make the application by building shared libraries for each sources as the sample application does.
 
-On compiling each source code, please make the compiler to include header files of DV user-space driver and `dmp_network.h` by specifying options such as `-I../../dv-user-driver/include -I../common/include`.
+On compiling each source code, please make the compiler include header files of DV user-space driver and `dmp_network.h` by specifying options such as `-I../../dv-user-driver/include -I../common/include`.
 `CaffeGoogLeNet_gen.cpp` and `dmp_network.cpp` depends on `dmp_network.h` and headers of the driver respectively.
 You can build the application by linking the object files with linker option such as `-L../../dv-user-driver -ldmpdv` to enable DV user-space driver linked dynamically, after the compilation. 
