@@ -46,8 +46,8 @@ net = gnw.create()
 try:
 	# initialize
 	gnw.initialize(net)
-	gnw.load_weights("path/to/DV_weight.bin/")
-	gnw.commit()
+	gnw.load_weights(net, "path/to/DV_weight.bin/")
+	gnw.commit(net)
 
 	# get image
 	img = cv2.imread("path/to/image_file")
