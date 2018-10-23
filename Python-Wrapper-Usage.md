@@ -4,7 +4,7 @@ In the example, .ini file given to the DMP tool is assumed to contain  **python_
 
 # PreRequisite
 - Boost.Python, Boost.Numpy
-- libpython3.6-dev (according your python version)
+- libpython3.6-dev (according to your python version)
 - jinja2
 
 # How to Build
