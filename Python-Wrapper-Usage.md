@@ -32,7 +32,7 @@ This shared library is used as a python module.
 After building the shared library, we introduce how to use a DV network in Python code.
 Here is a sample code (without error check for simplicity).
 
-NOTE: A Python code can import the shared library by its name as a normal module.
+NOTE: A Python code can import the shared library by its name like a normal Python module.
 ```Python
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
