@@ -23,7 +23,7 @@
 ### [変換されたネットワークの利用方法](変換されたネットワークの利用方法) / [Converted Network Usage](Converted-Network-Usage)
 * [ネットワークの入出力レイアウト](ネットワークの入出力レイアウト) / [Network input output layout](Network-input-output-layout)
 * [ネットワークAPI](ネットワークAPI) / [Network API](Network-API)
-* [Pyrhon ラッパ](Python-ラッパーの利用)/ [Python Wrapper](Python-Wrapper-Usage)
+* [Python ラッパ](Python-ラッパーの利用)/ [Python Wrapper](Python-Wrapper-Usage)
 
 ### [カスタムレイヤ](カスタムレイヤ) / [Custom Layer](Custom-layer)
 * [カスタムレイヤのパラメータをエクスポートする](カスタムレイヤのパラメータをエクスポートする) / [Export custom layer parameters](Export-custom-layer-parameters)
