@@ -8,7 +8,7 @@ In the example, .ini file given to the DMP tool is assumed to contain  **python_
 - jinja2
 
 # How to Build
-To create Python wrapper module, please follow the below steps.
+To create the Python wrapper module, please follow the below steps.
 (The example code is assumed to be executed in the board.)
 
 1. Generate Python wrapper c++ source by the DMP tool with **python_module** option.
