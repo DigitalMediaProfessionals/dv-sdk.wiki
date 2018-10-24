@@ -142,9 +142,10 @@ Please be sure to call `np.ascontiguousarray(input)` just before calling this fu
 
 ### get_final_output()
 ```Python
-def put_input(id: int) -> numpy.ndarray:
+def put_input(id: int, index: int) -> numpy.ndarray:
 ```
 * `id` ID number of a network object
+* `index` index of the output of the network
 
 Returns an output from the network.
 
