@@ -24,7 +24,7 @@ $ g++ -std=c++11 -O3 -fPIC -c -I/usr/include/python3.6 -o gnet_wrap.o gnet_wrap.
 	For other network, you replace *gnet_wrap* with the value of **python_module** in the input file for the tool.
 ```console
 # on the board
-$ g++ -std=c++11 -shared -fPIC gnet_wrap.o CaffeGoogLeNet_gen.o dmp_network.o -o gnet_wrap.so -ldmpdv -lboost_python3 -lboost_numpy3  # pass -L option appropriately
+$ g++ -std=c++11 -shared -fPIC gnet_wrap.o CaffeGoogLeNet_gen.o dmp_network.o -o gnet_wrap.so -L/path/to/dv-user-driver -ldmpdv -lboost_python3 -lboost_numpy3  # pass -L option appropriately
 ```
 This shared library is used as a python module.
 
