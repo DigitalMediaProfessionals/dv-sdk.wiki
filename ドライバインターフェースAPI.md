@@ -215,7 +215,7 @@ int dmp_dv_cmdlist_wait(dmp_dv_cmdlist *cmdlist, int64_t exec_id);
 ### `dmp_dv_cmdlist_add_raw`
 ```CPP
 // Memory buffer specification.
-typedef struct dmp_dmp_dv_buf_impl {
+typedef struct dmp_dv_buf_impl {
   union {
     dmp_dv_mem *mem;  // memory handle
     uint64_t rsvd;    // padding to 64-bit size
@@ -233,7 +233,7 @@ typedef struct dmp_dmp_dv_buf_impl {
 #define DMP_DV_DEV_COUNT 3
 
 /// Raw command for execution.
-typedef struct dmp_dmp_dv_cmdraw_impl {
+typedef struct dmp_dv_cmdraw_impl {
   uint32_t size;        // size of this structure
   uint8_t device_type;  // device type
   uint8_t version;      // version of this structure
