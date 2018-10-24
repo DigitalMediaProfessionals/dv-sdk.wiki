@@ -17,6 +17,7 @@
 ## [Converted Network Usage](Converted-Network-Usage)
 * [Network input output layout](Network-input-output-layout)
 * [Network API](Network-API)
+* [Python Wrapper](Python-Wrapper-Usage)
 
 ## [Custom Layer](Custom-layer)
 * [Export custom layer parameters](Export-custom-layer-parameters)
