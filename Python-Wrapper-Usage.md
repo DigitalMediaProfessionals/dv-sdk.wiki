@@ -1,6 +1,6 @@
 This sections describes usage of Python wrapper module for DV network using example of GoogLeNet.
 
-In the example, .ini file given to the DMP tool is assumed to contain  **python_module = gnet_wrap.cpp** entry.
+In the example, .ini file given to the DMP tool is assumed to contain  **python_module = gnet_wrap** entry.
 
 # PreRequisite
 - Boost.Python, Boost.Numpy
