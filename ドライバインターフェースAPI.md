@@ -2,11 +2,11 @@
 
 # コンテキスト
 デバイスを利用するためには、はじめにコンテキストを作成しなくてはなりません。
-`dmp_dv_context*` はコンテキストを利用するためのデータ型です。
+`dmp_dv_context` はコンテキストを利用するためのデータ型です。
 
 ### `dmp_dv_context_create`
 ```CPP
-dmp_dv_context* dmp_dv_context_create();
+dmp_dv_context dmp_dv_context_create();
 ```
 DV アクセラレータのためのコンテキストを作成します。
 この関数はスレッドセーフです。
@@ -15,7 +15,7 @@ DV アクセラレータのためのコンテキストを作成します。
 
 ### `dmp_dv_context_release`
 ```CPP
-void dmp_dv_context_release(dmp_dv_context *ctx);
+void dmp_dv_context_release(dmp_dv_context ctx);
 ```
 DV アクセラレータのためのコンテキストが解放されます（参照カウンタを減らします）。
 `ctx` が不要になったときにこの関数を呼んでください。
@@ -25,7 +25,7 @@ DV アクセラレータのためのコンテキストが解放されます（�
 
 ### `dmp_dv_context_retain`
 ```CPP
-void dmp_dv_context_retain(dmp_dv_context *ctx);
+void dmp_dv_context_retain(dmp_dv_context ctx);
 ```
 
 DV アクセラレータのためのコンテキストをretain します（参照カウンタを増やします）。
@@ -34,7 +34,7 @@ DV アクセラレータのためのコンテキストをretain します（参�
 
 ### `dmp_dv_context_get_info_string`
 ```CPP
-const char *dmp_dv_context_get_info_string(dmp_dv_context* ctx);
+const char *dmp_dv_context_get_info_string(dmp_dv_context ctx);
 ```
 コンテキストの情報を表す、人が読める文字列を返します。
 この関数はスレッドセーフです。
@@ -60,7 +60,7 @@ typedef struct dmp_dv_info_v0_impl {
   int32_t rsvd;                // padding to 64-bits
 } dmp_dv_info_v0;
 
-int dmp_dv_context_get_info(dmp_dv_context* ctx, dmp_dv_info *info);
+int dmp_dv_context_get_info(dmp_dv_context ctx, dmp_dv_info *info);
 ```
 この関数はそれぞれの構造体をコンテキストの情報で埋めます。関数から返るとき、バージョンフィールドが要求されたバージョンフィールド以下で最新のサーポートバージョンに設定されます。また、構造体の各フィールドは、サイズが十分にあるときにのみ設定されます。
 この関数はスレッドセーフです。
@@ -76,7 +76,7 @@ int dmp_dv_context_get_info(dmp_dv_context* ctx, dmp_dv_info *info);
 
 ### `dmp_dv_mem_alloc`
 ```CPP
-dmp_dv_mem dmp_dv_mem_alloc(dmp_dv_context *ctx, size_t size);
+dmp_dv_mem dmp_dv_mem_alloc(dmp_dv_context ctx, size_t size);
 ```
 デバイスにアクセス可能な物理的に連続なメモリチャンクを確保します。メモリはCMA とION を使って確保されます。この関数が呼ばれた時点ではまだユーザーアドレス空間にもカーネルアドレス空間にもマップされていません。この関数はスレッドセーフです。
 * `ctx` DV アクセラレータのためのコンテキストです。 NULL のときエラーが返ります。
@@ -158,11 +158,11 @@ size_t dmp_dv_mem_get_size(dmp_dv_mem mem);
 # コマンドリスト
 コマンドリストは、複数の実行コマンド（例えば、連続した畳み込み操作）を含みます。
 コマンドリストはそれらのコマンドを、複数の操作を一度に低遅延で実行できるハードウェア特有の実行形式へとパックします。
-`dmp_dv_cmdlist*` はコマンドリストのためのデータ型です。
+`dmp_dv_cmdlist` はコマンドリストのためのデータ型です。
 
 ### `dmp_dv_cmdlist_create`
 ```CPP
-dmp_dv_cmdlist *dmp_dv_cmdlist_create(dmp_dv_context *ctx);
+dmp_dv_cmdlist dmp_dv_cmdlist_create(dmp_dv_context ctx);
 ```
 コマンドリストを作成します。この関数はスレッドセーフです。
 * `ctx` DV アクセラレータのためのコンテキストです。NULL のときエラーが返されます。
@@ -171,14 +171,14 @@ dmp_dv_cmdlist *dmp_dv_cmdlist_create(dmp_dv_context *ctx);
 
 ### `dmp_dv_cmdlist_release`
 ```CPP
-void dmp_dv_cmdlist_release(dmp_dv_cmdlist *cmdlist);
+void dmp_dv_cmdlist_release(dmp_dv_cmdlist cmdlist);
 ```
 コマンドリストを解放します（参照カウンタを減らします）。`cmdlist` が不要になった時点でこの関数を呼ばなくてはなりません。この関数はスレッドセーフです。
 * `cmdlist` コマンドリストのハンドルです。NULL のときは無視されます。
 
 ### `dmp_dv_cmdlist_retain`
 ```CPP
-void dmp_dv_cmdlist_retain(dmp_dv_cmdlist *cmdlist);
+void dmp_dv_cmdlist_retain(dmp_dv_cmdlist cmdlist);
 ```
 コマンドリストをretain します（参照カウンタを増やします）。
 この関数はスレッドセーフです。
@@ -186,7 +186,7 @@ void dmp_dv_cmdlist_retain(dmp_dv_cmdlist *cmdlist);
 
 ### `dmp_dv_cmdlist_commit`
 ```CPP
-int dmp_dv_cmdlist_commit(dmp_dv_cmdlist *cmdlist);
+int dmp_dv_cmdlist_commit(dmp_dv_cmdlist cmdlist);
 ```
 コマンドリストをコミットし、さらなる実行に対しデバイス特有の構造を準備します。この関数は異なるコマンドリストに対してのみスレッドセーフです。
 * `cmdlist` コマンドリストのハンドルです。NULL のときエラーが返されます。
@@ -195,7 +195,7 @@ int dmp_dv_cmdlist_commit(dmp_dv_cmdlist *cmdlist);
 
 ### `dmp_dv_cmdlist_exec`
 ```CPP
-int64_t dmp_dv_cmdlist_exec(dmp_dv_cmdlist *cmdlist);
+int64_t dmp_dv_cmdlist_exec(dmp_dv_cmdlist cmdlist);
 ```
 コマンドリストの実行をスケジュールします。各コンテキストには一つの実行キューが結び付けられます。この関数はスレッドセーフです。
 * `cmdlist` コマンドリストのハンドルです。NULL のときエラーが返されます。
@@ -204,7 +204,7 @@ int64_t dmp_dv_cmdlist_exec(dmp_dv_cmdlist *cmdlist);
 
 ### `dmp_dv_cmdlist_wait`
 ```CPP
-int dmp_dv_cmdlist_wait(dmp_dv_cmdlist *cmdlist, int64_t exec_id);
+int dmp_dv_cmdlist_wait(dmp_dv_cmdlist cmdlist, int64_t exec_id);
 ```
 特定のスケジュールされたコマンドが完了するまで待ちます。この関数はスレッドセーフです。
 * `cmdlist` コマンドリストのハンドルです。NULL のときエラーが返されます。
@@ -298,7 +298,7 @@ typedef struct dmp_dv_cmdraw_fc_v0_impl {
   uint16_t rsvd[3];        // padding to 64-bit size
 } dmp_dv_cmdraw_fc_v0;
 
-int dmp_dv_cmdlist_add_raw(dmp_dv_cmdlist *cmdlist, dmp_dv_cmdraw *cmd);
+int dmp_dv_cmdlist_add_raw(dmp_dv_cmdlist cmdlist, struct dmp_dv_cmdraw *cmd);
 ```
 コマンドリストにコマンドを追加します。
 この関数は異なるコマンドリストに対してのみスレッドセーフです。
