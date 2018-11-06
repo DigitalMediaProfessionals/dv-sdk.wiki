@@ -72,11 +72,11 @@ int dmp_dv_context_get_info(dmp_dv_context* ctx, dmp_dv_info *info);
 
 # メモリ管理
 この節ではデバイスにアクセスできるメモリの確保などの関数を説明します。
-`dmp_dv_mem*` はメモリ確保のためのデータ型です。
+`dmp_dv_mem` はメモリ確保のためのデータ型です。
 
 ### `dmp_dv_mem_alloc`
 ```CPP
-dmp_dv_mem* dmp_dv_mem_alloc(dmp_dv_context *ctx, size_t size);
+dmp_dv_mem dmp_dv_mem_alloc(dmp_dv_context *ctx, size_t size);
 ```
 デバイスにアクセス可能な物理的に連続なメモリチャンクを確保します。メモリはCMA とION を使って確保されます。この関数が呼ばれた時点ではまだユーザーアドレス空間にもカーネルアドレス空間にもマップされていません。この関数はスレッドセーフです。
 * `ctx` DV アクセラレータのためのコンテキストです。 NULL のときエラーが返ります。
@@ -86,14 +86,14 @@ dmp_dv_mem* dmp_dv_mem_alloc(dmp_dv_context *ctx, size_t size);
 
 ### `dmp_dv_mem_release`
 ```CPP
-void dmp_dv_mem_release(dmp_dv_mem *mem);
+void dmp_dv_mem_release(dmp_dv_mem mem);
 ```
 確保されたメモリを解放します（参照カウンタを減らします）。`mem` が不要になった時にはこの関数を呼ばなくてはなりません。そのメモリがシステムに返される前に`dmp_dv_mem_unmap()` が自動的に呼ばれます。この関数はスレッドセーフです。
 * `mem` 確保されたメモリのハンドルです。NULLのときは無視されます。
 
 ### `dmp_dv_mem_retain`
 ```CPP
-void dmp_dv_mem_retain(dmp_dv_mem *mem);
+void dmp_dv_mem_retain(dmp_dv_mem mem);
 ```
 確保されたをメモリをretain します（参照カウンタを増やします）。
 この関数はスレッドセーフです。
@@ -101,7 +101,7 @@ void dmp_dv_mem_retain(dmp_dv_mem *mem);
 
 ### `dmp_dv_mem_map`
 ```CPP
-uint8_t *dmp_dv_mem_map(dmp_dv_mem *mem);
+uint8_t *dmp_dv_mem_map(dmp_dv_mem mem);
 ```
 以前に確保されたメモリをユーザーアドレス空間にマップします。
 返されたメモリには書き込みフラグも読み込みフラグも実行フラグも設定されていません。
@@ -113,7 +113,7 @@ uint8_t *dmp_dv_mem_map(dmp_dv_mem *mem);
 
 ### `dmp_dv_mem_unmap`
 ```CPP
-void dmp_dv_mem_unmap(dmp_dv_mem *mem);
+void dmp_dv_mem_unmap(dmp_dv_mem mem);
 ```
 以前確保され、ユーザーアドレス空間にマップされたメモリをアンマップします。
 プログラムはこの関数を繰り返し呼ぶことができます。
@@ -123,7 +123,7 @@ void dmp_dv_mem_unmap(dmp_dv_mem *mem);
 
 ### `dmp_dv_mem_sync_start`
 ```CPP
-int dmp_dv_mem_sync_start(dmp_dv_mem *mem, int rd, int wr);
+int dmp_dv_mem_sync_start(dmp_dv_mem mem, int rd, int wr);
 ```
 デバイスとCPU の間でのメモリバッファの同期を開始します。
 この関数が同じ引数かより少ないフラグ(rd, wr) で何度も呼ばれたとき、何も起こりません。
@@ -136,7 +136,7 @@ int dmp_dv_mem_sync_start(dmp_dv_mem *mem, int rd, int wr);
 
 ### `dmp_dv_mem_sync_end`
 ```CPP
-int dmp_dv_mem_sync_end(dmp_dv_mem *mem);
+int dmp_dv_mem_sync_end(dmp_dv_mem mem);
 ```
 最後に始めたデバイスとCPU の間での同期を終了します。
 次の`dmp_dv_mem_sync_start()` の前にこの関数が再度呼ばれたとき、この関数は何もしない。
@@ -147,7 +147,7 @@ int dmp_dv_mem_sync_end(dmp_dv_mem *mem);
 
 ### `dmp_dv_mem_get_size`
 ```CPP
-size_t dmp_dv_mem_get_size(dmp_dv_mem *mem);
+size_t dmp_dv_mem_get_size(dmp_dv_mem mem);
 ```
 与えられたメモリハンドルのために確保されたメモリサイズ（バイト単位）を返します。
 この関数はスレッドセーフです。
