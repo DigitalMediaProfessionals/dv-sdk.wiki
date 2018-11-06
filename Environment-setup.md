@@ -14,3 +14,5 @@ The distributed SD card images already contains GCC tool chain, so one can build
 
 ## Ubuntu login username and password
 The default Ubuntu username and password is `ubuntu`:`ubuntu`.
+
+NOTE: DMP strongly recommneds you to change the password immediately.
