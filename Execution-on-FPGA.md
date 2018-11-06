@@ -1,6 +1,6 @@
 To execute example applications on the board:
 
-1. Log in to the board
+1. Log in to the board by username `ubuntu` and password `ubuntu`.
 2. Navigate to the folder where application's binaries are located:
 ```
 $ cd ~/dv-sdk/application/bin
