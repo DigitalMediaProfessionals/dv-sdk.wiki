@@ -2,7 +2,7 @@ Here we introduce how to build and run sample application on the FPGA board shor
 
 ## Environment Setup
 
-If you use the SD card image disributed by DMP, all environment for runnning sample applications are available on the FPGA board.
+If you use the SD card image or the eMMC disributed by DMP, all environment for runnning sample applications are available on the FPGA board.
 
 To run the converter tool on your PC, see [Environment setup](Environment-setup).
 
