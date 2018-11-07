@@ -138,7 +138,7 @@ Returns 0 on success, non-zero otherwise.
 size_t dmp_dv_mem_get_size(dmp_dv_mem mem);
 ```
 Returns allocated size in bytes for the provided memory handle. It is thread-safe.
-* `mem` Handle to the allocated memory, when NULL the function will return 0.
+* `mem` Handle to the allocated memory, when NULL the function will return 0 and the error message is set.
 
 Returns size in bytes (can be greater than requested in `dmp_dv_mem_alloc()`) or 0 if `mem` is NULL.
 
