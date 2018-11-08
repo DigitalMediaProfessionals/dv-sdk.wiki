@@ -3,7 +3,7 @@ This sections describes usage of Python wrapper module for DV network using exam
 In the example, .ini file given to the DMP tool is assumed to contain  **python_module = gnet_wrap** entry.
 
 # PreRequisite
-- Boost.Python, Boost.Numpy
+- Boost.Python(libboost-python-dev), Boost.Numpy(libboost-numpy-dev)
 - libpython3.6-dev (according to your python version)
 - jinja2
 
