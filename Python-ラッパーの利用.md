@@ -3,7 +3,7 @@
 この例では、DMP ツールに与えられた.ini ファイルで **python_module == gnet_wrap** と指定されているとします。
 
 # 必要なもの
-- Boost.Python, Boost.Numpy
+- Boost.Python(libboost-python-dev), Boost.Numpy(libboost-numpy-dev)
 - libpython3.6-dev (お使いのPython のバージョンに合わせてご変更ください)
 - jinja2
 
