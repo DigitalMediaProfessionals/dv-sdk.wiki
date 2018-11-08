@@ -47,7 +47,7 @@ In this section, lists of supported layers for Caffe framework are given. In the
 ### Caffe common layer support
 | Group | Support | Future | Limitation |
 |:----- |:-------:|:------:|:---------- |
-| Innder product | :heavy_check_mark: | :heavy_check_mark: | Not all parameter settings are supported |
+| Inner product | :heavy_check_mark: | :heavy_check_mark: | Not all parameter settings are supported. The maximum input size is 16384. |
 | Dropout | :x: | :x: | |
 | Embed - hot encode | :x: | :x: | |
 
