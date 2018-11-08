@@ -139,7 +139,7 @@ int dmp_dv_mem_sync_start(dmp_dv_mem mem, int rd, int wr);
 int dmp_dv_mem_sync_end(dmp_dv_mem mem);
 ```
 最後に始めたデバイスとCPU の間での同期を終了します。
-次の`dmp_dv_mem_sync_start()` の前にこの関数が再度呼ばれたとき、この関数は何もしない。
+次の`dmp_dv_mem_sync_start()` の前にこの関数が再度呼ばれたとき、この関数は何もしないです。
 この関数は異なるメモリハンドルに対してのみスレッドセーフです。
 * `mem` 確保されたメモリのハンドルです。NULL のときエラーが返されます。
 
