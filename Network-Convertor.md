@@ -29,3 +29,4 @@ see [DV Core architecture](Core-architecture) for the detail of DV core.
 ## Supported Deep Learning framework
 Currently the tool supports networks of [Caffe](http://caffe.berkeleyvision.org/) or [Keras](https://keras.io/) frameworks.
 See [this page](Supported-layer-types) for supported layer types.
+NOTE that the tool cannot convert a network whose input size is not defined.
