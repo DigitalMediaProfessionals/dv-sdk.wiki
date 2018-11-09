@@ -7,6 +7,8 @@ The maximum input dimensions are as follows:
 * Depth: 15
 * Channels: 32768
 
+NOTE: The DMP tool cannot convert a network whose input size is not defined.
+
 ### Convolution
 The maximum convolution kernel size is 7x7.
 
