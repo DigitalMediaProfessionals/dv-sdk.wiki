@@ -2,6 +2,7 @@ The network convertor tool converts network models and weights from Deep Learnin
 
 ## Setup
 See [Environment setup](Environment-setup) to setup Python environment.
+It is recommend to run conversion tools on PC insteads on the FPGA board, since the CPU speed and memory size is very limited on the board.
 
 ## Run the script
 
