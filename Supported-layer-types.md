@@ -21,6 +21,8 @@ Currently, not all the layer types are supported by the DV core. In the followin
 
 *Note: Pooling layer by itself is not a considered as a layer. In case a pooling layer can not be merged with an existing convolution layer, then an extra convolution layer is be created, with convolution disabled and pooling parameters set accordingly.
 
+**NOTE**: The DMP tool cannot convert a network whose input size is not defined.
+
 ## Caffe layer support
 
 In this section, lists of supported layers for Caffe framework are given. In the following tables, the `Support` column means currently supported by the conversion tool, and the `Future` column means that layer maybe currently supported by the hardware module, but not yet implemented in the conversion tool; or means that it is planned to be supported in later versions.
