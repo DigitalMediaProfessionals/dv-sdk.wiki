@@ -1,7 +1,7 @@
 # [ホーム](ホーム) / [Home](Home)
 ## [クイックスタート](クイックスタート) / [Quick Start](Quick-Start)
 
-## FAQ
+## よくある質問 / FAQ
 * [ハードウェア関連](ハードウェアに関する質問) / [Hardware related questions](Hardware-related-questions)
 * [SDK 関連](SDK-に関する質問) / [SDK related questions](SDK-related-questions)
 
