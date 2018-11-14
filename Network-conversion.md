@@ -21,7 +21,7 @@ generate_doxy 	= 1              ;If enabled, generate the doxygen documentation 
 generate_dot 	= 1              ;If enabled, add the resulting network graph to documentation using dot format
 ...
 ```
-Please refer to [Input config](Input-config) to see all available configs.
+Please refer to [Input config](Input-Files-to-the-DMP-tool#configuration-file) to see all available configs.
 
 ## Files generated
 * CaffeGoogLeNet_gen.cpp(.h): The source code of converted network configurations.
