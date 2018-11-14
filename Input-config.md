@@ -1,3 +1,5 @@
+# Configuration File
+
 The entire network conversion process is affected by its input .ini file. Here the .ini file of CaffeGoogLeNet is shown as an example, and the descriptions of each field is given.
 ```INI
 [INPUT]
@@ -50,3 +52,9 @@ Similarly, Documentation will be generated in the folder output_folder\name\doc.
 |:----- |:----------- |
 | verbose | If enabled, tool will output additional information to the console. |
 | graphviz_path | Path to graphwiz executable |
+
+# Exporting Network from DL Framework
+This section describes how to export your network from several Deep Learning frameworks for the tool.
+
+# Keras
+Please save your network in a HDF5 file by `model.save()` as described in [Officail FAQ](https://keras.io/getting-started/faq/#how-can-i-save-a-keras-model).
