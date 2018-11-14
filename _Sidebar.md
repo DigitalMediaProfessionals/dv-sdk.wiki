@@ -15,7 +15,7 @@
 * [FPGA 上での実行](FPGA-上での実行) / [Execution on FPGA](Execution-on-FPGA)
 
 ### [ネットワーク変換ツール](ネットワーク変換ツール) / [Network Convertor](Network-Convertor)
-* [設定ファイル](ネットワーク変換ツールへの入力ファイル) / [Input config](Input-config)
+* [入力ファイル](ネットワーク変換ツールへの入力ファイル) / [Inputs](Input-config)
 * [変換されたネットワークの設定](変換されたネットワークの設定) / [Converted network configuration](Converted-network-configuration)
 * [DV コアアーキテクチャ](コアアーキテクチャ) / [DV core architecture](Core-architecture)
 * [サポートしている層の種類](サポートしている層の種類) / [Supported layer types](Supported-layer-types)
