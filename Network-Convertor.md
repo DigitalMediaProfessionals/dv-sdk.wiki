@@ -6,7 +6,7 @@ It is recommend to run conversion tools on PC insteads on the FPGA board, since 
 
 ## Run the script
 
-The conversion tool is written in Python. To run the tool, simply type the following commands in console. (See [Input Config](Input-config) for the details of the input config file.)
+The conversion tool is written in Python. To run the tool, simply type the following commands in console. (See [Input Config](Input-Files-to-the-DMP-tool#configuration-file) for the details of the input config file.)
 
 ```console
 $ cd tool
