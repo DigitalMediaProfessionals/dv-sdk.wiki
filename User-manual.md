@@ -9,7 +9,7 @@
 * [Execution on FPGA](Execution-on-FPGA)
 
 ## [Network Convertor](Network-Convertor)
-* [Input config](Input-config)
+* [Input Files](Input-Files-to-the-DMP-tool)
 * [Converted network configuration](Converted-network-configuration)
 * [DV core architecture](Core-architecture)
 * [Supported layer types](Supported-layer-types)
