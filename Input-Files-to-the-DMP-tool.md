@@ -33,7 +33,7 @@ graphviz_path = C:/graphviz-2.38/release/bin ;	Path to graphwiz executable for g
 ## OUTPUT
 | Field | Default | Description |
 |:----- |:-------:|:----------- |
-| output_folder | | Specify the output folder where all the files will be stored. |
+| output_folder | | Specify the output folder where all the files will be stored. A relative path is relative to a directory where this INI file eixsts. |
 | generate_source | 0 | If enabled, generate the .cpp and .h files for the network configuration, to be compiled later. |
 | generate_doxy | 0 | If enabled, generate the doxygen configuration. |
 | generate_dot | 0 | If enabled, generate the dot file of the network. |
