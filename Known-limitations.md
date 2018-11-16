@@ -21,7 +21,3 @@ The maximum input size to FC is 16384.
 
 ### Custom layer limitations
 Currently the tool cannot handle custom layers that need weights.
-
-## FPGA Board Specific Limitation
-### ZIA C3 
-SD card need be inserted before boot when eMMC boot is enabled.
