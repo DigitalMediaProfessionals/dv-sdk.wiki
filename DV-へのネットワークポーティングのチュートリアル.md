@@ -39,7 +39,7 @@ generate_source = 1
 $ python3 ~/dv-sdk/tool/convertor.py tool.ini
 ```
 
-こうしてDV 用のネットワークのソースコードと重みファイルが`CaffeGoogLeNet` 以下に生成されます。
+こうして、ネットワークのソースコード`CaffeGoogLeNet_gen.cpp` と`CaffeGoogLeNet_gen.h` と、ネットワークの重みファイル`CaffeGoogLeNet_weights.bin` が`CaffeGoogLeNet` 以下に生成されます。
 現在のディレクトリ構成は次のようになっているはずです。
 なお、生成されたファイルの先頭には`tool.ini` の`name` で指定した文字列が付与されます。
 ```console
@@ -53,12 +53,6 @@ $ tree
 |-- deploy.prototxt
 |-- tool.ini
 ```
-
-`CaffeGoogLeNet_gen.cpp` と`CaffeGoogLeNet_gen.h` がネットワークのソースコードです。
-ユーザーアプリケーションはこのソースコードの関数を利用することでDV ネットワークを利用できます。
-`CaffeGoogLeNet_weights.bin` はDV ネットワークの重みファイルです。
-アプリケーション実行時に明示的にロードされます。
-
 
 # DV 用のアプリケーションコードを書く
 次にネットワークを利用したアプリケーションを作成します。
