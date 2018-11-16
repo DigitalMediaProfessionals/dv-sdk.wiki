@@ -24,4 +24,4 @@ Currently the tool cannot handle custom layers that need weights.
 
 ## FPGA Board Specific Limitation
 ### ZIA C3 
-SD card that is inserted after boot from eMMC is not detected.
+SD card need be inserted before boot when eMMC boot is enabled.
