@@ -4,6 +4,9 @@ Please setup the FPGA environment according to [Quick Start](Quick-Start) in adv
 Hereafter, it is assumed that DV SDK is installed under `~/dv-sdk/` and you are in `~/dv-tutorial/` in your PC and FPGA board.
 
 # Export Network
+Export your network.
+For how to export, see [this page](Input-Files-to-the-DMP-tool#exporting-network-from-dl-framework).
+In this tutorial, we use `deploy.prototxt` and `bvlc_googlenet.caffemodel` instread of your network.
 
 # Convert Network
 We use [the DMP tool](Network-Convertor) for converting the network.
