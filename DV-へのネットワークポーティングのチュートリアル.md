@@ -34,7 +34,7 @@ output_folder = ./     ; Output folder is under a directory where this .ini file
 generate_source = 1
 ```
 
-定義ファイルを作成したのち、次のコマンドによりネットワークを変換してください。
+設定ファイルを作成したのち、次のコマンドによりネットワークを変換してください。
 ```console
 $ python3 ~/dv-sdk/tool/convertor.py tool.ini
 ```
