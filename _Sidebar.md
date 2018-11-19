@@ -1,7 +1,7 @@
 # [ホーム](ホーム) / [Home](Home)
 ## [クイックスタート](クイックスタート) / [Quick Start](Quick-Start)
 ## チュートリアル / Tutorial
-* [DV へのネットワークのポーティング](チュートリアル：DV-へのネットワークのポーティング) / [How to port your network to DV](Tutorial:-How-to-port-your-network-to-DV)
+* [DV へのネットワークのポーティング](チュートリアル：DV-へのネットワークのポーティング) / [How to port your network to DV](Tutorial：-How-to-port-your-network-to-DV)
 
 ## よくある質問 / FAQ
 * [ハードウェア関連](ハードウェアに関する質問) / [Hardware related questions](Hardware-related-questions)
