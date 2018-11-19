@@ -64,9 +64,9 @@ Please see [sample code](https://github.com/DigitalMediaProfessionals/dv-tutoria
 A flow of the sample program is as below.
 1. Initialize network.
 2. For each image files
-       1. read and preprocess image
-       2. pass the preprocessed data to the network and execute it
-       3. get and output a result from the network
+     1. read and preprocess image
+     2. pass the preprocessed data to the network and execute it
+     3. get and output a result from the network
 
 ## Initialzie network
 `init_net()` initializes the network.
