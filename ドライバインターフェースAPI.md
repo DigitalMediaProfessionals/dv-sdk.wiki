@@ -39,7 +39,7 @@ const char *dmp_dv_context_get_info_string(dmp_dv_context ctx);
 コンテキストの情報を表す、人が読める文字列を返します。
 この関数はスレッドセーフです。
 
-### dmp_dv_context_get_info
+### `dmp_dv_context_get_info`
 ```CPP
 // Structure with information about the context.
 typedef struct dmp_dv_info_impl {
