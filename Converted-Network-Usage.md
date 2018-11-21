@@ -27,6 +27,7 @@ network.RunNetwork();
 std::vector<float> networkOutput;
 network.get_final_output(networkOutput);
 ```
+Note: It is not guaranteed an input buffer is not changed after `network.RunNetwork()`.
 
 Note: some networks may have more than one output buffers. In this case, one need to pass the index as the secondary parater to `get_final_output()` method, as follows:
 
