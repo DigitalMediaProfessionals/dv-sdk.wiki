@@ -2,15 +2,15 @@
 
 |オフセット|レジスタ|R/W|機能|備考|
 |---:|:---|:---|:---|:---|
-|0x0000|GPI_00|R|DIP_SW(S6) 状態リード||
-|0x0010|GPI_P0|R|Push_SW(S2) 状態リード||
-|0x0014|GPI_P1|R|Push_SW(S3) 状態リード||
-|0x0018|GPI_P2|R|Push_SW(S4) 状態リード||
-|0x001C|GPI_P3|R|Push_SW(S5) 状態リード||
-|0x0020|GPO_0|RW|LED出力(LED1-4)|Read Modify Write 必要|
-|0x0030|GPIO_00||PF_IO0(K12)用 GPIO制御||
-|0x0034|GPIO_01||PF_IO0(K13)用 GPIO制御||
-|0x0038|GPIO_02||PF_IO0(F13)用 GPIO制御||
+|0x0000|[GPI_00](#gpi_00)|R|DIP_SW(S6) 状態リード||
+|0x0010|[GPI_P0](#gpi_p0)|R|Push_SW(S2) 状態リード||
+|0x0014|[GPI_P1](#gpi_p1)|R|Push_SW(S3) 状態リード||
+|0x0018|[GPI_P2](#gpi_p2)|R|Push_SW(S4) 状態リード||
+|0x001C|[GPI_P3](#gpi_p3)|R|Push_SW(S5) 状態リード||
+|0x0020|[GPO_0](#gpo_0)|RW|LED出力(LED1-4)|Read Modify Write 必要|
+|0x0030|[GPIO_00](#gpio_01)||PF_IO0(K12)用 GPIO制御||
+|0x0034|[GPIO_01](#gpio_01)||PF_IO0(K13)用 GPIO制御||
+|0x0038|[GPIO_02](#gpio_02)||PF_IO0(F13)用 GPIO制御||
 
 ### レジスタ詳細
 #### GPI_00
@@ -46,16 +46,23 @@
 |31:1|-|Reserved||
 |0|R|CB S5 の状態(0:Pushなし, 1:Pushあり)||
 
-#### GPO_00
+#### GPO_3
+|ビット|R/W|機能|備考|
+|---:|:---|:---|:---|
+|31:4|-|Reserved||
+|0|R|CB S5 の状態(0:Pushなし, 1:Pushあり)||
+
+#### GPIO_00
 |ビット|R/W|機能|備考|
 |---:|:---|:---|:---|
 |31:2|-|Reserved||
-|1|RW|RF_IO0 DIR(0:Input, 1:Output)|Hi-z出力はInputで対応|
-|0|R|Input時 入力データ||
-|0|RW|Output時 出力データ||
+|3|RW|CB LED4制御(0:OFF, 1:ON)||
+|2|RW|CB LED3制御(0:OFF, 1:ON)||
+|1|RW|CB LED2制御(0:OFF, 1:ON)||
+|0|RW|CB LED1制御(0:OFF, 1:ON)||
 
 
-#### GPO_01
+#### GPIO_01
 |ビット|R/W|機能|備考|
 |---:|:---|:---|:---|
 |31:2|-|Reserved||
@@ -63,7 +70,7 @@
 |0|R|Input時 入力データ||
 |0|RW|Output時 出力データ||
 
-#### GPO_02
+#### GPIO_02
 |ビット|R/W|機能|備考|
 |---:|:---|:---|:---|
 |31:2|-|Reserved||
