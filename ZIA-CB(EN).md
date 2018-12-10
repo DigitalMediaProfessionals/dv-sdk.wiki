@@ -2,12 +2,12 @@
 
 |Offset|Register|R/W|Functionality|Remarks|
 |---:|:---|:---|:---|:---|
-|0x0000|[GPI_00](#gpi_00)|R|DIP_SW(S6) State||
-|0x0010|[GPI_P0](#gpi_p0)|R|Push_SW(S2) State||
-|0x0014|[GPI_P1](#gpi_p1)|R|Push_SW(S3) State||
-|0x0018|[GPI_P2](#gpi_p2)|R|Push_SW(S4) State||
-|0x001C|[GPI_P3](#gpi_p3)|R|Push_SW(S5) State||
-|0x0020|[GPO_0](#gpo_0)|RW|LED(LED1-4)|*Read Modify Write* is required|
+|0x0000|[GPI_00](#gpi_00)|R|DIP Switch(S6) State||
+|0x0010|[GPI_P0](#gpi_p0)|R|Push Button(S2) State||
+|0x0014|[GPI_P1](#gpi_p1)|R|Push Button(S3) State||
+|0x0018|[GPI_P2](#gpi_p2)|R|Push Button(S4) State||
+|0x001C|[GPI_P3](#gpi_p3)|R|Push Button(S5) State||
+|0x0020|[GPO_0](#gpo_0)|RW|General LED(LED1-4)|*Read Modify Write* is required|
 |0x0030|[GPIO_00](#gpio_01)||GPIO control for PF_IO0(K12)||
 |0x0034|[GPIO_01](#gpio_01)||GPIO control for PF_IO1(K13)||
 |0x0038|[GPIO_02](#gpio_02)||GPIO control for PF_IO2(F13)||
