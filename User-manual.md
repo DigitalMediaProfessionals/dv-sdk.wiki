@@ -33,4 +33,4 @@
 * [Known Limitations](Known-limitations)
 * [Connecting FPGA to PC](Connecting-FPGA-PC)
 * [Board specific instructions](Board-specific-instructions)
-
+* [ZIA CB](ZIA-CB(EN))
