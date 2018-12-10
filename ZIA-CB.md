@@ -50,16 +50,18 @@
 |ビット|R/W|機能|備考|
 |---:|:---|:---|:---|
 |31:4|-|Reserved||
-|0|R|CB S5 の状態(0:Pushなし, 1:Pushあり)||
+|3|RW|CB LED4制御(0:OFF, 1:ON)||
+|2|RW|CB LED3制御(0:OFF, 1:ON)||
+|1|RW|CB LED2制御(0:OFF, 1:ON)||
+|0|RW|CB LED1制御(0:OFF, 1:ON)||
 
 #### GPIO_00
 |ビット|R/W|機能|備考|
 |---:|:---|:---|:---|
 |31:2|-|Reserved||
-|3|RW|CB LED4制御(0:OFF, 1:ON)||
-|2|RW|CB LED3制御(0:OFF, 1:ON)||
-|1|RW|CB LED2制御(0:OFF, 1:ON)||
-|0|RW|CB LED1制御(0:OFF, 1:ON)||
+|1|RW|RF_IO0 DIR(0:Input, 1:Output)|Hi-z出力はInputで対応|
+|0|R|Input時 入力データ||
+|0|RW|Output時 出力データ||
 
 
 #### GPIO_01
