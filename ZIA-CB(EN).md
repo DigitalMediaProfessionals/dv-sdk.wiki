@@ -1,0 +1,82 @@
+## Register
+
+|Offset|Register|R/W|Functionality|Remarks|
+|---:|:---|:---|:---|:---|
+|0x0000|[GPI_00](#gpi_00)|R|DIP_SW(S6) State||
+|0x0010|[GPI_P0](#gpi_p0)|R|Push_SW(S2) State||
+|0x0014|[GPI_P1](#gpi_p1)|R|Push_SW(S3) State||
+|0x0018|[GPI_P2](#gpi_p2)|R|Push_SW(S4) State||
+|0x001C|[GPI_P3](#gpi_p3)|R|Push_SW(S5) State||
+|0x0020|[GPO_0](#gpo_0)|RW|LED(LED1-4)|*Read Modify Write* is required|
+|0x0030|[GPIO_00](#gpio_01)||GPIO control for PF_IO0(K12)||
+|0x0034|[GPIO_01](#gpio_01)||GPIO control for PF_IO1(K13)||
+|0x0038|[GPIO_02](#gpio_02)||GPIO control for PF_IO2(F13)||
+
+### Detail of Register
+#### GPI_00
+|bit|R/W|Functionality|Remark|
+|---:|:---|:---|:---|
+|31:4|-|Reserved||
+|3|R|State of CB S6-4 (0:ON, 1:OFF)||
+|2|R|State of CB S6-3 (0:ON, 1:OFF)||
+|1|R|State of CB S6-2 (0:ON, 1:OFF)||
+|0|R|State of CB S6-1 (0:ON, 1:OFF)||
+
+#### GPI_P0
+|bit|R/W|Functionality|Remark|
+|---:|:---|:---|:---|
+|31:1|-|Reserved||
+|0|R|State of CB S2 (0:Not Pushed, 1:Pushed)||
+
+#### GPI_P1
+|bit|R/W|Functionality|Remark|
+|---:|:---|:---|:---|
+|31:1|-|Reserved||
+|0|R|State of CB S3 (0:Not Pushed, 1:Pushed)||
+
+#### GPI_P2
+|bit|R/W|Functionality|Remark|
+|---:|:---|:---|:---|
+|31:1|-|Reserved||
+|0|R|State of CB S4 (0:Not Pushed, 1:Pushed)||
+
+#### GPI_P3
+|bit|R/W|Functionality|Remark|
+|---:|:---|:---|:---|
+|31:1|-|Reserved||
+|0|R|State of CB S5 (0:Not Pushed, 1:Pushed)||
+
+#### GPO_0
+|bit|R/W|Functionality|Remark|
+|---:|:---|:---|:---|
+|31:4|-|Reserved||
+|3|RW|CB LED4 Control(0:OFF, 1:ON)||
+|2|RW|CB LED3 Control(0:OFF, 1:ON)||
+|1|RW|CB LED2 Control(0:OFF, 1:ON)||
+|0|RW|CB LED1 Control(0:OFF, 1:ON)||
+
+#### GPIO_00
+|bit|R/W|Functionality|Remark|
+|---:|:---|:---|:---|
+|31:2|-|Reserved||
+|1|RW|RF_IO0 DIR(0:Input, 1:Output)|Hi-z output is via input.|
+|0|R|Input Data on Input||
+|0|RW|Output Data on Output||
+
+
+#### GPIO_01
+|bit|R/W|Functionality|Remark|
+|---:|:---|:---|:---|
+|31:2|-|Reserved||
+|1|RW|RF_IO1 DIR(0:Input, 1:Output)|Hi-z output is via input.|
+|0|R|Input Data on Input||
+|0|RW|Output Data on Output||
+
+#### GPIO_02
+|bit|R/W|Functionality|Remark|
+|---:|:---|:---|:---|
+|31:2|-|Reserved||
+|1|RW|RF_IO2 DIR(0:Input, 1:Output)|Hi-z output is via input.|
+|0|R|Input Data on Input||
+|0|RW|Output Data on Output||
+
