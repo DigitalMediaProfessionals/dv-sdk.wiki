@@ -2,12 +2,12 @@
 
 |オフセット|レジスタ|R/W|機能|備考|
 |---:|:---|:---|:---|:---|
-|0x0000|[GPI_00](#gpi_00)|R|DIP_SW(S6) 状態リード||
-|0x0010|[GPI_P0](#gpi_p0)|R|Push_SW(S2) 状態リード||
-|0x0014|[GPI_P1](#gpi_p1)|R|Push_SW(S3) 状態リード||
-|0x0018|[GPI_P2](#gpi_p2)|R|Push_SW(S4) 状態リード||
-|0x001C|[GPI_P3](#gpi_p3)|R|Push_SW(S5) 状態リード||
-|0x0020|[GPO_0](#gpo_0)|RW|LED出力(LED1-4)|Read Modify Write 必要|
+|0x0000|[GPI_00](#gpi_00)|R|DIP スイッチ(S6) 状態リード||
+|0x0010|[GPI_P0](#gpi_p0)|R|プッシュボタン(S2) 状態リード||
+|0x0014|[GPI_P1](#gpi_p1)|R|プッシュボタン(S3) 状態リード||
+|0x0018|[GPI_P2](#gpi_p2)|R|プッシュボタン(S4) 状態リード||
+|0x001C|[GPI_P3](#gpi_p3)|R|プッシュボタン(S5) 状態リード||
+|0x0020|[GPO_0](#gpo_0)|RW|汎用LED出力(LED1-4)|Read Modify Write 必要|
 |0x0030|[GPIO_00](#gpio_01)||PF_IO0(K12)用 GPIO制御||
 |0x0034|[GPIO_01](#gpio_01)||PF_IO1(K13)用 GPIO制御||
 |0x0038|[GPIO_02](#gpio_02)||PF_IO2(F13)用 GPIO制御||
