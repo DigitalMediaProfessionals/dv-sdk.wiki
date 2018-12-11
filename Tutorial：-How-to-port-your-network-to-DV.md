@@ -1,3 +1,7 @@
+This tutorial use [this repository](https://github.com/DigitalMediaProfessionals/dv-tutorial) to demonstrate how to port a CNN model. One can get it using the following command:
+```console
+$ git clone https://github.com/DigitalMediaProfessionals/dv-tutorial
+```
 This tutorial introduces how to port a Caffe network to FPGA board with DV, using a network definition file `deploy.prototxt` and a network weight file `bvlc_googlenet.caffemodel` in [the Caffe repository](https://github.com/BVLC/caffe/tree/master/models/bvlc_googlenet).
 
 Please setup the FPGA environment according to [Quick Start](Quick-Start) in advance.
