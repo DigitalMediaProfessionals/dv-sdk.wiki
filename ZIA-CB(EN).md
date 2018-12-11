@@ -26,25 +26,25 @@
 |bit|R/W|Functionality|Remark|
 |---:|:---|:---|:---|
 |31:1|-|Reserved||
-|0|R|State of CB S2 (0:Not Pushed, 1:Pushed)||
+|0|R|State of CB S2 (0:Not Pushed, 1:Pushed)|State is reset to zero upon read|
 
 #### GPI_P1
 |bit|R/W|Functionality|Remark|
 |---:|:---|:---|:---|
 |31:1|-|Reserved||
-|0|R|State of CB S3 (0:Not Pushed, 1:Pushed)||
+|0|R|State of CB S3 (0:Not Pushed, 1:Pushed)|State is reset to zero upon read|
 
 #### GPI_P2
 |bit|R/W|Functionality|Remark|
 |---:|:---|:---|:---|
 |31:1|-|Reserved||
-|0|R|State of CB S4 (0:Not Pushed, 1:Pushed)||
+|0|R|State of CB S4 (0:Not Pushed, 1:Pushed)|State is reset to zero upon read|
 
 #### GPI_P3
 |bit|R/W|Functionality|Remark|
 |---:|:---|:---|:---|
 |31:1|-|Reserved||
-|0|R|State of CB S5 (0:Not Pushed, 1:Pushed)||
+|0|R|State of CB S5 (0:Not Pushed, 1:Pushed)|State is reset to zero upon read|
 
 #### GPO_0
 |bit|R/W|Functionality|Remark|
@@ -59,24 +59,24 @@
 |bit|R/W|Functionality|Remark|
 |---:|:---|:---|:---|
 |31:2|-|Reserved||
-|1|RW|RF_IO0 DIR(0:Input, 1:Output)|Hi-z output is via input.|
-|0|R|Input Data on Input||
-|0|RW|Output Data on Output||
+|1|RW|RF_IO0 DIR(0:Input, 1:Output)|Output will be Hi-z when set to *Input*|
+|0|R|Data Access (*Input* Case)||
+|0|RW|Data Access (*Ouput* Case)||
 
 
 #### GPIO_01
 |bit|R/W|Functionality|Remark|
 |---:|:---|:---|:---|
 |31:2|-|Reserved||
-|1|RW|RF_IO1 DIR(0:Input, 1:Output)|Hi-z output is via input.|
-|0|R|Input Data on Input||
-|0|RW|Output Data on Output||
+|1|RW|RF_IO1 DIR(0:Input, 1:Output)|Output will be Hi-z when set to *Input*|
+|0|R|Data Access (*Input* Case)||
+|0|RW|Data Access (*Ouput* Case)||
 
 #### GPIO_02
 |bit|R/W|Functionality|Remark|
 |---:|:---|:---|:---|
 |31:2|-|Reserved||
-|1|RW|RF_IO2 DIR(0:Input, 1:Output)|Hi-z output is via input.|
-|0|R|Input Data on Input||
-|0|RW|Output Data on Output||
+|1|RW|RF_IO2 DIR(0:Input, 1:Output)|Output will be Hi-z when set to *Input*|
+|0|R|Data Access (*Input* Case)||
+|0|RW|Data Access (*Ouput* Case)||
 
