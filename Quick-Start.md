@@ -42,6 +42,7 @@ $ make
 
 The previous step will build all sample application binaries under `dv-sdk/application/bin`.
 The corresponding weight files needs to be put in the same folder (`*_weights.bin` files). If there are no weight files then one needs to run the conversion tool to generate them.
+Note that we recommend to do this conversion on PC or server because computation resources on a FPGA board is limitted.
 
 For example, to generate the weight file for `CaffeMobileNet` application, run this command:
 ```console
