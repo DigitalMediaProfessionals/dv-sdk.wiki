@@ -1,3 +1,7 @@
+本チュートリアルは弊社の[こちらのリポジトリ](https://github.com/DigitalMediaProfessionals/dv-tutorial)を使います。以下の手順でダウンロードできます。
+```console
+$ git clone https://github.com/DigitalMediaProfessionals/dv-tutorial
+```
 本チュートリアルでは[こちらのリポジトリ](https://github.com/BVLC/caffe/tree/master/models/bvlc_googlenet)のネットワーク定義ファイル`deploy.prototxt` と重みファイル`bvlc_googlenet.caffemodel` を使って、Caffeの ネットワークをDV を搭載したFPGA ボード上に移植する方法を見ていきます。
 DV ネットワークをアプリケーションから使う際の注意点などもみていきます。
 実際に手を動かしてみて実感してみてください。
