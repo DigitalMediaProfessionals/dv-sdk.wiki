@@ -24,6 +24,8 @@ The following steps will assume one is currently in the home folder.
 
 ## Build
 
+The pre-installed SDK also built all demo applications already, so the following steps can be skipped.
+
 Just type `make` in the SDK root folder will build the driver, the utility library and all demo applications in the SDK.
 ```console
 $ cd dv-sdk
