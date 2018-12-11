@@ -49,7 +49,7 @@ $ cd dv-sdk/tool
 $ python3 convertor.py ../application/model/caffe_mobilenet.ini
 ```
 
-Then after a minitor is connected to the board via DisplayPort, one can execute the sample applications to verify the SDK is correctly setup.
+Then after a monitor is connected to the board via HDMI port or display port, one can execute the sample applications to verify the SDK is correctly setup.
 
 For example, to run the Caffe MobileNet sample application, run this command:
 ```console
