@@ -31,6 +31,6 @@
 
 ## Appendix
 * [Known Limitations](Known-limitations)
-* [Connecting FPGA to PC](Connecting-FPGA-PC)
+* [Connecting FPGA to PC](Connecting-AI-FPGA-Module-to-PC)
 * [AI FPGA modules that SDK supports](AI-FPGA-modules-that-SDK-supports)
 * [ZIA CB](ZIA-CB(EN))

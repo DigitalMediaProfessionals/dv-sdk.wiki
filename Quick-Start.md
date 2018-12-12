@@ -11,7 +11,7 @@ To run the converter tool on your PC, see [Environment setup](Environment-setup)
 See [board specific instructions](Board-specific-instructions) for instructions to setup the module.
 
 ## Connect to the module
-Open a terminal and connect to the module. One way to connect to it is described in [Connecting FPGA to PC](Connecting-FPGA-PC) page.
+Open a terminal and connect to the module. One way to connect to it is described in [Connecting AI FPGA Module to PC](Connecting-AI-FPGA-Module-to-PC) page.
 
 After the module is turned on, The default username and password to login to the system is `ubuntu`:`ubuntu`.
 
