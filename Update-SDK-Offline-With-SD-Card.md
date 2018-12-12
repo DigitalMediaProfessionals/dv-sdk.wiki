@@ -17,8 +17,8 @@ To update SDK offline with SD card, do the following steps:
     $ gzip -dc <SD card image> | sudo dd of=/dev/mmcblk0 bs=8388608 oflag=direct iflag=fullblock
     ```
 
-3. Adjust the dip switch to boot from SD card, as the following image shows:
-   ![dip switch](img/dip_switch.jpg)
+3. Adjust the dip switch to boot from SD card, as the following image shows:  
+   ![dip switch](img/dip_switch.jpg)  
    The left most 3 dip switch should be down, up, down to set the board to boot from SD card.
 
 4. Switch on the board, it will run some one time scripts to initialize the environment, then it will automatically reboot.
