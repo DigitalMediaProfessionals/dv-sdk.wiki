@@ -2,10 +2,10 @@ This tutorial use [this repository](https://github.com/DigitalMediaProfessionals
 ```console
 $ git clone https://github.com/DigitalMediaProfessionals/dv-tutorial
 ```
-This tutorial introduces how to port a Caffe network to FPGA board with DV, using a network definition file `deploy.prototxt` and a network weight file `bvlc_googlenet.caffemodel` in [the Caffe repository](https://github.com/BVLC/caffe/tree/master/models/bvlc_googlenet).
+This tutorial introduces how to port a Caffe network to AI FPGA module (referred to as *the module*) with DV, using a network definition file `deploy.prototxt` and a network weight file `bvlc_googlenet.caffemodel` in [the Caffe repository](https://github.com/BVLC/caffe/tree/master/models/bvlc_googlenet).
 
 Please setup the FPGA environment according to [Quick Start](Quick-Start) in advance.
-Hereafter, it is assumed that DV SDK is installed under `~/dv-sdk/` and you are in `~/dv-tutorial/` in your PC and FPGA board.
+Hereafter, it is assumed that DV SDK is installed under `~/dv-sdk/` and you are in `~/dv-tutorial/` in your PC and the module.
 
 # Export Network
 Export your network.
@@ -14,7 +14,7 @@ In this tutorial, we use `deploy.prototxt` and `bvlc_googlenet.caffemodel` instr
 
 # Convert Network
 We use [the DMP tool](Network-Convertor) for converting the network.
-Please do the conversion on a PC because resources on a FPGA board is limited.
+Please do the conversion on a PC because resources on the module is limited.
 For setup for the tool, please refer to [this page](Environment-setup).
 
 At first, please put `deploy.prototxt` and `bvlc_google.caffemodel` under `~/dv-tutorial`.
@@ -153,17 +153,17 @@ $ # copy file main.cpp depends on
 $ cp ~/dv-sdk/application/CaffeGoogLeNet/imagenet_1000_categories.h ~/dv-tutorial/src/
 ```
 
-Copy `~/dv/tutorial/ to the FPGA board and create `main` execution file by `make -j4`.
+Copy `~/dv/tutorial/ to the module and create `main` execution file by `make -j4`.
 ```console
-$ # on FPGA board
+$ # on the module
 $ make -j4
 ```
 
-After this, execute the program on the FPGA board by `sudo bash run.sh`.
+After this, execute the program on the module by `sudo bash run.sh`.
 `run.sh` predicts classes of images that is used in `~/dv-sdk/application`.
 If the output is like the below, the application successed.
 ```console
-$ # on FPGA board
+$ # on the module
 $ sudo bash run.sh
 /home/ubuntu/dv-sdk/application/bin/images/img01.jpg , notebook, notebook computer
 /home/ubuntu/dv-sdk/application/bin/images/img02.jpg , cup

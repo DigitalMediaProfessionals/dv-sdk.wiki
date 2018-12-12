@@ -1,8 +1,8 @@
-The network convertor tool converts network models and weights from Deep Learning frameworks into the format that our FPGA boards can run.
+The network convertor tool converts network models and weights from Deep Learning frameworks into the format that our AI FPGA module (reffered to as *the module*) can run.
 
 ## Setup
 See [Environment setup](Environment-setup) to setup Python environment.
-It is recommend to run conversion tools on PC insteads on the FPGA board, since the CPU speed and memory size is very limited on the board.
+It is recommend to run conversion tools on PC insteads on the module, since the CPU speed and memory size is very limited on the module.
 
 ## Run the script
 

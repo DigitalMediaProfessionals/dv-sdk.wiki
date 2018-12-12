@@ -161,13 +161,13 @@ $ cp ~/dv-sdk/application/CaffeGoogLeNet/imagenet_1000_categories.h ~/dv-tutoria
 
 次に`~/dv-tutorial/` をFPGA ボード上に移して、FPGA ボード上で`make -j4` によりアプリケーションをビルドして`main` 実行ファイルを作成してください。
 ```console
-$ # on FPGA board
+$ # on AI FPGA module
 $ make -j4
 ```
 
 あとはFPGA ボード上でこのプログラムを`sudo bash run.sh` により実行してください。`run.sh` は`~/dv-sdk/application/` で使われる画像ファイルのクラスを推論します。次のような出力が出れば成功です。
 ```console
-$ # on FPGA board
+$ # on AI FPGA module
 $ sudo bash run.sh
 /home/ubuntu/dv-sdk/application/bin/images/img01.jpg , notebook, notebook computer
 /home/ubuntu/dv-sdk/application/bin/images/img02.jpg , cup

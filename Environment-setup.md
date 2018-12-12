@@ -15,7 +15,7 @@ $ python -m pip install numpy protobuf h5py opencv-python jinja2
 ```
 
 ## Build tools
-The distributed SD card images already contains GCC tool chain, so one can build drivers and applications directly on the board.
+The distributed SD card images already contains GCC tool chain, so one can build drivers and applications directly on an AI FPGA module.
 
 ## Ubuntu login username and password
 The default Ubuntu username and password is `ubuntu`:`ubuntu`.

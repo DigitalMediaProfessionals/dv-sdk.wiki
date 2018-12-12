@@ -1,5 +1,5 @@
 To compile the shared library for User-Space Driver:
-1. Log in to the board
+1. Log in to a AI FPGA module
 2. Navigate to the User-Space Driver source folder:
 ```
 $ cd ~/dv-sdk/dv-user-driver
