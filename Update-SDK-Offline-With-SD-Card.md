@@ -34,7 +34,7 @@ To update SDK offline with SD card, do the following steps:
     <enter y if asked whether to overwrite the eMMC>
     ```
 
-6. Switch off the board, then adjust the dip switch again to set the board to boot from eMMC again.  
+6. Switch off the board, then adjust the dip switch again to set the board to boot from eMMC.  
    This time, the left most 3 dip switch should be up, down, down.
 
 7. Switch on the board, it will boot from eMMC and the SDK environment is successfully updated!
