@@ -386,3 +386,14 @@ const char *dmp_dv_get_last_error_message();
 ```
 Returns last error message.
 It might return garbage if several functions will fail from multiple threads simultaneously during this function call.
+
+### `dmp_dv_fpga`device_exists`
+```CPP
+int dmp_dv_fpga_device_exists(dmp_dv_context ctx, int dev_type_id);
+```
+Returns if the dedicated fpga block exists.
+
+* `ctx` Context for working with AI processor, when NULL -1 is returned.
+* `dev_type_id` Device type id. This must be DMP_DV_DEV*.
+
+Returns -1 on invalid argument, 1 if the block exists, 0 otherwise.
