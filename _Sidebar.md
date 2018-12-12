@@ -39,7 +39,7 @@
 
 ### Appendix
 * [SDK の制限](SDK-の制限) / [Known Limitations](Known-limitations)
-* [FPGA をPC に接続する](FPGA-をPC-に接続する) / [Connecting AI FPGA Module to PC](Connecting-AI-FPGA-Module-to-PC)
+* [AI FPGA モジュールをPC に接続する](AI-FPGA-モジュールをPC-に接続する.md) / [Connecting AI FPGA Module to PC](Connecting-AI-FPGA-Module-to-PC)
 * [SDK がサポートしているAI FPGA モジュール](SDK-がサポートしているAI-FPGA-モジュール) / [AI FPGA modules that SDK supports](AI-FPGA-modules-that-SDK-supports)
 * [ZIA CB](ZIA-CB) / [ZIA CB](ZIA-CB(EN))
 
