@@ -1,8 +1,6 @@
 注：このページはまだ書き換える途中です。
 
-ここではサポートしているFPGA ボードごとのイントロダクションを述べます。
-
-# サポートしているFPGA ボード
+# サポートしているAI FPGA モジュール一覧
 * [DMP ZIA&trade; C2](https://www.dmprof.com/jp/product/deeplearning/jupiter.html)
 * [DMP ZIA&trade; C3](https://www.dmprof.com/jp/product/deeplearning/jupiter.html)
 
