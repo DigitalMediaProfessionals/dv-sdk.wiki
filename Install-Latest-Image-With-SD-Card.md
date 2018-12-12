@@ -44,4 +44,4 @@ To install latest image with SD card, do the following steps:
 6. Switch off the board, then adjust the dip switch again to set the board to boot from eMMC.  
    This time, the left most 3 dip switch should be up, down, down.
 
-7. Switch on the board, it will boot from eMMC and the SDK environment is successfully updated!
+7. Switch on the board, it will boot from eMMC and the latest SDK environment is successfully installed!
