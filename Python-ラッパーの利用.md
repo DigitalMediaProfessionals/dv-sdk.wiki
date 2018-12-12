@@ -9,13 +9,13 @@
 
 # ビルド方法
 DV ネットワークのPython ラッパーモジュールを作成するには次のステップに従ってください。
-（なお、サンプルコードはFPGA ボード上で実行されるものとします。）
+（なお、サンプルコードはAI FPGA モジュール上で実行されるものとします。）
 
 1. **python_module** オプションを指定して、DMP ツールからPython ラッパーのC++ ソースコードを生成してください。
 2. 位置独立コード(PIC)のオプション（gcc であれば `-fPIC`）とともに、DV ネットワークのソースコードをコンパイルしてください。コンパイル方法については[アプリケーションのビルド](変換されたネットワークの利用方法#アプリケーションのビルド)をご覧ください。
 3. Python ラッパーのソースコードをPIC オプションとともにコンパイルしてください。そのソースコードではPython ライブラリを用いているので、Python のインクルードディレクトリを適切にコンパイラに渡してください。
 ```console
-# ボード上にて
+# AI FPGA モジュール上にて
 $ g++ -std=c++11 -O3 -fPIC -c -I/usr/include/python3.6 -o gnet_wrap.o gnet_wrap.cpp
 ```
 
@@ -23,7 +23,7 @@ $ g++ -std=c++11 -O3 -fPIC -c -I/usr/include/python3.6 -o gnet_wrap.o gnet_wrap.
 そのファイル名は**gnet_wrap.so** でなくてはなりません。
 ほかのDV ネットワークについては、gnet_wrap の部分をDMP ツール使用時に **python_module** で指定した名前に置き換えてください。
 ```console
-# ボード上にて
+# AI FPGA モジュール上にて
 $ g++ -std=c++11 -shared -fPIC gnet_wrap.o CaffeGoogLeNet_gen.o dmp_network.o -o gnet_wrap.so -L/path/to/dv-user-driver -ldmpdv -lboost_python3 -lboost_numpy3
 ```
 この共有ライブラリがPython モジュールとして扱われます。

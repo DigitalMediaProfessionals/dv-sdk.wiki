@@ -2,12 +2,12 @@
 ```console
 $ git clone https://github.com/DigitalMediaProfessionals/dv-tutorial
 ```
-本チュートリアルでは[こちらのリポジトリ](https://github.com/BVLC/caffe/tree/master/models/bvlc_googlenet)のネットワーク定義ファイル`deploy.prototxt` と重みファイル`bvlc_googlenet.caffemodel` を使って、Caffeの ネットワークをDV を搭載したFPGA ボード上に移植する方法を見ていきます。
-DV ネットワークをアプリケーションから使う際の注意点などもみていきます。
+本チュートリアルでは[こちらのリポジトリ](https://github.com/BVLC/caffe/tree/master/models/bvlc_googlenet)のネットワーク定義ファイル`deploy.prototxt` と重みファイル`bvlc_googlenet.caffemodel` を使って、Caffeの ネットワークをAI FPGA モジュール上に移植する方法を見ていきます。
+ネットワークをアプリケーションから使う際の注意点などもみていきます。
 実際に手を動かしてみて実感してみてください。
 
-なお、始める前に[クイックスタート](クイックスタート) でFPGA 環境を用意してください。
-これ以降ではPC とFPGA の両方で、DV SDK が`~/dv-sdk/` にインストールされているとして説明します。
+なお、始める前に[クイックスタート](クイックスタート) でAI FPGA モジュールを用意してください。
+これ以降ではPC とAI FPGA モジュールの両方で、SDK が`~/dv-sdk/` にインストールされているとして説明します。
 また、特筆がなければ`~/dv-tutorial/` にいるとします。
 
 # ネットワークをエクスポートする
@@ -17,7 +17,7 @@ DV ネットワークをアプリケーションから使う際の注意点な�
 
 # ネットワークを変換する
 ネットワークを変換するには[ネットワーク変換ツール](ネットワーク変換ツール) を使います。
-FPGA ボード上の計算資源は限られているので、サーバーやPC 上で変換を行いましょう。
+AI FPGA モジュール上の計算資源は限られているので、サーバーやPC 上で変換を推奨しています。
 変換ツールのための環境設定については[こちら](環境設定#ホストpc-にpython-をインストールする) をご覧ください。
 
 まずは元のネットワークのファイルを用意します。
@@ -53,15 +53,15 @@ $ python3 ~/dv-sdk/tool/convertor.py tool.ini
 $ tree
 .
 |-- CaffeGoogLeNet                    # generated directory
-|   |-- CaffeGoogLeNet_gen.cpp        # source code of the DV network
-|   |-- CaffeGoogLeNet_gen.h          # source code of the DV network
-|   |-- CaffeGoogLeNet_weights.bin    # weight file of the DV network
+|   |-- CaffeGoogLeNet_gen.cpp        # source code of the network
+|   |-- CaffeGoogLeNet_gen.h          # source code of the network
+|   |-- CaffeGoogLeNet_weights.bin    # weight file of the network
 |-- bvlc_googlenet.caffemodel
 |-- deploy.prototxt
 |-- tool.ini
 ```
 
-# DV 用のアプリケーションコードを書く
+# アプリケーションコードを書く
 次にネットワークを利用したアプリケーションを作成します。
 ここでは簡便のために作成済みのサンプルコードを参考に、ネットワークの利用方法を説明します。
 サンプルプログラムは、コマンドライン引数で指定された画像ファイルの物体クラスを出力する簡単なプログラムです。
@@ -104,7 +104,7 @@ int init_net(CCaffeGoogLeNet &net, void **input_addr)
 画像の読み込みと前処理は`read_and_preprocess_image()` で行っています。
 画像の前処理について次のことを注意してください。
  * 入力画像を転置（縦と横の入れ替え）してください。理由については[こちら](ネットワークの入出力レイアウト) をご覧ください。
- * DV ネットワークの入力データはFP16 型なので、FP16 型へと変換してください。
+ * ネットワークの入力データはFP16 型なので、FP16 型へと変換してください。
  * ネットワークに合わせて適切に画像を正規化してください。
 ```cpp
 // 前処理
@@ -159,13 +159,13 @@ $ # copy file main.cpp depends on
 $ cp ~/dv-sdk/application/CaffeGoogLeNet/imagenet_1000_categories.h ~/dv-tutorial/src/
 ```
 
-次に`~/dv-tutorial/` をFPGA ボード上に移して、FPGA ボード上で`make -j4` によりアプリケーションをビルドして`main` 実行ファイルを作成してください。
+次に`~/dv-tutorial/` をAI FPGA モジュール上に移して、AI FPGA モジュール上で`make -j4` によりアプリケーションをビルドして`main` 実行ファイルを作成してください。
 ```console
 $ # on AI FPGA module
 $ make -j4
 ```
 
-あとはFPGA ボード上でこのプログラムを`sudo bash run.sh` により実行してください。`run.sh` は`~/dv-sdk/application/` で使われる画像ファイルのクラスを推論します。次のような出力が出れば成功です。
+あとはAI FPGA モジュール上でこのプログラムを`sudo bash run.sh` により実行してください。`run.sh` は`~/dv-sdk/application/` で使われる画像ファイルのクラスを推論します。次のような出力が出れば成功です。
 ```console
 $ # on AI FPGA module
 $ sudo bash run.sh

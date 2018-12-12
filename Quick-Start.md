@@ -2,7 +2,8 @@ Here we introduce how to build and run sample application on AI FPGA module (ref
 
 ## Environment Setup
 
-If you use the SD card image or the eMMC disributed by DMP, all environment for runnning sample applications are available on the module.
+The module contains environment for executing sample applications with SDK.
+SDK is preinstalled in a SD card for ZIA C2 or eMMC for ZIA C3.
 
 To run the converter tool on your PC, see [Environment setup](Environment-setup).
 
@@ -35,7 +36,7 @@ $ cd dv-sdk/application
 $ make
 ```
 
-## Run on FPGA
+## Run sample applications on AI FPGA board
 
 The previous step will build all sample application binaries under `dv-sdk/application/bin`.
 The corresponding weight files needs to be put in the same folder (`*_weights.bin` files). If there are no weight files then one needs to run the conversion tool to generate them.
