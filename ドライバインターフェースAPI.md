@@ -381,3 +381,15 @@ const char* dmp_dv_get_last_error_message();
 ```
 最後のエラーメッセージが返されます。
 この関数の呼び出し中に、複数の関数がいくつかあるスレッドにより失敗したとき、この関数は有効な値を返さないことがあります。
+
+
+### `dmp_dv_fpga_device_exists`
+```CPP
+int dmp_dv_fpga_device_exists(dmp_dv_context ctx, int dev_type_id);
+```
+指定されたFPGAブロックが存在するか確認します。
+
+* `ctx` AI プロセッサのためのコンテキストです。NULL のときには-1 が返されます。
+* `dev_type_id` ブロックタイプのID です。`DMP_DV_DEV_*` マクロを指定できます。
+
+不正な引数が渡しされたときは-1 が、FPGA ブロックが存在するときは1 が、そうでもないときは0 が返されます。
