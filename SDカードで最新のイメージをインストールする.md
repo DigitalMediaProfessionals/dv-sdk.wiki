@@ -24,11 +24,11 @@ SDカードで最新のイメージをインストールする手順は以下に
     $ gzip -dc <SD card image> | sudo dd of=/dev/mmcblk0 bs=8388608 oflag=direct iflag=fullblock
     ```
 
-3. Adjust the dip switch to boot from SD card, as the following image shows:  
+3. モジュールボードのディップスイッチを調整して、SDカードからブートするように設定してください。下記写真のように:  
    ![dip switch](img/dip_switch.jpg)  
-   The left most 3 dip switch should be down, up, down to set the board to boot from SD card.
+   左から三つのスイッチは順番に下、上、下になるように設定してください。
 
-4. Switch on the board, it will run some one time scripts to initialize the environment, then it will automatically reboot.
+4. 電源をいれてください。最初の一回目はいろいろの環境初期化スクリプトを実行してから自動的に再起動します。
 
 5. After the board rebooted, login to the system. (The username/password is ubuntu/ubuntu).  
    Then use the following command to install the SDK to the built-in eMMC storage.  
