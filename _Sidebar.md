@@ -13,7 +13,7 @@
 * [SDK ディレクトリの構造](SDK-ディレクトリの構造) / [SDK structure](SDK-structure)
 * [ネットワークの変換](ネットワークの変換) / [Network conversion](Network-conversion)
 * [アプリケーションのビルド](アプリケーションのビルド) / [Build applications](Build-applications)
-* [FPGA 上での実行](FPGA-上での実行) / [Execution on AI FPGA Module](Execution-on-AI-FPGA-Module)
+* [AI FPGA モジュール上での実行](AI-FPGA-モジュール上での実行.md) / [Execution on AI FPGA Module](Execution-on-AI-FPGA-Module)
 
 ### [ネットワーク変換ツール](ネットワーク変換ツール) / [Network Convertor](Network-Convertor)
 * [入力ファイル](ネットワーク変換ツールへの入力ファイル) / [Input Files](Input-Files-to-the-DMP-tool)
