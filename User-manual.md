@@ -5,7 +5,7 @@
 * [SDK structure](SDK-structure)
 * [Network conversion](Network-conversion)
 * [Build applications](Build-applications)
-* [Execution on FPGA](Execution-on-FPGA)
+* [Execution on AI FPGA Module](Execution-on-AI-FPGA-Module)
 
 ## [Network Convertor](Network-Convertor)
 * [Input Files](Input-Files-to-the-DMP-tool)
