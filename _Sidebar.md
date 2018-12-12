@@ -1,7 +1,7 @@
 # [ホーム](ホーム) / [Home](Home)
 ## [クイックスタート](クイックスタート) / [Quick Start](Quick-Start)
 ## チュートリアル / Tutorial
-* [AI FPGA モジュールへのネットワークのポーティング](チュートリアル：AI-FPGA-モジュールへのネットワークのポーティング) / [How to port your network to DV](Tutorial：-How-to-port-your-network-to-DV)
+* [AI FPGA モジュールへのネットワークのポーティング](チュートリアル：AI-FPGA-モジュールへのネットワークのポーティング) / [How to port your network to AI FPGA module](Tutorial：-How-to-port-your-network-to-AI-FPGA-module)
 
 ## よくある質問 / FAQ
 * [ハードウェア関連](ハードウェアに関する質問) / [Hardware related questions](Hardware-related-questions)
