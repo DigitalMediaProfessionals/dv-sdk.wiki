@@ -30,15 +30,15 @@ SDカードで最新のイメージをインストールする手順は以下に
 
 4. 電源をいれてください。最初の一回目はいろいろの環境初期化スクリプトを実行してから自動的に再起動します。
 
-5. After the board rebooted, login to the system. (The username/password is ubuntu/ubuntu).  
-   Then use the following command to install the SDK to the built-in eMMC storage.  
-   **NOTE**: this step will overwrite the entire eMMC storage so be sure to backup any important data before this step.
+5. ボードが再起動したら、システムにログインしてください。(ユーザ名とパスワードはubuntu/ubuntuになります)。  
+   そして下記のコマンドを実行して、イメージをeMMCにインストールしてください。 
+   **注**: このステップはeMMC全体を上書きするため、重要のデータは事前にバックアップをとってください。  
     ```console
     $ cd install_to_emmc
     $ sudo su
-    [sudo] password for ubuntu:<enter ubuntu here>
+    [sudo] password for ubuntu:<ここはubuntuを入力>
     $ ./install_to_emmc.sh
-    <enter y if asked whether to overwrite the eMMC>
+    <eMMCを上書きの確認が出たらyを入力>
     ```
 
 6. Switch off the board, then adjust the dip switch again to set the board to boot from eMMC.  
