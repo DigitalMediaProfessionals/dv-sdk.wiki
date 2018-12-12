@@ -1,4 +1,5 @@
-The Ubuntu environment for DV SDK is distributed as a boot-able SD card image. Here is how to create a boot-able SD card from the image.
+The Ubuntu environment for AI FPGA module is distributed as a boot-able SD card image.
+Here is how to create a boot-able SD card from the image.
 
 ## From Windows
 1. Please install [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/).
