@@ -5,7 +5,7 @@ Here we introduce how to build and run sample application on AI FPGA module (ref
 The module contains environment for executing sample applications with SDK.
 SDK is preinstalled in a SD card for ZIA C2 or eMMC for ZIA C3.
 
-To run the converter tool on your PC, see [Environment setup](Environment-setup).
+To run the network convertor (referred to as *the convertor*) on your PC, see [Environment setup](Environment-setup).
 
 ## AI FPGA Module setup
 See [board specific instructions](Board-specific-instructions) for instructions to setup the module.
@@ -39,7 +39,7 @@ $ make
 ## Run sample applications on AI FPGA board
 
 The previous step will build all sample application binaries under `dv-sdk/application/bin`.
-The corresponding weight files needs to be put in the same folder (`*_weights.bin` files). If there are no weight files then one needs to run the conversion tool to generate them.
+The corresponding weight files needs to be put in the same folder (`*_weights.bin` files). If there are no weight files then one needs to run the convertor to generate them.
 Note that we recommend to do this conversion on PC or server because computation resources on the module is limitted.
 
 For example, to generate the weight file for `CaffeMobileNet` application, run this command:

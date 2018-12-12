@@ -2,7 +2,7 @@ This tutorial use [this repository](https://github.com/DigitalMediaProfessionals
 ```console
 $ git clone https://github.com/DigitalMediaProfessionals/dv-tutorial
 ```
-This tutorial introduces how to port a Caffe network to AI FPGA module (referred to as *the module*) with DV, using a network definition file `deploy.prototxt` and a network weight file `bvlc_googlenet.caffemodel` in [the Caffe repository](https://github.com/BVLC/caffe/tree/master/models/bvlc_googlenet).
+This tutorial introduces how to port a Caffe network to AI FPGA module (referred to as *the module*) with AI processor, using a network definition file `deploy.prototxt` and a network weight file `bvlc_googlenet.caffemodel` in [the Caffe repository](https://github.com/BVLC/caffe/tree/master/models/bvlc_googlenet).
 
 Please setup the FPGA environment according to [Quick Start](Quick-Start) in advance.
 Hereafter, it is assumed that SDK is installed under `~/dv-sdk/` and you are in `~/dv-tutorial/` in your PC and the module.
@@ -43,24 +43,24 @@ After this you convert the network by the next command.
 $ python3 ~/dv-sdk/tool/convertor.py tool.ini
 ```
 
-Then source code of the DV network (`CaffeGoogLeNet_gen.cpp` and `CaffeGoogLeNet_gen.h`) and weight file (`CaffeGoogLeNet_weights.bin`) is created under `CaffeGoogLeNet`.
+Then source code of the network (`CaffeGoogLeNet_gen.cpp` and `CaffeGoogLeNet_gen.h`) and weight file (`CaffeGoogLeNet_weights.bin`) is created under `CaffeGoogLeNet`.
 Current directory composition must be as below.
 (The generated files have a prefix as the same as a string specified in `name` field of `tool.ini`.)
 ```console
 $ tree
 .
 |-- CaffeGoogLeNet                    # generated directory
-|   |-- CaffeGoogLeNet_gen.cpp        # source code of the DV network
-|   |-- CaffeGoogLeNet_gen.h          # source code of the DV network
-|   |-- CaffeGoogLeNet_weights.bin    # weight file of the DV network
+|   |-- CaffeGoogLeNet_gen.cpp        # source code of the network
+|   |-- CaffeGoogLeNet_gen.h          # source code of the network
+|   |-- CaffeGoogLeNet_weights.bin    # weight file of the network
 |-- bvlc_googlenet.caffemodel
 |-- deploy.prototxt
 |-- tool.ini
 ```
 
-# Write Application Code for DV
-Let's create an application using the DV network.
-This section explains how to use the DV network by referring to a sample program for simplicity.
+# Write Application Code for AI processor
+Let's create an application using the network.
+This section explains how to use the network by referring to a sample program for simplicity.
 The sample program simply shows object classes for images specified in command line arguments.
 Please see [sample code](https://github.com/DigitalMediaProfessionals/dv-tutorial/blob/master/main.cpp) after this and put files in [tutorial repository](https://github.com/DigitalMediaProfessionals/dv-tutorial) under `~/dv/tutorial/`.
 
@@ -97,9 +97,9 @@ int init_net(CCaffeGoogLeNet &net, void **input_addr)
 
 ## read and preprocess image
 `read_and_preprocess_image()` reads and preprocesses an image.
-NOTE the following points when preprocessing an image for DV network.
+NOTE the following points when preprocessing an image for the network.
 * transpose an image. [This page](Network-input-output-layout) shows the reason.
-* cast an image to FP16 because an input type of DV network is FP16.
+* cast an image to FP16 because an input type of the network is FP16.
 * normalize an image according to your network.
 ```cpp
 // preprocessing
@@ -115,9 +115,9 @@ void preproc_image(const uint8_t *src, __fp16 *dst, size_t width, size_t height)
 }
 ``` 
 
-## Execute DV Network
-To execute a DV network, we call `RunNetwork()`.
-Writing an input data to a memory region for DV network input, which we get in advance, passes the data to a network.
+## Execute a Network
+To execute a network, we call `RunNetwork()`.
+Writing an input data to a memory region for a network input, which we get in advance, passes the data to a network.
 ```cpp
                 // input image and run network
 		memcpy(net_input_addr, input_buf, width * height * 6);
@@ -129,7 +129,7 @@ Writing an input data to a memory region for DV network input, which we get in a
 ``` 
 
 ## Get A Result from The Network
-We get a result of a DV network by `get_final_output()`.
+We get a result of a network by `get_final_output()`.
 Finally we post-process the output and utilize that.
 ```cpp
 		// get and output result

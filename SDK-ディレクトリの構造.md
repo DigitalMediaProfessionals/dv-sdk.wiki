@@ -18,7 +18,7 @@ SDK root
 │  ├─YOLOv3              : YOLOv3 サンプルのソースコード
 │  └─YOLOv3Camera        : YOLOv3 のカメラバージョンサンプルのソースコード
 ├─dv-fb-driver           : DMP PDC fbdev カーネルドライバのソースコード
-├─dv-kernel-driver       : DMP DV コアのカーネルドライバのソースコード
-├─dv-user-driver         : DMP DV コアのユーザ空間ドライバのソースコード
+├─dv-kernel-driver       : AI プロセッサのカーネルドライバのソースコード
+├─dv-user-driver         : AI プロセッサのユーザ空間ドライバのソースコード
 └─tool                   : ネットワーク変換ツール
 </pre>

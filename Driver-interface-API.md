@@ -8,7 +8,7 @@ To work with the device context must be created first.
 ```CPP
 dmp_dv_context dmp_dv_context_create();
 ```
-Creates context for working with DV accelerator.
+Creates context for working with AI processor.
 It is thread-safe.
 
 Returns Non-NULL on success, NULL on error.
@@ -17,19 +17,19 @@ Returns Non-NULL on success, NULL on error.
 ```CPP
 void dmp_dv_context_release(dmp_dv_context ctx);
 ```
-Releases context for working with DV accelerator (decreases reference counter).
+Releases context for working with AI processor (decreases reference counter).
 Should be called this when `ctx` is no longer needed.
 It is thread-safe.
 
-* `ctx` Context for working with DV accelerator, when NULL it is ignored.
+* `ctx` Context for working with AI processor, when NULL it is ignored.
 
 ### `dmp_dv_context_retain`
 ```CPP
 void dmp_dv_context_retain(dmp_dv_context ctx);
 ```
-Retains context for working with DV accelerator (increases reference counter).
+Retains context for working with AI processor (increases reference counter).
 It is thread-safe.
-* `ctx` Context for working with DV accelerator, when NULL it is ignored.
+* `ctx` Context for working with AI processor, when NULL it is ignored.
 
 ### `dmp_dv_context_get_info_string`
 ```CPP
@@ -61,7 +61,7 @@ struct dmp_dv_info_v0 {
 int dmp_dv_context_get_info(dmp_dv_context ctx, struct dmp_dv_info *info);
 ```
 Fills structure with information about the context. On return, the version field will be set to maximum supported version less or equal to the requested, the fields of the corresponding structure will be set only if the size is enough. It is thread-safe.
-* `ctx` Context for working with DV accelerator, when NULL it is ignored.
+* `ctx` Context for working with AI processor, when NULL it is ignored.
 * `info` Structure to be filled, fields size and version must be set.
 
 Returns 0 on success, non-zero otherwise.
@@ -76,7 +76,7 @@ This section contains functions for allocating and working with memory accessibl
 dmp_dv_mem dmp_dv_mem_alloc(dmp_dv_context ctx, size_t size);
 ```
 Allocates physically continuous chunk of memory accessible to the device. Memory is allocated using ION with CMA and is not yet mapped to user or kernel address space. It is thread-safe.
-* `ctx` Context for working with DV accelerator, when NULL the error is returned.
+* `ctx` Context for working with AI processor, when NULL the error is returned.
 * `size` Memory size in bytes.
 
 Returns handle for the allocated memory or NULL on error.
@@ -151,7 +151,7 @@ Command list contains several commands for execution, e.g. chain of convolution 
 dmp_dv_cmdlist dmp_dv_cmdlist_create(dmp_dv_context ctx);
 ```
 Creates command list. It is thread-safe.
-* `ctx` Context for working with DV accelerator, when NULL the error is returned.
+* `ctx` Context for working with AI processor, when NULL the error is returned.
 
 Returns handle to command list or NULL on error.
 
@@ -350,7 +350,9 @@ int dmp_dv_pack_fc_weights(
     const void *weights, const uint16_t *bias,
     uint8_t *packed_weights, size_t *packed_weights_size);
 ```
-Packs fully connected layer weights and biases into output array possibly rearranging them to match input and output shapes. The function packs weights in NCHW format to the DV input format WHC8 (n_channels / 8, width, height, 8 channels) with rearranging to produce output in DV format WHC8. It is thread-safe.
+Packs fully connected layer weights and biases into output array possibly rearranging them to match input and output shapes.
+The function packs weights in NCHW format to the AI processor input format WHC8 (n_channels / 8, width, height, 8 channels) with rearranging to produce output in AI processor format WHC8.
+It is thread-safe.
 * `c_input` Number of input channels.
 * `h_input` Input height (set to 1 for 1D input).
 * `w_input` Input width (set to 1 for 1D input).

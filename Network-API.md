@@ -3,7 +3,7 @@
 - [Layer Data Structure](#layer-data-structure)
 
 ## Network Class Interface
-The `CDMP_Network` class wraps upon DV user space driver, and provides these interfaces for the converted network application to run:
+The `CDMP_Network` class wraps upon user space driver, and provides these interfaces for the converted network application to run:
 ```CPP
 class CDMP_Network {
   // Internal member definitions.
@@ -128,7 +128,7 @@ Returns pointer to the base of input/output buffer.
 ```CPP
   const dmp_dv_info_v0& get_dv_info()
 ```
-Returns reference to information about DV context.
+Returns reference to information about the SDK context.
 
 
 ## Layer Data Structure

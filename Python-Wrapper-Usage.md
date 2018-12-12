@@ -1,4 +1,4 @@
-This sections describes usage of Python wrapper module for DV network using example of GoogLeNet.
+This sections describes usage of Python wrapper module for a network using example of GoogLeNet.
 
 In the example, .ini file given to the DMP tool is assumed to contain  **python_module = gnet_wrap** entry.
 
@@ -12,7 +12,7 @@ To create the Python wrapper module, please follow the below steps.
 (The example code is assumed to be executed in AI FPGA module (referred to as *the module*).)
 
 1. Generate Python wrapper c++ source by the DMP tool with **python_module** option.
-2. Compile the DV network class sources with position independent code(PIC) option. See [Build an Application](Converted-Network-Usage#build-an-application) for how to build.
+2. Compile the network class sources with position independent code(PIC) option. See [Build an Application](Converted-Network-Usage#build-an-application) for how to build.
 3. Compile the Python wrapper source with PIC option. Take care that appropriate Python include directory have to be passed to the compiler because the source file depends on python library.
 ```console
 # on the module
@@ -29,7 +29,7 @@ $ g++ -std=c++11 -shared -fPIC gnet_wrap.o CaffeGoogLeNet_gen.o dmp_network.o -o
 This shared library is used as a python module.
 
 # Simple Sample
-After building the shared library, we introduce how to use a DV network in Python code.
+After building the shared library, we introduce how to use a network in Python code.
 Here is a sample code (without error check for simplicity).
 
 NOTE: A Python code can import the shared library by its name like a normal Python module.
@@ -47,12 +47,12 @@ net = gnw.create()
 try:
 	# initialize
 	gnw.initialize(net)
-	gnw.load_weights(net, "path/to/DV_weight.bin/")
+	gnw.load_weights(net, "path/to/network_weight.bin/")
 	gnw.commit(net)
 
 	# get image
 	img = cv2.imread("path/to/image_file")
-	## Manipulate image according to DV network rule
+	## Manipulate image according to the network rule
 	...
 	## Be sure to call np.ascontiguousarray() before put_input()
 	img = np.ascontiguousarray(img)
@@ -70,7 +70,7 @@ finally:
 ```
 
 # API Reference
-Here is API reference of `gnet_wrap` Python module (and other Python wrapper module for DV network).
+Here is API reference of `gnet_wrap` Python module (and other Python wrapper module for a network).
 
 ### create()
 ```Python

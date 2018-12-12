@@ -1,6 +1,6 @@
-この節ではDV ネットワークのPython ラッパの使い方を、GoogLeNet を例にして説明します。
+この節ではネットワークのPython ラッパの使い方を、GoogLeNet を例にして説明します。
 
-この例では、DMP ツールに与えられた.ini ファイルで **python_module == gnet_wrap** と指定されているとします。
+この例では、ネットワーク変換ツールに与えられた.ini ファイルで **python_module == gnet_wrap** と指定されているとします。
 
 # 必要なもの
 - Boost.Python(libboost-python-dev), Boost.Numpy(libboost-numpy-dev)
@@ -8,11 +8,11 @@
 - jinja2
 
 # ビルド方法
-DV ネットワークのPython ラッパーモジュールを作成するには次のステップに従ってください。
+ネットワークのPython ラッパーモジュールを作成するには次のステップに従ってください。
 （なお、サンプルコードはAI FPGA モジュール上で実行されるものとします。）
 
 1. **python_module** オプションを指定して、DMP ツールからPython ラッパーのC++ ソースコードを生成してください。
-2. 位置独立コード(PIC)のオプション（gcc であれば `-fPIC`）とともに、DV ネットワークのソースコードをコンパイルしてください。コンパイル方法については[アプリケーションのビルド](変換されたネットワークの利用方法#アプリケーションのビルド)をご覧ください。
+2. 位置独立コード(PIC)のオプション（gcc であれば `-fPIC`）とともに、ネットワークのソースコードをコンパイルしてください。コンパイル方法については[アプリケーションのビルド](変換されたネットワークの利用方法#アプリケーションのビルド)をご覧ください。
 3. Python ラッパーのソースコードをPIC オプションとともにコンパイルしてください。そのソースコードではPython ライブラリを用いているので、Python のインクルードディレクトリを適切にコンパイラに渡してください。
 ```console
 # AI FPGA モジュール上にて
@@ -21,7 +21,7 @@ $ g++ -std=c++11 -O3 -fPIC -c -I/usr/include/python3.6 -o gnet_wrap.o gnet_wrap.
 
 4. コンパイルしてできたオブジェクトファイルを`-ldmpdv -lboost_python3 -lboost_numpy3` オプションとともにリンクして、Python ラッパーとなる動的共有ライブラリを作成してください。
 そのファイル名は**gnet_wrap.so** でなくてはなりません。
-ほかのDV ネットワークについては、gnet_wrap の部分をDMP ツール使用時に **python_module** で指定した名前に置き換えてください。
+ほかのネットワークについては、gnet_wrap の部分をDMP ツール使用時に **python_module** で指定した名前に置き換えてください。
 ```console
 # AI FPGA モジュール上にて
 $ g++ -std=c++11 -shared -fPIC gnet_wrap.o CaffeGoogLeNet_gen.o dmp_network.o -o gnet_wrap.so -L/path/to/dv-user-driver -ldmpdv -lboost_python3 -lboost_numpy3
@@ -29,7 +29,7 @@ $ g++ -std=c++11 -shared -fPIC gnet_wrap.o CaffeGoogLeNet_gen.o dmp_network.o -o
 この共有ライブラリがPython モジュールとして扱われます。
 
 # シンプルサンプル
-ここでは作成したPython モジュールを用いてDV ネットワークの利用方法を、サンプルコードを用いて紹介します。
+ここでは作成したPython モジュールを用いてネットワークの利用方法を、サンプルコードを用いて紹介します。
 なお簡便のためエラーチェックはしません。
 
 注： Python は作成した共有ライブラリを、通常のPython モジュールのように名前を指定して*import* できます。
@@ -47,12 +47,12 @@ net = gnw.create()
 try:
 	# initialize
 	gnw.initialize(net)
-	gnw.load_weights(net, "path/to/DV_weight.bin/")
+	gnw.load_weights(net, "path/to/network_weight.bin/")
 	gnw.commit(net)
 
 	# get image
 	img = cv2.imread("path/to/image_file")
-	## Manipulate image according to DV network rule
+	## Manipulate image according to network rule
 	...
 	## Be sure to call np.ascontiguousarray() before put_input()
 	img = np.ascontiguousarray(img)
@@ -71,13 +71,13 @@ finally:
 
 # API リファレンス
 ここでは`gnet_wrap` Python モジュールのAPI を紹介します。
-これらのAPI はDV ネットワークにおいても同様です。
+これらのAPI はほかのネットワークにおいても同様です。
 
 ### create()
 ```Python
 def create() -> int:
 ```
-対象のDV ネットワークのオブジェクトを作成します。
+対象のネットワークのオブジェクトを作成します。
 
 返値はそのオブジェクトのID 番号です。
 

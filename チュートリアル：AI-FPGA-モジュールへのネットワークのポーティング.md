@@ -28,7 +28,7 @@ AI FPGA モジュール上の計算資源は限られているので、サーバ
 （`tool.ini` での設定は最小限の設定です。さらなる機能を使いたい場合は[ネットワーク変換ツールへの入力ファイル](ネットワーク変換ツールへの入力ファイル) をご覧ください。）
 ```ini
 ; tool.ini
-; This file is configuration for DMP tool
+; This file is configuration for network convertor
 
 [INPUT]
 name = CaffeGoogLeNet                     ; 

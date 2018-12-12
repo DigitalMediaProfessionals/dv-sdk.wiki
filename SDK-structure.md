@@ -18,7 +18,7 @@ SDK root
 │  ├─YOLOv3              : Source code of YOLOv3 sample
 │  └─YOLOv3Camera        : Source code of camera version of YOLOv3 sample
 ├─dv-fb-driver           : Source code of DMP PDC fbdev kernel driver
-├─dv-kernel-driver       : Source code of DMP DV core kernel driver
-├─dv-user-driver         : Source code of DMP DV core user space driver
+├─dv-kernel-driver       : Source code of AI processor kernel driver
+├─dv-user-driver         : Source code of AI processor user space driver
 └─tool                   : Network conversion Python scripts
 </pre>

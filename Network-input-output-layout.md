@@ -1,11 +1,11 @@
-Currently when packaging the convolution weights, the conversion tool will transpose the weight matrixes of its width and height. The reason is that the internal buffer on the FPGA is not that big, so when the dimensions of an input image or the input buffers of hidden layers is too large, the FPGA will partition the run into several tiles. The limitation is on the width axis, so if the width of the input image is too large, the FPGA will need several runs to finish handle the layer.
+Currently when packaging the convolution weights, the network convertor (referred to as *the convertor*) will transpose the weight matrixes of its width and height. The reason is that the internal buffer on the FPGA is not that big, so when the dimensions of an input image or the input buffers of hidden layers is too large, the FPGA will partition the run into several tiles. The limitation is on the width axis, so if the width of the input image is too large, the FPGA will need several runs to finish handle the layer.
 
-Since in most cases the input images will have a larger width than height on its dimension, to minimize the run partitions, it is better to transpose the image to let the height larger than width dimension. Because of this reason, the tool transpose the weight matrixes.
+Since in most cases the input images will have a larger width than height on its dimension, to minimize the run partitions, it is better to transpose the image to let the height larger than width dimension. Because of this reason, the convortor transpose the weight matrixes.
 
 Also the FPGA performcalculations in 16-bits floating points numbers. So the input image need to be converted to 16-bits floating points numbers too. It is estimated that the FP32 to FP16 conversion would be more costly, so the transpose of the image should not cause that much of performance hit.
 
 ## Convolution module I/O layout
-The DV convolution module use the following layout for I/O buffers:
+The convolution module use the following layout for I/O buffers:
 * If the channels of the image <= 8
   + The image data is DWHC format, with each pixel using 16-bits floating point number. D refers to Depth (for 3D input). W refers to Width. H refers to Height. And C refers to Channel.
     - For example, the pixel data of `(d, w, h, c)` will be located at offset = `(d * (W * H * C) + w * (H * C) + h * C + c) * 2` bytes from the beginning of the image.
@@ -26,4 +26,4 @@ Note that although we describe the input/output buffer as image data, it is not 
 ## Fully connected module I/O layout
 The fully connected module treats its input/output buffer as 1D array, so there is no special handling needed.
 
-When directly take the output buffer of convolution module as the input buffer, the conversion tool re-arrange the weight when the dimension W > 1 or H > 1.
+When directly take the output buffer of convolution module as the input buffer, the convortor re-arrange the weight when the dimension W > 1 or H > 1.

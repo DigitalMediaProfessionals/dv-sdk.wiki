@@ -1,12 +1,12 @@
 ## Run the script
-The conversion tool is written in Python. To run the tool, simply type the following commands in console:
+The network convertor is written in Python. To run the network convertor, simply type the following commands in console:
 ```console
 $ cd tool
 $ python convertor.py ../application/model/caffe_googlenet.ini
 ```
 
 ## Input configuration
-The tool script take the .ini file as the configurations the input network, which has the following settings:
+The convertor script take the .ini file as the configurations the input network, which has the following settings:
 ```INI
 [INPUT]
 name = CaffeGoogLeNet            ;<- Put your network name here
