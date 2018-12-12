@@ -6,20 +6,20 @@ SDカードで最新のイメージをインストールする手順は以下に
    https://zia-download.dmprof.com/images/zia-c3-sd-ubu1804-latest.img.gz   
    認証はDMPから取得したユーザー名とパスワードを使ってください。  
 
-   (* One can download the checksum files to check the integrity of the image file.  
+   (* ダウンロードしたイメージファイルの破損チェックは以下のチェックサムファイルを使ってください。  
    https://zia-download.dmprof.com/images/checksums.md5  
    https://zia-download.dmprof.com/images/checksums.sha1  
    https://zia-download.dmprof.com/images/checksums.sha256 )
 
-2. Write the SD card image to a SD card with at least 4GB capacity.  
-   Here are the steps for host PC using Windows or Linux system:
-    ### From Windows
-    1. Please install [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/).
-    2. Decompress the image file with [7-zip](https://www.7-zip.org/) or [WinRAR](https://www.rarlab.com/).
-    3. Write the decompressed image to a SD card.
+2. 容量が4ギガバイト以上のマイクロSDカードを準備して、イメージファイルをSDカードに書き込んでください。  
+   下記はそれぞれホストパソコンがWindowsシステムとLinuxシステムの手順になります:  
+    ### Windowsシステム
+    1. [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/)をインストールしてください。
+    2. [7-zip](https://www.7-zip.org/)あるいは[WinRAR](https://www.rarlab.com/)を使って圧縮ファイルを解凍してください。
+    3. 1でインストールしたツールでイメージファイルをSDカードに書き込んでください。
 
-    ### From Linux
-    Insert the SD Card to the host PC and use the following command:
+    ### Linuxシステム
+    SDカードをホストPCに差し込んで以下の命令を実行してください::
     ```console
     $ gzip -dc <SD card image> | sudo dd of=/dev/mmcblk0 bs=8388608 oflag=direct iflag=fullblock
     ```
