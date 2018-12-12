@@ -2,7 +2,6 @@
 
 ## Quick setup
 * [Environment setup](Environment-setup)
-* [Create boot-able SD card](Create-boot-able-SD-card)
 * [SDK structure](SDK-structure)
 * [Network conversion](Network-conversion)
 * [Build applications](Build-applications)
@@ -28,6 +27,8 @@
 * [Compilation](Driver-compilation)
 * [Driver interface API](Driver-interface-API)
 
+## Update the SDK environment
+* [Create boot-able SD card](Create-boot-able-SD-card)
 
 ## Appendix
 * [Known Limitations](Known-limitations)
