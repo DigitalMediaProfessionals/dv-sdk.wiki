@@ -31,7 +31,7 @@ SDカードで最新のイメージをインストールする手順は以下に
 4. 電源をいれてください。最初の一回目はいろいろの環境初期化スクリプトを実行してから自動的に再起動します。
 
 5. ボードが再起動したら、システムにログインしてください。(ユーザ名とパスワードはubuntu/ubuntuになります)。  
-   そして下記のコマンドを実行して、イメージをeMMCにインストールしてください。 
+   そして下記のコマンドを実行して、イメージをeMMCにインストールしてください。  
    **注**: このステップはeMMC全体を上書きするため、重要のデータは事前にバックアップをとってください。  
     ```console
     $ cd install_to_emmc
@@ -41,7 +41,7 @@ SDカードで最新のイメージをインストールする手順は以下に
     <eMMCを上書きの確認が出たらyを入力>
     ```
 
-6. Switch off the board, then adjust the dip switch again to set the board to boot from eMMC.  
-   This time, the left most 3 dip switch should be up, down, down.
+6. 電源を切ってください。またディップスイッチを調整して、eMMCからブートするように設定してください。  
+   今度は左から三つのスイッチは順番に上、下、下になるように設定してください。
 
-7. Switch on the board, it will boot from eMMC and the latest SDK environment is successfully installed!
+7. 電源を入れてください、eMMCから起動するようになります。最新のイメージを正しくインストールできました!
