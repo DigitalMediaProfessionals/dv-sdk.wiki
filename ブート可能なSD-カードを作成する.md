@@ -1,4 +1,5 @@
-DV SDK のためのUbuntu はブート可能なSD カードイメージとして配布されています。ここではブート可能なSD カードをそのイメージから作成する方法を紹介します。
+AI FPGA モジュールのためのUbuntu はブート可能なSD カードイメージとして配布されています。
+ここではブート可能なSD カードをそのイメージから作成する方法を紹介します。
 
 ## Windows 上で
 1. [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/) をインストールしてください。

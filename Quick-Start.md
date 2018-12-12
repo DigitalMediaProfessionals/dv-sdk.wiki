@@ -15,9 +15,9 @@ Open a terminal and connect to the module. One way to connect to it is described
 
 After the module is turned on, The default username and password to login to the system is `ubuntu`:`ubuntu`.
 
-## DV SDK folder
-In the distributed SD card images, the DV SDK folder named `dv-sdk` is already there under the home folder.
-The DV SDK sturcture is describe in [this page](SDK-structure).
+## SDK folder
+In the distributed SD card images, the SDK folder named `dv-sdk` is already there under the home folder.
+The SDK sturcture is describe in [this page](SDK-structure).
 The following steps will assume one is currently in the home folder.
 
 ## Build

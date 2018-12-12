@@ -5,7 +5,7 @@ $ git clone https://github.com/DigitalMediaProfessionals/dv-tutorial
 This tutorial introduces how to port a Caffe network to AI FPGA module (referred to as *the module*) with DV, using a network definition file `deploy.prototxt` and a network weight file `bvlc_googlenet.caffemodel` in [the Caffe repository](https://github.com/BVLC/caffe/tree/master/models/bvlc_googlenet).
 
 Please setup the FPGA environment according to [Quick Start](Quick-Start) in advance.
-Hereafter, it is assumed that DV SDK is installed under `~/dv-sdk/` and you are in `~/dv-tutorial/` in your PC and the module.
+Hereafter, it is assumed that SDK is installed under `~/dv-sdk/` and you are in `~/dv-tutorial/` in your PC and the module.
 
 # Export Network
 Export your network.
