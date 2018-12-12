@@ -27,7 +27,7 @@
 * [Driver interface API](Driver-interface-API)
 
 ## Update SDK environment
-* [Update SDK offline with SD card](Update-SDK-Offline-With-SD-Card)
+* [Install latest image with SD card](Install-Latest-Image-With-SD-Card)
 
 ## Appendix
 * [Known Limitations](Known-limitations)
