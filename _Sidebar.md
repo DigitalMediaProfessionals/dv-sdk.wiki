@@ -36,7 +36,7 @@
 * [ドライバインターフェースAPI](ドライバインターフェースAPI) / [Driver interface API](Driver-interface-API)
 
 ### SDK環境の更新 / Update SDK Environment
-* [ブート用SD カードイメージを作成する](ブート可能なSD-カードを作成する) / [Create boot-able SD card](Create-boot-able-SD-card)
+* [ブート用SD カードイメージを作成する](ブート可能なSD-カードを作成する) / [Create Bootable SD card](Create-Bootable-SD-card)
 
 ### Appendix
 * [SDK の制限](SDK-の制限) / [Known Limitations](Known-limitations)
