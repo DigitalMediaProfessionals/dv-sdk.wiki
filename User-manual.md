@@ -10,7 +10,6 @@
 ## [Network Convertor](Network-Convertor)
 * [Input Files](Input-Files-to-the-DMP-tool)
 * [Converted network configuration](Converted-network-configuration)
-* [DV core architecture](Core-architecture)
 * [Supported layer types](Supported-layer-types)
 
 ## [Converted Network Usage](Converted-Network-Usage)
