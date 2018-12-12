@@ -1,8 +1,6 @@
 **NOTE**: This page is rewriting now is not complete.
 
-Here are instructions for each supported specific FPGA board.
-
-# Supported FPGA board lists
+# AI FPGA module list
 * DMP ZIA&trade; C2
 * DMP ZIA&trade; C3
 
