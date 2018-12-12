@@ -10,7 +10,6 @@
 ## [ユーザーマニュアル](ユーザーマニュアル) / [User Manuals](User-manual)  
 ### クイックセットアップ / Quick setup
 * [環境設定](環境設定) / [Environment setup](Environment-setup)
-* [ブート用SD カードイメージを作成する](ブート可能なSD-カードを作成する) / [Create boot-able SD card](Create-boot-able-SD-card)
 * [SDK ディレクトリの構造](SDK-ディレクトリの構造) / [SDK structure](SDK-structure)
 * [ネットワークの変換](ネットワークの変換) / [Network conversion](Network-conversion)
 * [アプリケーションのビルド](アプリケーションのビルド) / [Build applications](Build-applications)
@@ -36,6 +35,8 @@
 * [コンパイル](ドライバをコンパイルする) / [Compilation](Driver-compilation)
 * [ドライバインターフェースAPI](ドライバインターフェースAPI) / [Driver interface API](Driver-interface-API)
 
+### SDK環境の更新 / Update SDK Environment
+* [ブート用SD カードイメージを作成する](ブート可能なSD-カードを作成する) / [Create boot-able SD card](Create-boot-able-SD-card)
 
 ### Appendix
 * [SDK の制限](SDK-の制限) / [Known Limitations](Known-limitations)
