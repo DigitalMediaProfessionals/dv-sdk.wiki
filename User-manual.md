@@ -28,7 +28,7 @@
 * [Driver interface API](Driver-interface-API)
 
 ## Update SDK environment
-* [Create boot-able SD card](Create-boot-able-SD-card)
+* [Create Bootable SD card](Create-Bootable-SD-card)
 
 ## Appendix
 * [Known Limitations](Known-limitations)
