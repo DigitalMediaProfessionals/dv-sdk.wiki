@@ -16,7 +16,7 @@ SDカードで最新のイメージをインストールする手順は以下に
     ### Windowsシステム
     1. [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/)をインストールしてください。
     2. [7-zip](https://www.7-zip.org/)あるいは[WinRAR](https://www.rarlab.com/)を使って圧縮ファイルを解凍してください。
-    3. 1でインストールしたツールでイメージファイルをSDカードに書き込んでください。
+    3. 最初のステップでインストールしたツールでイメージファイルをSDカードに書き込んでください。
 
     ### Linuxシステム
     SDカードをホストPCに差し込んで以下の命令を実行してください::
