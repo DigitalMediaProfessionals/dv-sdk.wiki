@@ -4,8 +4,8 @@ Since in most cases the input images will have a larger width than height on its
 
 Also the FPGA performcalculations in 16-bits floating points numbers. So the input image need to be converted to 16-bits floating points numbers too. It is estimated that the FP32 to FP16 conversion would be more costly, so the transpose of the image should not cause that much of performance hit.
 
-## Convolution module I/O layout
-The convolution module use the following layout for I/O buffers:
+## Convolution Block I/O layout
+The convolution block use the following layout for I/O buffers:
 * If the channels of the image <= 8
   + The image data is DWHC format, with each pixel using 16-bits floating point number. D refers to Depth (for 3D input). W refers to Width. H refers to Height. And C refers to Channel.
     - For example, the pixel data of `(d, w, h, c)` will be located at offset = `(d * (W * H * C) + w * (H * C) + h * C + c) * 2` bytes from the beginning of the image.
@@ -23,7 +23,7 @@ The convolution module use the following layout for I/O buffers:
 
 Note that although we describe the input/output buffer as image data, it is not limited to just images. Any data that can represents as 1D, 2D, or 3D arrays with multiple channels can be used.
 
-## Fully connected module I/O layout
-The fully connected module treats its input/output buffer as 1D array, so there is no special handling needed.
+## Fully connected block I/O layout
+The fully connected block treats its input/output buffer as 1D array, so there is no special handling needed.
 
-When directly take the output buffer of convolution module as the input buffer, the convortor re-arrange the weight when the dimension W > 1 or H > 1.
+When directly take the output buffer of convolution block as the input buffer, the convortor re-arrange the weight when the dimension W > 1 or H > 1.

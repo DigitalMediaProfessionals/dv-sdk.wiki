@@ -11,4 +11,4 @@ Ans: It is possible, please see [this section](Build-applications#cross-compilin
 **NOTE: DMP does not support build with cross compile tools.**
 
 ## What layout does the AI processor use for its I/O buffers?
-Ans: For convolution module it uses DWHC layout. For fully connected module it uses 1D array. Please see [Network input output layout](Network-input-output-layout) for detailed description.
+Ans: For convolution block it uses DWHC layout. For fully connected block it uses 1D array. Please see [Network input output layout](Network-input-output-layout) for detailed description.

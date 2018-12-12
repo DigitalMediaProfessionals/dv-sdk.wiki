@@ -2,7 +2,7 @@ The network convertor (referred to as *the convertor*) converts network models a
 
 ## Setup
 See [Environment setup](Environment-setup) to setup Python environment.
-It is recommend to run conversion the convertor on PC insteads on the module, since the CPU speed and memory size is very limited on the module.
+It is recommend to run the convertor on PC instead of the module, since the CPU speed and memory size is very limited on the module.
 
 ## Run the script
 

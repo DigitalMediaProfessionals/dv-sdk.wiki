@@ -17,7 +17,7 @@ The result of the documentation is available at `CaffeGoogLeNet/doc/html/html/in
 
 ## Source code of network configuration
 
-The convertor generate source code of network configuration, which currently contains register settings of convolution and fully connected modules. A short overview of the generated source code is given below using the CaffeGoogLeNet as example.
+The convertor generate source code of network configuration, which currently contains register settings of convolution and fully connected blocks. A short overview of the generated source code is given below using the CaffeGoogLeNet as example.
 
 If one checks the network class definition, for instance in `CaffeGoogLeNet_gen.h`, it is defined as follows:
 
