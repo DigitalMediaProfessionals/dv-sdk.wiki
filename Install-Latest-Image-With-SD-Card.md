@@ -30,8 +30,8 @@ To install latest image with SD card, do the following steps:
 
 4. Switch on the board, it will run some one time scripts to initialize the environment, then it will automatically reboot.
 
-5. After the board rebooted, login to the system. (The username/password is ubuntu/ubuntu).
-   Then use the following command to install the SDK to the built-in eMMC storage.
+5. After the board rebooted, login to the system. (The username/password is ubuntu/ubuntu).  
+   Then use the following command to install the SDK to the built-in eMMC storage.  
    **NOTE**: this step will overwrite the entire eMMC storage so be sure to backup any important data before this step.
     ```console
     $ cd install_to_emmc
