@@ -1,4 +1,6 @@
-To update SDK offline with SD card, do the following steps:
+If one does not setup internet connection for the AP FPGA module, one can still install latest image with SD card.
+
+To install latest image with SD card, do the following steps:
 
 1. Download the latest SDK SD card image from DMP server:   
    https://zia-download.dmprof.com/images/zia-c3-sd-ubu1804-latest.img.gz   
