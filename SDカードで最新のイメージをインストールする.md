@@ -11,7 +11,7 @@ SDカードで最新のイメージをインストールする手順は以下に
    https://zia-download.dmprof.com/images/checksums.sha1  
    https://zia-download.dmprof.com/images/checksums.sha256 )
 
-2. 容量が4ギガバイト以上のマイクロSDカードを準備して、イメージファイルをSDカードに書き込んでください。  
+2. 容量が8ギガバイト以上のマイクロSDカードを準備して、イメージファイルをSDカードに書き込んでください。  
    下記はそれぞれホストパソコンがWindowsシステムとLinuxシステムの手順になります:  
     ### Windowsシステム
     1. [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/)をインストールしてください。
@@ -21,7 +21,7 @@ SDカードで最新のイメージをインストールする手順は以下に
     ### Linuxシステム
     SDカードをホストPCに差し込んで以下の命令を実行してください::
     ```console
-    $ gzip -dc <SD card image> | sudo dd of=/dev/mmcblk0 bs=8388608 oflag=direct iflag=fullblock
+    $ gzip -dc <SD card image> | sudo dd of=/dev/mmcblk0 bs=8M oflag=direct iflag=fullblock
     ```
 
 3. モジュールボードのディップスイッチを調整して、SDカードからブートするように設定してください。下記写真のように:  
@@ -37,11 +37,18 @@ SDカードで最新のイメージをインストールする手順は以下に
     $ cd install_to_emmc
     $ sudo su
     [sudo] password for ubuntu:<ここはubuntuを入力>
-    $ ./install_to_emmc.sh
+    ```
+    `install_to_emmc.sh`のスクリプトには二つのオプションがあります:
+    * `--same` は現在のSDカードのコンテンツを全部そのままeMMCにコピーします、これはssh host keys、`/etc/hostname`と`/etc/hosts`を含めます。
+    * `--new` は現在のSDカードのコンテンツをeMMCにコピーした上、新しいssh host keys生成し、`/etc/hostname`と`/etc/hosts`はボードのMACアドレスを基づいて更新します。
+    
+    一般的にボードを一個だけ持っているなら`--same`のオプションを使います、何枚のボードを更新する場合は`--new`のオプションを使ってください。
+    ```
+    $ ./install_to_emmc.sh --same
     <eMMCを上書きの確認が出たらyを入力>
     ```
 
 6. 電源を切ってください。またディップスイッチを調整して、eMMCからブートするように設定してください。  
    今度は左から三つのスイッチは順番に上、下、下になるように設定してください。
 
-7. 電源を入れてください、eMMCから起動するようになります。最新のイメージを正しくインストールできました!
+7. 電源を入れてください、eMMCから起動するようになります。
