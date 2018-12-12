@@ -41,7 +41,7 @@
 ### Appendix
 * [SDK の制限](SDK-の制限) / [Known Limitations](Known-limitations)
 * [FPGA をPC に接続する](FPGA-をPC-に接続する) / [Connecting FPGA to PC](Connecting-FPGA-PC)
-* [ボードごとのイントロダクション](ボードごとのイントロダクション) / [Board specific instructions](Board-specific-instructions)
+* [SDK がサポートしているAI FPGA モジュール](SDK-がサポートしているAI-FPGA-モジュール) / [Board specific instructions](Board-specific-instructions)
 * [ZIA CB](ZIA-CB) / [ZIA CB](ZIA-CB(EN))
 
 ## [ネットワーク変換ツールの内部](ネットワーク変換ツールの内部) / [Tool Internals](Tool-Internals)
