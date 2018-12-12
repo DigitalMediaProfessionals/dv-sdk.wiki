@@ -1,5 +1,5 @@
 # FAQ lists
-1. [Where is hardware-related manuals?](#
+1. [Where is hardware-related manuals?](#where-is-hardware-related-manuals)
 2. [How to setup the XXX AI FPGA module?](#how-to-setup-the-xxx-ai-fpga-module)
 3. [I can't connect my PC to the FPGA.](#i-cant-connect-my-pc-to-the-fpga)
 
