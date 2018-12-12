@@ -1,4 +1,4 @@
-If one does not setup internet connection for the AP FPGA module, one can still install latest image with SD card.
+If one does not setup internet connection for the AI FPGA module, one can still install latest image with SD card.
 
 To install latest image with SD card, do the following steps:
 
