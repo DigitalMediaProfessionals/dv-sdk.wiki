@@ -387,7 +387,7 @@ const char *dmp_dv_get_last_error_message();
 Returns last error message.
 It might return garbage if several functions will fail from multiple threads simultaneously during this function call.
 
-### `dmp_dv_fpga`device_exists`
+### `dmp_dv_fpga_device_exists`
 ```CPP
 int dmp_dv_fpga_device_exists(dmp_dv_context ctx, int dev_type_id);
 ```
