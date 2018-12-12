@@ -1,8 +1,8 @@
-The network convertor (referred to as *the convertor*) converts network models and weights from Deep Learning frameworks into the format that our AI FPGA module (reffered to as *the module*) can run.
+The network convertor (referred to as *the convertor*) converts network models and weights from Deep Learning frameworks into the format that our AI FPGA module (reffered to as *MODULE*) can run.
 
 ## Setup
 See [Environment setup](Environment-setup) to setup Python environment.
-It is recommend to run the convertor on PC instead of the module, since the CPU speed and memory size is very limited on the module.
+It is recommend to run the convertor on PC instead of MODULE, since the CPU speed and memory size is very limited on MODULE.
 
 ## Run the script
 

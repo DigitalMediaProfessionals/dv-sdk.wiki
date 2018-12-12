@@ -1,6 +1,6 @@
-To execute example applications on AI FPGA module (referred to as *the module*):
+To execute example applications on AI FPGA module (referred to as *MODULE*):
 
-1. Log in to the module by username `ubuntu` and password `ubuntu`.
+1. Log in to MODULE by username `ubuntu` and password `ubuntu`.
 2. Navigate to the folder where application's binaries are located:
 ```
 $ cd ~/dv-sdk/application/bin
@@ -15,7 +15,7 @@ for CaffeGoogLeNet example CaffeGoogLeNet_weights.bin file must be present.
 ```
 ls images/
 ```
-5. Ensure that monitor is connected to the display port output of the module (example applications generate graphical output, so they fail to execute when no monitor is connected).
+5. Ensure that monitor is connected to the display port output of MODULE (example applications generate graphical output, so they fail to execute when no monitor is connected).
 6. Execute application:
 ```
 sudo ./CaffeGoogleNet
