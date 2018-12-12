@@ -2,7 +2,12 @@ To update SDK offline with SD card, do the following steps:
 
 1. Download the latest SDK SD card image from DMP server:   
    https://zia-download.dmprof.com/images/zia-c3-sd-ubu1804-latest.img.gz   
-   You will need to authenticate with username/password from DMP.
+   You will need to authenticate with username/password from DMP.  
+
+   (* One can download the checksum files to check the integrity of the image file.  
+   https://zia-download.dmprof.com/images/checksums.md5  
+   https://zia-download.dmprof.com/images/checksums.sha1  
+   https://zia-download.dmprof.com/images/checksums.sha256 )
 
 2. Write the SD card image to a SD card with at least 4GB capacity.  
    Here are the steps for host PC using Windows or Linux system:
