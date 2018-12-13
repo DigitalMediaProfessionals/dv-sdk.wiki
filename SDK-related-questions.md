@@ -2,6 +2,7 @@
 1. [How to login to the system (username/password)?](#how-to-login-to-the-system-usernamepassword)
 2. [Can I cross compile the drivers and applications on my host PC?](#can-i-cross-compile-the-drivers-and-applications-on-my-host-pc)
 3. [What layout does the AI processor use for its I/O buffers?](#what-layout-does-the-ai-processor-use-for-its-io-buffers)
+4. [When I run the network convertor, it returns ModuleNotFoundError: No module named 'google'.](when-i-run-the-network-convertor-it-returns-modulenotfounderror-no-module-named-google)
 
 ## How to login to the system (username/password)?
 Ans: The default user account ans password is `ubuntu`:`ubuntu`. 
@@ -12,3 +13,10 @@ Ans: It is possible, please see [this section](Build-applications#cross-compilin
 
 ## What layout does the AI processor use for its I/O buffers?
 Ans: For convolution block it uses DWHC layout. For fully connected block it uses 1D array. Please see [Network input output layout](Network-input-output-layout) for detailed description.
+
+## When I run the network convertor, it returns ModuleNotFoundError: No module named 'google'.
+Ans: Some packages required by the network convertor is not installed. If the board is connected to internet, one can run the following command to install required packages:
+```console
+$ sudo apt install python3-protobuf python3-h5py python3-jinja2
+```
+If the board is not connected to internet, please follow the instructions on [this page](Install-Latest-Image-With-SD-Card) to update to latest SDK image.
