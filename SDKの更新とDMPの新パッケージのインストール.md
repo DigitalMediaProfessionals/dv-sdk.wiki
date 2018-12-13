@@ -38,7 +38,7 @@ DMPリポジトリを設定完了後、DMPが提供するパッケージは他�
 
 ## DMPが提供するパッケージ
 
-| Package | Description |
+| パッケージ | 説明 |
 |:------- |:----------- |
 | zia-driver-c3 | ZIA C3 AI FPGAモジュールのドライバパッケージ |
 | zia-firmware-c3-emmc-100mhz | eMMCから起動時のファームウェア |
