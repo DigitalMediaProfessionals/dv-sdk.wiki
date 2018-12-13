@@ -6,9 +6,8 @@ SDK はGitHub 上ですべてオープンソースで公開されています。
 SDK のソースを更新したい場合は以下のコマンドを実行してください。
 ```console
 $ cd dv-sdk
-$ git pull
-$ git submodule foreach git checkout master
-$ git submodule foreach git pull
+$ git checkout master --recurse-submodules
+$ git pull --recurse-submodules
 ```
 
 ## DMP パッケージの更新と新DMP パッケージのインストール
