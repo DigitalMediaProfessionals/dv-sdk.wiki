@@ -35,6 +35,7 @@
 * [ドライバインターフェースAPI](ドライバインターフェースAPI) / [Driver interface API](Driver-interface-API)
 
 ### SDK環境の更新 / Update SDK Environment
+* [SDKの更新とDMPの新パッケージのインストール](SDKの更新とDMPの新パッケージのインストール) / [Update SDK or add new DMP packages from internet](Update-SDK-or-Add-New-DMP-Packages-from-Internet)
 * [SDカードで最新のイメージをインストールする](SDカードで最新のイメージをインストールする) / [Install latest image with SD card](Install-Latest-Image-With-SD-Card)
 
 ### Appendix
