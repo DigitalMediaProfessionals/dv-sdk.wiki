@@ -1,8 +1,9 @@
-AI FPGAモジュールがインターネットに接続している場合はSDKの更新とDMPの新パッケージのインストールは簡単にできます。
+AI FPGA モジュールがインターネットに接続している場合はSDK の更新とDMP の新パッケージのインストールを簡単にできます。
 
-## SDKの更新
+## SDK の更新
 
-SDKはGitHub上で全部オープンソースで公開しています。SDKのソースを更新したい場合は以下のコマンドを実行してください。
+SDK はGitHub 上ですべてオープンソースで公開されています。
+SDK のソースを更新したい場合は以下のコマンドを実行してください。
 ```console
 $ cd dv-sdk
 $ git pull
@@ -10,39 +11,43 @@ $ git submodule foreach git checkout master
 $ git submodule foreach git pull
 ```
 
-## DMPパッケージの更新と新DMPパッケージのインストール
+## DMP パッケージの更新と新DMP パッケージのインストール
 
-DMPが提供するパッケージはaptリポジトリを設置しています。ドライバ、ファームウェア、あるいは他のカーネルソースとかの新パッケージはUbuntuのaptコマンドからインストールできます。ただしまずはaptをDMP側のリポジトリを使うように設定する必要があります。
+DMP はAPT リポジトリを設置しています。
+ドライバ、ファームウェア、あるいは他のカーネルソースなどの新パッケージはUbuntu のapt コマンドからインストールできます。
+ただしAPT をDMP のリポジトリを使うように設定する必要があります。
 
-下記の手順でaptをDMP側のリポジトリを使うように設定します。
+下記の手順でAPT にDMP のリポジトリを設定します。
 
-1. ログイン情報のaptコンフィグファイルを作ります。
+1. ログイン情報のAPT コンフィグファイルを作ります。
     ```console
     $ sudo touch /etc/apt/auth.conf
     $ sudo chmod 0600 /etc/apt/auth.conf
     $ echo "machine zia-download.dmprof.com login <user> password <password>" | sudo tee -a /etc/apt/auth.conf
     ```
-    上記のコマンドにはDMPから取得したユーザー名とパスワードの認証情報をいれてください。
+    上記のコマンドにはDMP から取得したユーザー名とパスワードをいれてください。
  
-2. DMPのリポジトリをソースリストに追加。
+2. DMP のリポジトリをソースリストに追加。
     ```console
     $ echo "deb https://zia-download.dmprof.com/apt/ubu1804/ /" | sudo tee -a /etc/apt/sources.list.d/dmp.list
     ```
-3. aptパッケージリストを更新。
+3. APT パッケージリストを更新。
     ```console
     $ sudo apt update
     ```
 
-DMPリポジトリを設定完了後、DMPが提供するパッケージは他のUbuntuパッケージと同じように更新やインストールできます。  
-例えば、`sudo apt upgrade`はDMPパッケージを含めて全部のインストールされているパッケージを最新バージョンに更新します。`sudo apt install <package name>`は新しいDMPパッケージをインストールできます。
+DMP リポジトリの設定完了後、DMP が提供するパッケージを他のUbuntu パッケージと同じように更新やインストールできます。  
+例えば、`sudo apt upgrade`はDMP パッケージを含めたすべてのインストールされているパッケージを最新バージョンに更新します。
+`sudo apt install <package name>`は新しいDMP パッケージをインストールできます。
 
-## DMPが提供するパッケージ
+## DMP が提供するパッケージ
 
 | パッケージ | 説明 |
 |:------- |:----------- |
-| zia-driver-c3 | ZIA C3 AI FPGAモジュールのドライバパッケージ |
-| zia-firmware-c3-emmc-100mhz | eMMCから起動時のファームウェア |
-| zia-firmware-c3-sd-100mhz | SDカードから起動時のファームウェア |
+| zia-driver-c3 | ZIA C3 AI FPGA モジュールのドライバパッケージ |
+| zia-firmware-c3-emmc-100mhz | eMMC から起動時のファームウェア |
+| zia-firmware-c3-sd-100mhz | SD カードから起動時のファームウェア |
 | zia-kernel-source-c3 | カーネルソースのパッケージ |
 
-例：`sudo apt install zia-kernel-source-c3`はカーネルソースを`/home/ubuntu/kernel/`にインストールします。カーネルソースはカーネルドライバーをビルドするとき必要になります。
+例：`sudo apt install zia-kernel-source-c3`はカーネルソースを`/home/ubuntu/kernel/`にインストールします。
+カーネルソースはカーネルドライバーをビルドするとき必要になります。
