@@ -372,8 +372,8 @@ const char* dmp_dv_get_version_string();
 ドライバインターフェースのバージョン文字列を返します。
 この関数はスレッドセーフです。
 
-返される文字列は**MAJOR.MINOR.SUB** で始まります。
-例えば "0.1.0 Initial release" です。
+返される文字列は **HW_MAJOR.HW_MINOR.YYYYMMDD** で始まります。
+例えば "7.0.20181214" です。
 
 ### `dmp_dv_get_last_error_message`
 ```CPP
