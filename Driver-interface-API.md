@@ -378,7 +378,10 @@ const char *dmp_dv_get_version_string();
 Returns version string of the driver interface.
 It is thread-safe.
 
-The returned string starts with MAJOR.MINOR.SUB for example "0.1.0 Initial release".
+The returned string starts with HW_MAJOR.HW_MINOR.YYYYMMDD for example "7.0.20181214":
+  * HW_MAJOR - supported hardware revision major,
+  * HW_MINOR - supported hardware revision minor,
+  * YYYYMMDD - release date.
 
 ### `dmp_dv_get_last_error_message`
 ```CPP
