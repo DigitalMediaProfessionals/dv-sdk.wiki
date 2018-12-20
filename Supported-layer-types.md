@@ -195,4 +195,5 @@ None of the function in the groups Noise, Own Layers, Loss and Metrics are suppo
 | TanH | :heavy_check_mark: | :heavy_check_mark: | |
 | Sigmoid | :heavy_check_mark: | :heavy_check_mark: | |
 | Hard_sigmoid | :x: | :x: | |
+| Softmax | :heavy_check_mark: | :heavy_check_mark: | |
 | Linear | :heavy_check_mark: | :heavy_check_mark: | |
