@@ -19,12 +19,16 @@ The best was is to use Ubuntu of the same version as on MODULE: 18.04 (16.04 wor
 ```bash
 $ sudo apt-get install gcc-aarch64-linux-gnu g++-aarch64-linux-gnu
 ```
-2. Copy required libraries from MODULE:
+2. Get DV SDK from GitHub: (Or copy the dv-sdk folder from the MODULE.)
+```bash
+$ git clone https://github.com/DigitalMediaProfessionals/dv-sdk --recurse-submodules
+```
+3. Copy required libraries from MODULE. One can use the `scp` command if the MODULE is connected to ether net:
 ```bash
 $ scp ubuntu@ai_fpga_module:/usr/lib/libagg.a dv-sdk/application/common/lib/
 $ scp ubuntu@ai_fpga_module:/usr/lib/libdmpdv.so dv-sdk/dv-user-driver/
 ```
-3. Execute make:
+4. Execute make:
 ```bash
 $ cd dv-sdk/application
 $ make
