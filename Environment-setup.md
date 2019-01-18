@@ -8,7 +8,7 @@ After Python is installed, run one of the following commands to install necessar
 `apt-get` is faster but some packages do not exist depending on OS version.
 If such packages is not available as `apt` package, use `pip` command instead.
 ```console
-$ apt-get install python3-numpy python3-protobuf python3-h5py python3-opencv python3-jinaj2
+$ apt-get install python3-numpy python3-protobuf python3-h5py python3-opencv python3-jinja2
 ```
 ```console
 $ python -m pip install numpy protobuf h5py opencv-python jinja2
