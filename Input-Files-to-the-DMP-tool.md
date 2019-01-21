@@ -10,13 +10,13 @@ origin = CAFFE
 
 [OUTPUT]
 output_folder = ../		;Output folder root. Actual output is in output_folder/name	
-generate_source = 1		;If enabled, generate the .cpp and .h class for the network
-generate_doxy 	= 1		;If enabled, generate the doxygen documentation for the generate code 
-generate_dot 	= 1		;If enabled, add the resulting network graph to documentation using dot format
+generate_source = 1		;If set to 1, generate the .cpp and .h class for the network
+generate_doxy 	= 1		;If set to 1, generate the doxygen documentation for the generate code 
+generate_dot 	= 1		;If set to 1, add the resulting network graph to documentation using dot format
 
 [OPTIONAL]
 verbose = 1 ;	; Disable/Enable output to the console when the network convertor is working 
-graphviz_path = C:/graphviz-2.38/release/bin ;	Path to graphwiz executable for generating graph. Must be set if generate_dot is enabled
+graphviz_path = C:/graphviz-2.38/release/bin ;	Path to graphwiz executable for generating graph. Must be set if generate_dot is set to 1
 ```
 
 ## INPUT
@@ -40,7 +40,7 @@ graphviz_path = C:/graphviz-2.38/release/bin ;	Path to graphwiz executable for g
 | quantization | 1 | If set to 1, the weight generated will be quantized. |
 | python_module | | Specify the Python wrapper module name. When this field is not given, the network convertor does not generate the source code for the Python wrapper. |
 
-If quantization is enabled, the network convertor (referred to as *the convertor*) will compress the weights by using K-means to calculate 255 closes numbers, and each weight is replaced to an index to one of these numbers. This is to save memory bandwidths in runtime; in exchange of the inference quality. If this is not the desired behavior, one should disable this option, then the convertor will only convert the weights to 16-bits floating points numbers.
+If quantization is set to 1, the network convertor (referred to as *the convertor*) will compress the weights by using K-means to calculate 255 closes numbers, and each weight is replaced to an index to one of these numbers. This is to save memory bandwidths in runtime; in exchange of the inference quality. If this is not the desired behavior, one should disable this option, then the convertor will only convert the weights to 16-bits floating points numbers.
 
 The output folder will be actually defined as output_folder\name, where name is defined in the
 Input section of the .ini file.
@@ -50,7 +50,7 @@ Similarly, Documentation will be generated in the folder output_folder\name\doc.
 ## OPTIONAL
 | Field | Description |
 |:----- |:----------- |
-| verbose | If enabled, the convertor will output additional information to the console. |
+| verbose | If set to 1, the convertor will output additional information to the console. |
 | graphviz_path | Path to graphwiz executable |
 
 # Exporting Network from DL Framework
