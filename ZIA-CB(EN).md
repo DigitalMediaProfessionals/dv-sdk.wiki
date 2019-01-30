@@ -80,3 +80,25 @@
 |0|R|Data Access (*Input* Case)||
 |0|RW|Data Access (*Ouput* Case)||
 
+## GPIO
+Here describes how to use GPIO
+
+### PS_MIOxx
+You can operate PS_MIOxx(x is a numeral) by Linux sysfs which is described in [an official documentation](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/Documentation/gpio/sysfs.txt?h=v4.14.96).
+
+```bash
+$ # initialize
+$ # /sys/class/gpio/gpioxx/ is created.
+$ echo $(( $(cat /sys/class/gpio/gpiochip*/base) + xx )) > /sys/class/gpio/export
+
+$ # You can get information by `cat /sys/class/gpio/gpioxx/{direction,value,edge,active_low}`. 
+$ # See [https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/Documentation/gpio/sysfs.txt?h=v4.14.96] for each file.
+
+$ # finalize
+$ echo $(( $(cat /sys/class/gpio/gpiochip*/base) + xx )) > /sys/class/gpio/unexport
+```
+
+C programs can operate as well. See [Xilinx-Wiki](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18842142/GPIO+User+Space+App).
+
+### PF_IOx
+PF_IOx is not available yet.
