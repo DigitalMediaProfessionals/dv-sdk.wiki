@@ -93,6 +93,7 @@ $ # /sys/class/gpio/gpioxx/ が作られます。
 $ echo $(( $(cat /sys/class/gpio/gpiochip*/base) + xx )) > /sys/class/gpio/export
 
 $ # cat /sys/class/gpio/gpioxx/{direction,value,edge,active_low} などで情報を取得できます。
+$ # 各ファイルにつきましては[https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/Documentation/gpio/sysfs.txt?h=v4.14.96] をご参照ください。
 
 $ # finalize
 $ echo $(( $(cat /sys/class/gpio/gpiochip*/base) + xx )) > /sys/class/gpio/unexport
