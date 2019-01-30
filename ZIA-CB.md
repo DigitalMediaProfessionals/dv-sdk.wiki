@@ -80,3 +80,23 @@
 |0|R|Input時 入力データ||
 |0|RW|Output時 出力データ||
 
+## GPIO
+GPIO の使い方は次の通りです。
+
+### PS_MIOxx のGPIO
+PS_MIOxx(xは数字）はLinux に一般のsysfs を通して操作可能です。
+公式ドキュメントは[こちら](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/Documentation/gpio/sysfs.txt?h=v4.14.96)になります。
+
+```bash
+$ # initialize
+$ # /sys/class/gpio/gpioxx/ が作られます。
+$ echo $(( $(cat /sys/class/gpio/gpiochip*/base) + xx )) > /sys/class/gpio/export
+
+$ # cat /sys/class/gpio/gpioxx/{direction,value,edge,active_low} などで情報を取得できます。
+
+$ # finalize
+$ echo $(( $(cat /sys/class/gpio/gpiochip*/base) + xx )) > /sys/class/gpio/unexport
+```
+
+### PF_IOx のGPIO
+PF_IOx のGPIO は現在ご利用いただけません。
