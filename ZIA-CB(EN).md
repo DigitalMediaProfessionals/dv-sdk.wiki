@@ -100,5 +100,7 @@ $ echo $(( $(cat /sys/class/gpio/gpiochip*/base) + xx )) > /sys/class/gpio/unexp
 
 C programs can operate as well. See [Xilinx-Wiki](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18842142/GPIO+User+Space+App).
 
+NOTE PS_MIO32/PS_MIO33/PS_MIO42 are reserved and not avaiable to users.
+
 ### PF_IOx
 PF_IOx is not available yet.
