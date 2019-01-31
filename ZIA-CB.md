@@ -101,5 +101,7 @@ $ echo $(( $(cat /sys/class/gpio/gpiochip*/base) + xx )) > /sys/class/gpio/unexp
 
 C 言語のプログラムからも同様に操作できます。[Xilinx-Wiki](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18842142/GPIO+User+Space+App) をご参照ください。
 
+ただし、PS_MIO42/PS_MIO32/PS_MIO33 は予約済みのためご利用いただけません。
+
 ### PF_IOx のGPIO
 PF_IOx のGPIO は現在ご利用いただけません。
