@@ -44,9 +44,12 @@ DMP リポジトリの設定完了後、DMP が提供するパッケージを他
 | パッケージ | 説明 |
 |:------- |:----------- |
 | zia-driver-c3 | ZIA C3 AI FPGA モジュールのドライバパッケージ |
-| zia-firmware-c3-emmc-100mhz | eMMC から起動時のファームウェア |
-| zia-firmware-c3-sd-100mhz | SD カードから起動時のファームウェア |
-| zia-kernel-source-c3 | カーネルソースのパッケージ |
+| zia-driver-c2 | ZIA C2 AI FPGA モジュールのドライバパッケージ |
+| zia-firmware-c3-emmc-100mhz | ZIA C3 AI FPGA モジュールの eMMC から起動時のファームウェア |
+| zia-firmware-c3-sd-100mhz | ZIA C3 AI FPGA モジュールの SD カードから起動時のファームウェア |
+| zia-firmware-c2-sd-90mhz | ZIA C2 AI FPGA モジュールのファームウェア |
+| zia-kernel-source-c3 | ZIA C3 AI FPGA モジュールのカーネルソースのパッケージ |
+| zia-kernel-source-c2 | ZIA C2 AI FPGA モジュールのカーネルソースのパッケージ |
 
 例：`sudo apt install zia-kernel-source-c3`はカーネルソースを`/home/ubuntu/kernel/`にインストールします。
 カーネルソースはカーネルドライバーをビルドするとき必要になります。
