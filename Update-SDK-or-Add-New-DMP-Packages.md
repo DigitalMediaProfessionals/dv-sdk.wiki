@@ -55,5 +55,24 @@ Follow are the steps to config the APT to use DMP APT repository:
 | zia-firmware-c3-sd-100mhz | Firmware package for boot from SD card |
 | zia-kernel-source-c3 | Kernel source package |
 
+***
+***
 
-For example, `sudo apt install zia-kernel-source-c3` will install the kernel source under `/home/ubuntu/kernel/` on ZIA C3 AI FPGA module, which is required if one wants to build kernel drivers.
+## Update the FPGA Firmware Manually
+Here describes how to update the FPGA firmware manually.
+If you do not need, do use not this but APT.
+
+1. Prepare the FPGA firmware files(`BOOT.BIN` and `uboot.env` in ZIA C3, `soc_system.rbf` in ZIA C2).
+
+2. Mount a region for firmware files to `/media/card/`. You skip this operation when your AI FPGA module has default configuration.
+   ```console
+   $ sudo mount <partition> /media/card
+   ```
+
+Please select `<partition>` from the below according to your system.
+
+- ZIA C3 boot from eMMC : `/dev/mmcblk0p1`
+- ZIA C3 boot from SD : `/dev/mmcblk1p1`
+- ZIA C2 : `/dev/mmcblk0p1`
+
+3. Copy the firmware files to `/media/card/`.
