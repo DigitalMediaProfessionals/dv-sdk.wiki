@@ -37,14 +37,21 @@ For example, `sudo apt upgrade` will upgrade all installed packages to newest ve
 
 ## DMP provided packages:
 
+### ZIA C2
+
 | Package | Description |
 |:------- |:----------- |
-| zia-driver-c3 | Driver package for ZIA C3 AI FPGA module. |
-| zia-driver-c2 | Driver package for ZIA C2 AI FPGA module. |
-| zia-firmware-c3-emmc-100mhz | Firmware package for ZIA C3 AI FPGA module if booted from eMMC. |
-| zia-firmware-c3-sd-100mhz | Firmware package for ZIA C3 AI FPGA module if booted from SD card. |
-| zia-firmware-c2-sd-90mhz | Firmware package for ZIA C2 AI FPGA module. |
-| zia-kernel-source-c3 | Kernel source package for ZIA C3 AI FPGA module. |
-| zia-kernel-source-c2 | Kernel source package for ZIA C2 AI FPGA module. |
+| zia-driver-c2 | Driver package |
+| zia-firmware-c2-sd-90mhz | Firmware package |
+| zia-kernel-source-c2 | Kernel source package |
+### ZIA C3
+
+| Package | Description |
+|:------- |:----------- |
+| zia-driver-c3 | Driver package |
+| zia-firmware-c3-emmc-100mhz | Firmware package for boot from eMMC |
+| zia-firmware-c3-sd-100mhz | Firmware package for boot from SD card |
+| zia-kernel-source-c3 | Kernel source package |
+
 
 For example, `sudo apt install zia-kernel-source-c3` will install the kernel source under `/home/ubuntu/kernel/` on ZIA C3 AI FPGA module, which is required if one wants to build kernel drivers.
