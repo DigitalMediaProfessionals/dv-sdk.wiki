@@ -24,7 +24,7 @@ DMP はAPT リポジトリを設置しています。
     $ sudo chmod 0600 /etc/apt/auth.conf
     $ echo "machine zia-download.dmprof.com login <user> password <password>" | sudo tee -a /etc/apt/auth.conf
     ```
-    上記のコマンドにはDMP から取得したユーザー名とパスワードをいれてください。
+    上記のコマンドには`zia-downalod.dmprof.com` 用のユーザー名とパスワードをいれてください。
  
 2. DMP のリポジトリをソースリストに追加。
     ```console
