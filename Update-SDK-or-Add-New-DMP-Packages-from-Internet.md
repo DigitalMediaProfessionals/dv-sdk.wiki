@@ -35,7 +35,7 @@ Follow are the steps to config the APT to use DMP APT repository:
 4. Upgrade or Install packages
     ```console
     $ sudo apt install <package>  # install
-    $ sudo apt upgrade  # upgrade all the package
+    $ sudo apt upgrade  # update all the package
     ```
 ## DMP provided packages:
 
