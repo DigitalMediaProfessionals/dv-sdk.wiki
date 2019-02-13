@@ -21,7 +21,7 @@ Follow are the steps to config the APT to use DMP APT repository:
     $ sudo chmod 0600 /etc/apt/auth.conf
     $ echo "machine zia-download.dmprof.com login <user> password <password>" | sudo tee -a /etc/apt/auth.conf
     ```
-    One needs to use username and password obtained from DMP to fill the authentication info in the above command.
+    One needs to use your username and password for `zia-download@dmprof.com` to fill the authentication info in the above command.
  
 2. Add DMP APT repository to the source list:
     ```console
