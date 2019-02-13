@@ -27,7 +27,7 @@
 * [Driver interface API](Driver-interface-API)
 
 ## Update SDK environment
-* [Update SDK or add new DMP packages from internet](Update-SDK-or-Add-New-DMP-Packages-from-Internet)
+* [Update SDK or add new DMP packages](Update-SDK-or-Add-New-DMP-Packages)
 * [Install latest image with SD card](Install-Latest-Image-With-SD-Card)
 
 ## Appendix
