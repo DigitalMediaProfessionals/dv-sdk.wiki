@@ -32,9 +32,11 @@ Follow are the steps to config the APT to use DMP APT repository:
     $ sudo apt update
     ```
 
-After the DMP APT repository is setup, One can then upgrade DMP provided packages just like other Ubuntu packages.  
-For example, `sudo apt upgrade` will upgrade all installed packages to newest version, including DMP provided packages and Ubuntu packages. `sudo apt install <package name>` can then be used to install new packages provided by DMP.
-
+4. Upgrade or Install packages
+    ```console
+    $ sudo apt install <package>  # install
+    $ sudo apt upgrade  # upgrade all the package
+    ```
 ## DMP provided packages:
 
 ### ZIA C2
