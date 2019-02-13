@@ -35,9 +35,11 @@ DMP はAPT リポジトリを設置しています。
     $ sudo apt update
     ```
 
-DMP リポジトリの設定完了後、DMP が提供するパッケージを他のUbuntu パッケージと同じように更新やインストールできます。  
-例えば、`sudo apt upgrade`はDMP パッケージを含めたすべてのインストールされているパッケージを最新バージョンに更新します。
-`sudo apt install <package name>`は新しいDMP パッケージをインストールできます。
+4. DMP が提供するパッケージの更新・インストール。
+    ```console
+    $ sudo apt install <package>  # インストール
+    $ sudo apt upgrade  # 全パッケージの更新
+    ```
 
 ## ファームウェアの手動更新
 ファームウェアを手動で更新するには、ファームウェアファイルをブートパーティションに置きます。
