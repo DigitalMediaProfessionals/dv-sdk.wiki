@@ -54,7 +54,8 @@ To dump FPGA layers, add network.WantLayerOutputs() after network.Verbose(0) in 
 
 ```
 
-The layer dump files will be generated on the FPGA and should then be copied to the network debug FPGA dump folder.
+The layer dump files should be generated on the FPGA and should then be copied to the network debug FPGA dump folder.
+A name of a dump file of a prior layer have to be in lower position if sorted. 
 
 ## Run FPGA Data on each Keras layer (optional)
 It is possible to pass each layer of FPGA data to the next layer of Keras models. This allows creation of another set of output data that minimises potential error accumulation. 
