@@ -32,85 +32,85 @@ In this section, lists of supported layers for Caffe framework are given.
 In the following tables, the `Support` column means currently supported by the convertor, and the `Future` column means that layer maybe currently supported by AI processor, but not yet implemented in the convertor; or means that it is planned to be supported in later versions.
 
 ### Caffe vision layer support
-| Group | Support | Future | Limitation |
-|:----- |:-------:|:------:|:---------- |
-| Convolution | :heavy_check_mark: | :heavy_check_mark: | Maximum kernel size is 7x7 |
-| Pooling | :heavy_check_mark: | :heavy_check_mark: | Max pooling supports size 2 or 3<br> Average pooling supports size 7<br> Stochastic pooling not supported |
-| Spatial Pyramid Pooling (SSP) | :x: | :x: | |
-| Crop | :x: | :heavy_check_mark: | |
-| Upsample | :heavy_check_mark: | :heavy_check_mark: | Only support size 2 and stride 2 setting |
-| Deconvolution | :x: | :x: | |
-| Transposed Convolution | :x: | :heavy_check_mark: | |
-| Im2Col | :x: | :x: | |
+| Group | Support | Limitation |
+|:----- |:-------:|:---------- |
+| Convolution | :heavy_check_mark: | Maximum kernel size is 7x7 |
+| Pooling | :heavy_check_mark: | |
+| Spatial Pyramid Pooling (SSP) | :x: | |
+| Crop | :x: | |
+| Upsample | :heavy_check_mark: | Only support size 2 and stride 2 setting |
+| Deconvolution | :x: | |
+| Transposed Convolution | :x: | |
+| Im2Col | :x: | |
 
 ### Caffe recurrent layer support
-| Group | Support | Future | Limitation |
-|:----- |:-------:|:------:|:---------- |
-| Recurrent | :x: | :x: | |
-| RNN | :x: | :heavy_check_mark: | Available on AI processor, not handled by the convertor yet |
-| Long Short Term Memory (LSTM) | :x: | :heavy_check_mark: | Available on AI processor, not handled by the convertor yet |
+| Group | Support | Limitation |
+|:----- |:-------:|:---------- |
+| Recurrent | :x: | |
+| RNN | :x: | |
+| Long Short Term Memory (LSTM) | :x: | |
 
 ### Caffe common layer support
-| Group | Support | Future | Limitation |
-|:----- |:-------:|:------:|:---------- |
-| Inner product | :heavy_check_mark: | :heavy_check_mark: | Not all parameter settings are supported. The maximum input size is 16384. |
-| Dropout | :x: | :x: | |
-| Embed - hot encode | :x: | :x: | |
+| Group | Support | Limitation |
+|:----- |:-------:|:---------- |
+| Inner product | :heavy_check_mark: | Not all parameter settings are supported. The maximum input size is 16384. |
+| Dropout | :x: | |
+| Embed - hot encode | :x: | |
 
 ### Caffe normalization layer support
-| Group | Support | Future | Limitation |
-|:----- |:-------:|:------:|:---------- |
-| Local Response Normalization (LRN) | :heavy_check_mark: | :heavy_check_mark: | Only those settings used by AlexNet and GoogLeNet are supported |
-| Mean Variance Normalization (MVN) | :x: | :x: | |
-| Batch Normalization (BR) | :heavy_check_mark: | :heavy_check_mark: | Currently merge with previous Convolution layer |
+| Group | Support | Limitation |
+|:----- |:-------:|:---------- |
+| Local Response Normalization (LRN) | :heavy_check_mark: | Only those settings used by AlexNet and GoogLeNet are supported |
+| Mean Variance Normalization (MVN) | :x: | |
+| Batch Normalization (BR) | :heavy_check_mark: | Currently merge with previous Convolution layer |
 
 ### Caffe activation layer support
-| Group | Support | Future | Limitation |
-|:----- |:-------:|:------:|:---------- |
-| ReLU | :heavy_check_mark: | :heavy_check_mark: | |
-| Rectified ReLU | :heavy_check_mark: | :heavy_check_mark: | |
-| Leaky ReLU | :heavy_check_mark: | :heavy_check_mark: | |
-| Parametric ReLU | :x: | :x: | |
-| Exponential ELU | :x: | :x: | |
-| Sigmoid | :heavy_check_mark: | :heavy_check_mark: | |
-| TanH | :heavy_check_mark: | :heavy_check_mark: | |
-| Absolute Value | :heavy_check_mark: | :heavy_check_mark: | |
-| Power func | :x: | :x: | |
-| Exp func | :x: | :x: | |
-| Log func | :x: | :x: | |
-| BNLL func | :x: | :x: | |
-| Threshold | :x: | :x: | |
-| Bias | :heavy_check_mark: | :heavy_check_mark: | Adds bias during conversion (i.e. not a HW feature) |
-| Scale | :x: | :x: | |
+| Group | Support | Limitation |
+|:----- |:-------:|:---------- |
+| ReLU | :heavy_check_mark: | |
+| Rectified ReLU | :heavy_check_mark: | |
+| Leaky ReLU | :heavy_check_mark: | |
+| Parametric ReLU | :x: | |
+| Exponential ELU | :x: | |
+| Sigmoid | :heavy_check_mark: | |
+| TanH | :heavy_check_mark: | |
+| Absolute Value | :heavy_check_mark: | |
+| Power func | :x: | |
+| Exp func | :x: | |
+| Log func | :x: | |
+| BNLL func | :x: | |
+| Threshold | :x: | |
+| Bias | :heavy_check_mark: | Adds bias during conversion (i.e. not a HW feature) |
+| Scale | :x: | |
 
 ### Caffe utility layer support
-| Group | Support | Future | Limitation |
-|:----- |:-------:|:------:|:---------- |
-| Flatten | :heavy_check_mark: | :heavy_check_mark: | Implemented by software (i.e. not a HW feature) |
-| Reshape | :heavy_check_mark: | :heavy_check_mark: | Ignored |
-| Batch Reindex | :x: | :x: | |
-| Split | :x: | :heavy_check_mark: | Available on AI processor, not handled by the convertor yet |
-| Concat | :heavy_check_mark: | :heavy_check_mark: | Implemented by software (i.e. not a HW feature) |
-| Slicing | :x: | :heavy_check_mark: | Available on AI processor, not handled by the convertor yet |
-| Eltwise | :heavy_check_mark: | :heavy_check_mark: | |
-| Filter / Mask | :x: | :x: | |
-| Parameter | :x: | :heavy_check_mark: | Available on AI processor, not handled by the convertor yet |
-| Reduction | :x: | :heavy_check_mark: | Available on AI processor, not handled by the convertor yet |
-| Silence | :x: | :x: | |
-| ArgMax | :x: | :x: | |
-| Softmax | :heavy_check_mark: | :heavy_check_mark: | Implemented by software (i.e. not a HW feature) |
-| Python | :x: | :heavy_check_mark: | |
+| Group | Support | Limitation |
+|:----- |:-------:|:---------- |
+| Flatten | :heavy_check_mark: | Implemented by software (i.e. not a HW feature) |
+| Reshape | :heavy_check_mark: | Ignored |
+| Batch Reindex | :x: | |
+| Split | :x: | |
+| Concat | :heavy_check_mark: | |
+| Slicing | :x: | |
+| Eltwise | :heavy_check_mark: | |
+| Filter / Mask | :x: | |
+| Parameter | :x: | |
+| Reduction | :x: | |
+| Silence | :x: | |
+| ArgMax | :x: | |
+| Softmax | :heavy_check_mark: | Implemented by software (i.e. not a HW feature) |
+| Python | :x: | |
 
 ### Caffe loss layer support
-| Group | Support | Future | Limitation |
-|:----- |:-------:|:------:|:---------- |
-| Multinomial Logistic Loss | :x: | :x: | |
-| Infogain Loss | :x: | :x: | |
-| Softmax with Loss | :x: | :x: | |
-| Sum-ofSquares / Euclidean | :x: | :x: | |
-| Hinge / Margin | :x: | :x: | |
-| Accuracy / Top-k layer | :x: | :x: | |
-| Contrastive Loss | :x: | :x: | |
+| Group | Support | Limitation |
+|:----- |:-------:|:---------- |
+| Multinomial Logistic Loss | :x: | |
+| Infogain Loss | :x: | |
+| Softmax with Loss | :x: | |
+| Sum-ofSquares / Euclidean | :x: | |
+| Hinge / Margin | :x: | |
+| Accuracy / Top-k layer | :x: | |
+| Contrastive Loss | :x: | |
 
 ## Keras layer support
 
@@ -119,81 +119,81 @@ In this section, lists of supported layers for Keras framework are given. In the
 None of the function in the groups Noise, Own Layers, Loss and Metrics are supported.
 
 ### Keras convolution layer support
-| Group | Support | Future | Limitation |
-|:----- |:-------:|:------:|:---------- |
-| Conv1D | :x: | :heavy_check_mark: | |
-| Conv2D | :heavy_check_mark: | :heavy_check_mark: | Maximum kernel size is 7x7 |
-| SeparableConv2D (Depthwise) | :heavy_check_mark: | :heavy_check_mark: | Maximum kernel size is 7x7 |
-| Conv2DTranspose | :x: | :x: | |
-| Conv3D | :x: | :heavy_check_mark: | Available on AI processor, not handled by the convertor yet |
-| Cropping1D | :x: | :x: | |
-| Cropping2D | :x: | :x: | |
-| Cropping3D | :x: | :x: | |
-| UpSampling1D | :x: | :x: | |
-| UpSampling2D | :heavy_check_mark: | :heavy_check_mark: | Only support size 2 and stride 2 setting |
-| UpSampling3D | :x: | :x: | |
-| ZeroPadding1D | :x: | :x: | |
-| ZeroPadding2D | :heavy_check_mark: | :heavy_check_mark: | |
-| ZeroPadding3D | :x: | :x: | |
+| Group | Support | Limitation |
+|:----- |:-------:|:---------- |
+| Conv1D | :heavy_check_mark: | |
+| Conv2D | :heavy_check_mark: |  Maximum kernel size is 7x7 |
+| SeparableConv2D (Depthwise) | :heavy_check_mark: | Maximum kernel size is 7x7 |
+| Conv2DTranspose | :x: | |
+| Conv3D | :x: | |
+| Cropping1D | :x: | |
+| Cropping2D | :x: | |
+| Cropping3D | :x: | |
+| UpSampling1D | :heavy_check_mark: | |
+| UpSampling2D | :heavy_check_mark: | Only support size 2 and stride 2 setting |
+| UpSampling3D | :x: | |
+| ZeroPadding1D | :heavy_check_mark: | |
+| ZeroPadding2D | :heavy_check_mark: | |
+| ZeroPadding3D | :x: | |
 
 ### Keras pooling layer support
-| Group | Support | Future | Limitation |
-|:----- |:-------:|:------:|:---------- |
-| MaxPooling1D | :x: | :x: | |
-| MaxPooling2D | :heavy_check_mark: | :heavy_check_mark: | Max pooling supports size 2 or 3 |
-| MaxPooling3D | :x: | :heavy_check_mark: | |
-| AveragePooling1D | :x: | :x: | |
-| AveragePooling2D | :heavy_check_mark: | :heavy_check_mark: | Maximum average pooling size is 7x7 |
-| AveragePooling3D | :x: | :x: | |
-| GlobalMaxPooling1D | :x: | :x: | |
-| GlobalAveragePooling1D | :x: | :x: | |
-| GlobalMaxPooling2D | :heavy_check_mark: | :heavy_check_mark: | |
-| GlobalAveragePooling2D | :heavy_check_mark: | :heavy_check_mark: | |
+| Group | Support | Limitation |
+|:----- |:-------:|:---------- |
+| MaxPooling1D | :heavy_check_mark: | |
+| MaxPooling2D | :heavy_check_mark: | |
+| MaxPooling3D | :x: | |
+| AveragePooling1D | :heavy_check_mark: | |
+| AveragePooling2D | :heavy_check_mark: | |
+| AveragePooling3D | :x: | |
+| GlobalMaxPooling1D | :heavy_check_mark: | |
+| GlobalAveragePooling1D | :heavy_check_mark: | |
+| GlobalMaxPooling2D | :heavy_check_mark: | |
+| GlobalAveragePooling2D | :heavy_check_mark: | |
 
 ### Keras locally connected layer support
-| Group | Support | Future | Limitation |
-|:----- |:-------:|:------:|:---------- |
-| LocallyConnected1D | :x: | :x: | |
-| LocallyConnected2D | :x: | :x: | |
+| Group | Support | Limitation |
+|:----- |:-------:|:---------- |
+| LocallyConnected1D | :x: | |
+| LocallyConnected2D | :x: | |
 
 ### Keras recurrent layer support
-| Group | Support | Future | Limitation |
-|:----- |:-------:|:------:|:---------- |
-| Simple RNN | :x: | :heavy_check_mark: | Available on AI processor, not handled by the convertor yet |
-| GRU | :x: | :x: | |
-| LSTM | :x: | :heavy_check_mark: | Available on AI processor, not handled by the convertor yet |
+| Group | Support | Limitation |
+|:----- |:-------:|:---------- |
+| Simple RNN | :x: | |
+| GRU | :x: | |
+| LSTM | :x: | |
 
 ### Keras merge layer support
-| Group | Support | Future | Limitation |
-|:----- |:-------:|:------:|:---------- |
-| Add | :heavy_check_mark: | :heavy_check_mark: | |
-| Multiply | :heavy_check_mark: | :heavy_check_mark: | |
-| Average | :x: | :x: | |
-| Maximum | :x: | :x: | |
-| Concatenate | :heavy_check_mark: | :heavy_check_mark: | Implemented by software (i.e. not a HW feature) |
-| Dot | :heavy_check_mark: | :heavy_check_mark: | |
+| Group | Support | Limitation |
+|:----- |:-------:|:---------- |
+| Add | :heavy_check_mark: | |
+| Multiply | :heavy_check_mark: | |
+| Average | :x: | |
+| Maximum | :x: | |
+| Concatenate | :heavy_check_mark: | Implemented by software (i.e. not a HW feature) |
+| Dot | :heavy_check_mark: | |
 
 ### Keras advanced activation layer support
-| Group | Support | Future | Limitation |
-|:----- |:-------:|:------:|:---------- |
-| LeakyReLU | :heavy_check_mark: | :heavy_check_mark: | |
-| PReLU | :x: | :x: | |
-| ELU | :x: | :x: | |
-| ThresholdedReLU | :x: | :x: | |
+| Group | Support | Limitation |
+|:----- |:-------:|:---------- |
+| LeakyReLU | :heavy_check_mark: | |
+| PReLU | :x: | |
+| ELU | :x: | |
+| ThresholdedReLU | :x: | |
 
 ### Keras normalization layer support
-| Group | Support | Future | Limitation |
-|:----- |:-------:|:------:|:---------- |
-| Normalization | :heavy_check_mark: | :heavy_check_mark: | |
+| Group | Support | Limitation |
+|:----- |:-------:|:---------- |
+| Normalization | :heavy_check_mark: | |
 
 ### Keras activation function support
-| Group | Support | Future | Limitation |
-|:----- |:-------:|:------:|:---------- |
-| Softplus | :x: | :x: | |
-| Softsign | :x: | :x: | |
-| ReLU | :heavy_check_mark: | :heavy_check_mark: | |
-| TanH | :heavy_check_mark: | :heavy_check_mark: | |
-| Sigmoid | :heavy_check_mark: | :heavy_check_mark: | |
-| Hard_sigmoid | :x: | :x: | |
-| Softmax | :heavy_check_mark: | :heavy_check_mark: | |
-| Linear | :heavy_check_mark: | :heavy_check_mark: | |
+| Group | Support | Limitation |
+|:----- |:-------:|:---------- |
+| Softplus | :x: | |
+| Softsign | :x: | |
+| ReLU | :heavy_check_mark: | |
+| TanH | :heavy_check_mark: | |
+| Sigmoid | :heavy_check_mark: | |
+| Hard_sigmoid | :x: | |
+| Softmax | :heavy_check_mark: | |
+| Linear | :heavy_check_mark: | |
