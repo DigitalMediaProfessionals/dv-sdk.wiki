@@ -15,9 +15,5 @@ The maximum convolution kernel size is 7x7.
 ### Fully Connected
 The maximum input size to FC is 16384.
 
-### Pooling
-* The supported size of max pooling is 2 or 3.
-* Maximum size of average pooling is 7x7.
-
 ### Custom layer limitations
 Currently the tool cannot handle custom layers that need weights.
