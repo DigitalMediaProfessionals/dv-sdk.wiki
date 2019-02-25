@@ -75,4 +75,6 @@ Please select `<partition>` from the below according to your system.
 - ZIA C3 boot from SD : `/dev/mmcblk1p1`
 - ZIA C2 : `/dev/mmcblk0p1`
 
-3. Copy the firmware files to `/media/card/`.
+3. Copy the firmware files to `/media/card/`.　Please create a backup of it in the case.
+
+4. Do `sudo sync`.
