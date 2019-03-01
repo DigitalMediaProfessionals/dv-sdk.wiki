@@ -116,7 +116,6 @@ int dmp::util::capture_cam(uint32_t* vImg, int capture_w, int capture_h,
 
 #### `get_jpeg_image_names()`
 
-#### `get_input_image_names()`
 ```c++
 void get_jpeg_image_names(const std::string &input_image_path, std::vector<std::string> &image_names);
 ```
