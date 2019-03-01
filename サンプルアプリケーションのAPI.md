@@ -1,7 +1,58 @@
 ここではサンプルアプリケーションに共通のAPI を紹介します。
 
 ## モニター出力・描画系
-これらのAPI は[アプリケーション・リポジトリ](https://github.com/DigitalMediaProfessionals/application)の`common/src/util_draw.h` にて宣言されています。
+これらのAPI は[アプリケーション・リポジトリ](https://github.com/DigitalMediaProfessionals/application)の`common/include/util_draw.h` にて宣言されています。
+
+画像をモニターへ出力する例は次の通りです。
+
+```c++
+#include <iostream>
+#include <cstdlib>
+#include "util_draw.h"
+
+using namespace std;
+using namespace dmp;
+using namespace util;
+
+
+int main()
+{
+    // 手順１：フレームバッファを初期化します。
+    if (!init_fb()) {
+        cerr << "Failed to init FrameBuffer" << endl;
+        return -1;
+    ]
+
+    // 手順２：COverlayRGB クラスのインスタンスを作成して、必要なメモリを確保します。
+    uint32_t width = get_screen_width();
+    uint32_t height = get_screen_height();
+    uint32_t image_w = 256;
+    uint32_t image_h = 256
+    COverlayRGB overlay(width, height);
+    overlay.alloc_mem_overlay(image_w, image_h);
+
+    // 手順３：先ほど確保したメモリ（バッファ）に描画します。
+    // ここではランダムにピクセルを埋めます。
+    for (uint32_t x = 0; x < image_w; x++) {
+        for (uint32_t y = 0; y < image_h; y++) {
+            bool s = overlay.set_pixel(x, y, rand(), rand(), rand());
+            if (!s) goto fin;
+        }    
+    }
+fin:
+
+    // 手順４：手順３で描画したバッファをフレームバッファに反映します。
+    uint32_t left_top_x = 10;
+    uint32_t left_top_y = 10;
+    overlay.print_to_display(left_top_x, left_top_y);
+
+    // 手順５：フレームバッファはダブルバッファリングされているので、バッファを入れ替えて、描画結果をモニターに出力する。
+    swap_buffer();
+
+    // 手順６：終了処理をします。
+    shutdown();
+}
+```
 
 ### ユーティリティAPI
 - `bool dmp::util::init_fb()` - フレームバッファを初期化します。
@@ -16,7 +67,7 @@
 
 
 ## 入力系
-入力系のAPI は[アプリケーション・リポジトリ](https://github.com/DigitalMediaProfessionals/application)の`common/src/util_input.h` にて定義されています。
+入力系のAPI は[アプリケーション・リポジトリ](https://github.com/DigitalMediaProfessionals/application)の`common/include/util_input.h` にて定義されています。
 
 ### カメラ用API
 
@@ -131,5 +182,5 @@ void handle_keyboard_input(int &exit_code, bool &pause);
 ESC キーが押されたときは`exit_code` が0 に設定されます。
 SPACE キーが押されたときは`pause` が`!pause` に設定されます。
 
-このAPI は[アプリケーション・リポジトリ](https://github.com/DigitalMediaProfessionals/application)の`common/src/demo_common.h` にて宣言されています。
+このAPI は[アプリケーション・リポジトリ](https://github.com/DigitalMediaProfessionals/application)の`common/include/demo_common.h` にて宣言されています。
 
