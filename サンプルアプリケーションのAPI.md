@@ -130,3 +130,6 @@ void handle_keyboard_input(int &exit_code, bool &pause);
 `stdin` へのキーボード入力を取得して、`exit_code` や`pause` を設定します。
 ESC キーが押されたときは`exit_code` が0 に設定されます。
 SPACE キーが押されたときは`pause` が`!pause` に設定されます。
+
+このAPI は[アプリケーション・リポジトリ](https://github.com/DigitalMediaProfessionals/application)の`common/src/demo_common.h` にて宣言されています。
+
