@@ -62,18 +62,19 @@ int dmp::util::capture_cam(uint32_t* vImg, int capture_w, int capture_h,
   - 成功時には0 が、そうでないときは0 以外の値が返されます。
 
 ### 画像用API
+
+#### `get_jpeg_image_names()`
+
 #### `get_input_image_names()`
 ```c++
-std::vector<std::string> dmp::util::get_input_image_names(
-    const std::string &dir_name, const std::vector<std::string> &suffix_list);
+void get_jpeg_image_names(const std::string &input_image_path, std::vector<std::string> &image_names);
 ```
-指定の末尾を持つファイルを再帰的に検索して、パスを取得します。
+jpeg ファイルを再帰的に検索して、パスを取得します。
+なおこの関数は`util_input.h` でなく`demo_common.h` で宣言されています。
 
 - 引数
-  - `dir_name` - 検索対象ディレクトリ
-  - `suffix_list` - 指定の末尾のリスト(e.g. `.jpg`)
-- 返値
-  - 発見されたファイルパスの一覧
+  - `input_image_path` - 検索対象ディレクトリ
+  - `image_names` - 発見されたjpeg ファイルのパスの一覧を格納するバッファ
 
 #### `decode_jpg_file()`
 
