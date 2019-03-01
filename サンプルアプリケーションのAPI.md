@@ -121,3 +121,12 @@ RGB 画像をネットワークの入力画像へと変換します。
   - `transpose` - `true` ならば画像を転置します。SDK では入力画像が転置されていることが前提のため、`true` をご指定ください。
   - `is_bgr` - `true` ならばネットワークの入力画像をRGB ではなく、BGR に変換します。
 
+### その他
+#### `handle_keyboard_input()`
+
+```c++
+void handle_keyboard_input(int &exit_code, bool &pause);
+```
+`stdin` へのキーボード入力を取得して、`exit_code` や`pause` を設定します。
+ESC キーが押されたときは`exit_code` が0 に設定されます。
+SPACE キーが押されたときは`pause` が`!pause` に設定されます。
