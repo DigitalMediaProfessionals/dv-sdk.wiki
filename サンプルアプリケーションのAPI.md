@@ -104,9 +104,9 @@ int dmp::util::open_cam(int capture_w, int capture_h, int fps);
 カメラを開きます。
 
 - 引数
-  - `capture_w` - カメラの入力画像の幅
-  - `capture_h` - カメラの入力画像の高さ
-  - `fps` - カメラのFPS
+  - `capture_w` カメラの入力画像の幅
+  - `capture_h` カメラの入力画像の高さ
+  - `fps` カメラのFPS
 - 返値
   - 成功時には0 が、そうでないときは0 以外の値が返されます。
 
@@ -127,13 +127,13 @@ int dmp::util::capture_cam(uint32_t* vImg, int capture_w, int capture_h,
 カメラから画像を取得します。
 
 - 引数
-  - `vImg` - 画像のバッファ
-  - `capture_w` - 画像の幅
-  - `capture_h` - 画像の高さ
-  - `crop_xoffs` - クロップする際のx オフセット
-  - `crop_yoffs` - クロップする際のy オフセット
-  - `crop_w` - クロップの幅
-  - `crop_h` - クロップの高さ
+  - `vImg` 画像のバッファ
+  - `capture_w` 画像の幅
+  - `capture_h` 画像の高さ
+  - `crop_xoffs` クロップする際のx オフセット
+  - `crop_yoffs` クロップする際のy オフセット
+  - `crop_w` クロップの幅
+  - `crop_h` クロップの高さ
 - 返値
   - 成功時には0 が、そうでないときは0 以外の値が返されます。
 
@@ -148,8 +148,8 @@ jpeg ファイルを再帰的に検索して、パスを取得します。
 なおこの関数は`util_input.h` でなく`demo_common.h` で宣言されています。
 
 - 引数
-  - `input_image_path` - 検索対象ディレクトリ
-  - `image_names` - 発見されたjpeg ファイルのパスの一覧を格納するバッファ
+  - `input_image_path` 検索対象ディレクトリ
+  - `image_names` 発見されたjpeg ファイルのパスの一覧を格納するバッファ
 
 #### `decode_jpg_file()`
 
@@ -160,10 +160,10 @@ int dmp::util::decode_jpg_file(const std::string &imgFileName, uint32_t *imgView
 JPEG ファイルをRGB データにデコードします。
 
 - 引数
-  - `imgFileName` - JPEG ファイルのパス
-  - `imgView` - RGB データがかかれるバッファ
-  - `img_width` - 画像の幅
-  - `img_height` - 画像の高さ
+  - `imgFileName` JPEG ファイルのパス
+  - `imgView` RGB データがかかれるバッファ
+  - `img_width` 画像の幅
+  - `img_height` 画像の高さ
 - 返値
   - 成功時には0 が、そうでないときは0 以外の値が返されます。
 
@@ -183,18 +183,18 @@ void dmp::util::preproc_image(uint32_t *__restrict imgView, __fp16 *__restrict i
 RGB 画像をネットワークの入力画像へと変換します。
 
 - 引数
-  - `imgView` - RGB 画像です。
-  - `imgProc` - ネットワークの入力画像のバッファです。
-  - `inimg_width` - RGB 画像の幅です。
-  - `inimg_height` - RGB 画像の高さです。
-  - `inimg_width` - ネットワークの入力画像の幅です。
-  - `inimg_height` - ネットワークの入力画像の高さです。
-  - `r_offs` - R チャネルのオフセットです。ネットワークの入力画像でのR チャネルの値は、RGB 画像のR チャネルの値に`r_offs` を足した値となります。
-  - `g_offs` - G チャネルのオフセットです。ネットワークの入力画像でのG チャネルの値は、RGB 画像のG チャネルの値に`g_offs` を足した値となります。
-  - `b_offs` - B チャネルのオフセットです。ネットワークの入力画像でのB チャネルの値は、RGB 画像のB チャネルの値に`b_offs` を足した値となります。
-  - `sf` - スケール係数です。各チャネルの値では、`*_offs` 引数が適用されたあとに、`sf` 引数の値がかけられ、最終的な値が決まります。
-  - `transpose` - `true` ならば画像を転置します。SDK では入力画像が転置されていることが前提のため、`true` をご指定ください。
-  - `is_bgr` - `true` ならばネットワークの入力画像をRGB ではなく、BGR に変換します。
+  - `imgView` RGB 画像です。
+  - `imgProc` ネットワークの入力画像のバッファです。
+  - `inimg_width` RGB 画像の幅です。
+  - `inimg_height` RGB 画像の高さです。
+  - `inimg_width` ネットワークの入力画像の幅です。
+  - `inimg_height` ネットワークの入力画像の高さです。
+  - `r_offs` R チャネルのオフセットです。ネットワークの入力画像でのR チャネルの値は、RGB 画像のR チャネルの値に`r_offs` を足した値となります。
+  - `g_offs` G チャネルのオフセットです。ネットワークの入力画像でのG チャネルの値は、RGB 画像のG チャネルの値に`g_offs` を足した値となります。
+  - `b_offs` B チャネルのオフセットです。ネットワークの入力画像でのB チャネルの値は、RGB 画像のB チャネルの値に`b_offs` を足した値となります。
+  - `sf` スケール係数です。各チャネルの値では、`*_offs` 引数が適用されたあとに、`sf` 引数の値がかけられ、最終的な値が決まります。
+  - `transpose` `true` ならば画像を転置します。SDK では入力画像が転置されていることが前提のため、`true` をご指定ください。
+  - `is_bgr` `true` ならばネットワークの入力画像をRGB ではなく、BGR に変換します。
 
 ### その他
 #### `handle_keyboard_input()`
