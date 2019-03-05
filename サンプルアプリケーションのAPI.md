@@ -2,7 +2,7 @@
 
 - [モニター出力・描画系](#モニター出力描画系)
   - [ユーティリティAPI](#ユーティリティapi)
-  - [COverlayRGB ](#coverlayrgb)
+  - [COverlayRGB ](#coverlayrgb) (描画用クラス)
 - [入力系](#入力系)
   - [カメラ用API](#カメラ用api)
   - [画像用API](#画像用api)
