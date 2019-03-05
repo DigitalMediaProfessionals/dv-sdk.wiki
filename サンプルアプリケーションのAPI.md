@@ -3,7 +3,7 @@
 ## モニター出力・描画系
 これらのAPI は[`common/include/util_draw.h`](https://github.com/DigitalMediaProfessionals/application/blob/master/common/include/util_draw.h) にて宣言されています。
 
-画像をモニターへ出力する例は次の通りです。
+ランダムにピクセルが設定された画像をモニターへ出力する例は次の通りです。
 
 ```c++
 #include <iostream>
