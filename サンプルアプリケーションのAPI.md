@@ -109,6 +109,8 @@ fin:
 入力系のAPI は[`common/include/util_input.h`](https://github.com/DigitalMediaProfessionals/application/blob/master/common/include/util_input.h) にて定義されています。
 
 ### カメラ用API
+カメラを利用するには`open_cam()` でカメラを開いてから、`capture_cam()` で画像を取り込んでください。
+カメラが不要になりましたら`close_cam()` でカメラを閉じてください。
 
 #### `open_cam()`
 
