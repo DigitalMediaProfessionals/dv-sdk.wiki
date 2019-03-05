@@ -1,7 +1,7 @@
-ここではサンプルアプリケーションに共通のAPI を紹介します。
+ここでは[サンプルアプリケーション](https://github.com/DigitalMediaProfessionals/application)に共通のAPI を紹介します。
 
 ## モニター出力・描画系
-これらのAPI は[アプリケーション・リポジトリ](https://github.com/DigitalMediaProfessionals/application)の`common/include/util_draw.h` にて宣言されています。
+これらのAPI は[`common/include/util_draw.h`](https://github.com/DigitalMediaProfessionals/application/blob/master/common/include/util_draw.h) にて宣言されています。
 
 画像をモニターへ出力する例は次の通りです。
 
