@@ -77,7 +77,7 @@ fin:
 `dmp::util::COverlayRGB` クラスは描画とモニター出力のためのクラスです。
 `alloc_mem_overlay()` メソッドで描画用のバッファを確保してから、各種描画用メソッドで描画した後で、`print_to_display()` メソッドでモニター出力をします。（ただしこの後に`swap_buffer()` 関数でモニター用のバッファを切り替える必要があります。）
 
-以下にメソッドの一覧を示します。詳細については[ソースコード](https://github.com/DigitalMediaProfessionals/application/blob/f392021bff164376081f4e8ec93e5552b5709f07/common/include/util_draw.h#L81)のコメントをご覧ください。
+以下にメソッドの一覧を示します。詳細については[ソースコード](https://github.com/DigitalMediaProfessionals/application/blob/master/common/include/util_draw.h#L81)のコメントをご覧ください。
 
 |メソッド|説明|
 |:--|:--|
