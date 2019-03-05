@@ -55,11 +55,14 @@ fin:
 ```
 
 ### ユーティリティAPI
-- `bool dmp::util::init_fb()` フレームバッファを初期化します。
-- `void dmp::util::shutdown()` フレームバッファのリソースを解放します。
-- `bool dmp::util::swap_buffer()` ダブルバッファリングされたフレームバッファを切り替えます。
-- `uint32_t dmp::util::get_screen_width()` フレームバッファの幅をピクセル数で返します。
-- `uint32_t dmp::util::get_screen_height()` フレームバッファの高さをピクセル数で返します。
+
+|関数|説明|
+|:--|:--|
+| `bool dmp::util::init_fb()` | フレームバッファを初期化します。|
+| `void dmp::util::shutdown()` | フレームバッファのリソースを解放します。|
+| `bool dmp::util::swap_buffer()` | ダブルバッファリングされたフレームバッファを切り替えます。|
+| `uint32_t dmp::util::get_screen_width()` | フレームバッファの幅をピクセル数で返します。|
+| `uint32_t dmp::util::get_screen_height()` | フレームバッファの高さをピクセル数で返します。|
 
 ### `COverlayRGB`
 `dmp::util::COverlayRGB` クラスは描画とモニター出力のためのクラスです。
@@ -67,32 +70,34 @@ fin:
 
 以下にメソッドの一覧を示します。詳細についてはソースコードのコメントをご覧ください。
 
-- `COverlayRGB(uint32_t screen_width, uint32_t screen_height);` コンストラクタです。スクリーンサイズを指定します。
-- `void alloc_mem_overlay(uint32_t overlay_width, uint32_t overlay_height);` オーバーレイバッファを確保します。
-- `uint32_t get_overlay_width();` オーバーレイバッファの幅を返します。
-- `uint32_t get_overlay_height();` オーバーレイバッファの高さを返します。
-- `uint8_t* get_overlay_buf_ref();` オーバーレイバッファへのポインタを返します。
-- `bool convert_to_overlay_pixel_format(uint32_t *imgview, uint32_t size_of_imgview);` RGB 画像からデータを読み込んで、オーバーレイバッファへ書き込みます。
-- `rbuf_type& get_ren_buf_ref();` 描画用バッファへの参照を返します。
-- `uint8_t* get_overlay_row_ptr_ref(uint32_t row);` 描画用バッファの特定の行へのポインタを返します。
-- `bool set_pixel(uint32_t xpos, uint32_t ypos, uint8_t red, uint8_t green, uint8_t blue);` ピクセルを描画します。
-- `bool copy_overlay(COverlayRGB &src_overlay, uint32_t xpos, uint32_t ypos);` 別のオーバーレイを特定の箇所にコピーします。
-- `void set_box_with_text(int32_t x0pos, int32_t y0pos, int32_t x1pos, int32_t y1pos, uint32_t color, string text);` テキストとともに四角形を描画します。
-- `void set_text(int32_t xpos, int32_t ypos, string text, uint32_t text_size, uint32_t color, double stroke_size = 1.5);` テキストを描画します。
-- `void set_text_with_font(string path_to_ttf, string text, double xpos, double ypos, uint32_t text_size, uint32_t color);` 指定のフォントでテキストを描画します。
-- `void set_box(int32_t x0pos, int32_t y0pos, int32_t x1pos, int32_t y1pos, uint32_t color);` 四角形を描画します。
-- `void blend_from(COverlayRGB &overlay, double alpha=0.5);` ほかのオーバーレイとブレンドします。
-- `bool load_ppm_img(string filename_wo_ext);` ppm ファイルから画像を読み込み、描画します。
-- `bool save_as_ppm_img(string filename_wo_ext);` ppm ファイルに画像を書き出します。
-- `void draw_progress_bar(int32_t xpos, int32_t ypos, uint32_t w, uint32_t h, uint32_t color, uint8_t prog_0_to_100);` - プログレスバーを描画します。
-- `void print_to_display(uint32_t xpos, uint32_t ypos);` ディスプレイにオーバーレイを描画します。
-- `void delete_overlay();` オーバーレイバッファを削除します。
-- `static void capture_screen(std::string filename, uint32_t screen_width, uint32_t screen_height);` 画面をキャプチャします。
-- `void set_mouse_cursor(uint32_t m_color);` マウスカーソルを描画します。
-- `void set_background_to_color(uint32_t m_color);` 背景を塗りつぶします。
+|メソッド|説明|
+|:--|:--|
+| `COverlayRGB(uint32_t screen_width, uint32_t screen_height);` |コンストラクタです。スクリーンサイズを指定します。|
+| `void alloc_mem_overlay(uint32_t overlay_width, uint32_t overlay_height);` |オーバーレイバッファを確保します。|
+| `uint32_t get_overlay_width();` |オーバーレイバッファの幅を返します。|
+| `uint32_t get_overlay_height();` |オーバーレイバッファの高さを返します。|
+| `uint8_t* get_overlay_buf_ref();` |オーバーレイバッファへのポインタを返します。|
+| `bool convert_to_overlay_pixel_format(uint32_t *imgview, uint32_t size_of_imgview);` |RGB 画像からデータを読み込んで、オーバーレイバッファへ書き込みます。|
+| `rbuf_type& get_ren_buf_ref();`| 描画用バッファへの参照を返します。|
+| `uint8_t* get_overlay_row_ptr_ref(uint32_t row);` |描画用バッファの特定の行へのポインタを返します。|
+| `bool set_pixel(uint32_t xpos, uint32_t ypos, uint8_t red, uint8_t green, uint8_t blue);` |ピクセルを描画します。|
+| `bool copy_overlay(COverlayRGB &src_overlay, uint32_t xpos, uint32_t ypos);` |別のオーバーレイを特定の箇所にコピーします。|
+| `void set_box_with_text(int32_t x0pos, int32_t y0pos, int32_t x1pos, int32_t y1pos, uint32_t color, string text);` |テキストとともに四角形を描画します。|
+| `void set_text(int32_t xpos, int32_t ypos, string text, uint32_t text_size, uint32_t color, double stroke_size = 1.5);` |テキストを描画します。|
+| `void set_text_with_font(string path_to_ttf, string text, double xpos, double ypos, uint32_t text_size, uint32_t color);`| 指定のフォントでテキストを描画します。|
+| `void set_box(int32_t x0pos, int32_t y0pos, int32_t x1pos, int32_t y1pos, uint32_t color);` |四角形を描画します。|
+| `void blend_from(COverlayRGB &overlay, double alpha=0.5);` |ほかのオーバーレイとブレンドします。|
+| `bool load_ppm_img(string filename_wo_ext);` |ppm ファイルから画像を読み込み、描画します。|
+| `bool save_as_ppm_img(string filename_wo_ext);` |ppm ファイルに画像を書き出します。|
+| `void draw_progress_bar(int32_t xpos, int32_t ypos, uint32_t w, uint32_t h, uint32_t color, uint8_t prog_0_to_100);` | プログレスバーを描画します。|
+| `void print_to_display(uint32_t xpos, uint32_t ypos);` |ディスプレイにオーバーレイを描画します。|
+| `void delete_overlay();` |オーバーレイバッファを削除します。|
+| `static void capture_screen(std::string filename, uint32_t screen_width, uint32_t screen_height);` | 画面をキャプチャします。|
+| `void set_mouse_cursor(uint32_t m_color);` | マウスカーソルを描画します。|
+| `void set_background_to_color(uint32_t m_color);` | 背景を塗りつぶします。|
 
 ## 入力系
-入力系のAPI は[アプリケーション・リポジトリ](https://github.com/DigitalMediaProfessionals/application)の`common/include/util_input.h` にて定義されています。
+入力系のAPI は[`common/include/util_input.h`](https://github.com/DigitalMediaProfessionals/application/blob/master/common/include/util_input.h) にて定義されています。
 
 ### カメラ用API
 
