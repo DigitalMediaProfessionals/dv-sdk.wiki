@@ -1,6 +1,6 @@
 ここでは[サンプルアプリケーション](https://github.com/DigitalMediaProfessionals/application)に共通のAPI を紹介します。
 
-- [モニター出力・描画系](#モニター出力・描画系)
+- [モニター出力・描画系](#モニター出力描画系)
   - [ユーティリティAPI](#ユーティリティapi)
   - [COverlayRGB ](#coverlayrgb)
 - [入力系](#入力系)
