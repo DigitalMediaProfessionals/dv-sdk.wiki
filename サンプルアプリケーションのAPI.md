@@ -55,11 +55,11 @@ fin:
 ```
 
 ### ユーティリティAPI
-- `bool dmp::util::init_fb()` - フレームバッファを初期化します。
-- `void dmp::util::shutdown()` - フレームバッファのリソースを解放します。
-- `bool dmp::util::swap_buffer()` - ダブルバッファリングされたフレームバッファを切り替えます。
-- `uint32_t dmp::util::get_screen_width()` - フレームバッファの幅をピクセル数で返します。
-- `uint32_t dmp::util::get_screen_height()` - フレームバッファの高さをピクセル数で返します。
+- `bool dmp::util::init_fb()` フレームバッファを初期化します。
+- `void dmp::util::shutdown()` フレームバッファのリソースを解放します。
+- `bool dmp::util::swap_buffer()` ダブルバッファリングされたフレームバッファを切り替えます。
+- `uint32_t dmp::util::get_screen_width()` フレームバッファの幅をピクセル数で返します。
+- `uint32_t dmp::util::get_screen_height()` フレームバッファの高さをピクセル数で返します。
 
 ### `COverlayRGB`
 `dmp::util::COverlayRGB` クラスは描画とモニター出力のためのクラスです。
