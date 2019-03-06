@@ -1,8 +1,13 @@
 ここでは[サンプルアプリケーション](https://github.com/DigitalMediaProfessionals/application)に共通のAPI を紹介します。
+これらのAPI を使うことで、DNN モデルのための画像をカメラやファイルから読み込めます。
+また、画像の前処理や、DNN モデルの結果をモニターに描画することもできます。
+
+
+## 目次
 
 - [モニター出力・描画系](#モニター出力描画系)
   - [ユーティリティAPI](#ユーティリティapi)
-  - [COverlayRGB ](#coverlayrgb) (描画用クラス)
+  - [COverlayRGB](#coverlayrgb) (描画用クラス)
 - [入力系](#入力系)
   - [カメラ用API](#カメラ用api)
   - [画像用API](#画像用api)
