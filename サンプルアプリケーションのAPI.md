@@ -1,5 +1,5 @@
 ここでは[サンプルアプリケーション](https://github.com/DigitalMediaProfessionals/application)に共通のAPI を紹介します。
-このAPI を使うことで、DNN モデルを使ったAI FPGA モジュール用アプリケーションを容易に実装できます
+このAPI を使うことで、DNN モデルを使ったAI FPGA モジュール用アプリケーションを容易に実装できます。
 具体的にはAPI は以下の機能を提供します。
 
  - DNN への入力画像のカメラやファイルからの読み込み
