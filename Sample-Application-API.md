@@ -8,6 +8,16 @@ The concrete features of the API is as below.
 
 The API can be used for not only DNN but also other purposes.
 
+## Index
+- [Monitor Output / Drawing](#monitor-output--drawing)
+  - [Utility API](#utility-api)
+  - [COverlayRGB](#coverlayrgb)
+- [INPUT](#input)
+  - [Camera API](#camera-api)
+  - [Image API](#image-api)
+  - [Preprocessing API](#preprocessing-api)
+  - [Others](#others)
+
 ## Monitor Output / Drawing
 These APIs are declared in [`common/include/util_draw.h`](https://github.com/DigitalMediaProfessionals/application/blob/master/common/include/util_draw.h).
 
