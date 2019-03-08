@@ -53,6 +53,7 @@ Follow are the steps to config the APT to use DMP APT repository:
 | zia-driver-c3 | Driver package |
 | zia-firmware-c3-emmc-100mhz | Firmware package for boot from eMMC |
 | zia-firmware-c3-sd-100mhz | Firmware package for boot from SD card |
+| linux-image-zia-c3 | Linux image and device tree |
 | zia-kernel-source-c3 | Kernel source package |
 
 ***
