@@ -58,6 +58,7 @@ DMP はAPT リポジトリを設置しています。
 | zia-driver-c3 | ドライバパッケージ |
 | zia-firmware-c3-emmc-100mhz | eMMC から起動時のファームウェア |
 | zia-firmware-c3-sd-100mhz | SD カードから起動時のファームウェア |
+| linux-image-zia-c3 | Linux イメージとデバイスツリー |
 | zia-kernel-source-c3 | カーネルソースのパッケージ |
 
 
