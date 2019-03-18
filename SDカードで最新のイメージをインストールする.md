@@ -24,7 +24,7 @@ SDカードで最新のイメージをインストールする手順は以下に
     $ gzip -dc <SD card image> | sudo dd of=/dev/mmcblk0 bs=8M oflag=direct iflag=fullblock
     ```
 
-3. モジュールのDIP スイッチを下記の写真のように調整して、SDカードからブートするように設定してください
+3. モジュールのDIP スイッチを下記の写真のように調整して、SDカードからブートするように設定してください。
 
    ![dip switch](img/dip_switch.jpg)  
 
