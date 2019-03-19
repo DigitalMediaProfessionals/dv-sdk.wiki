@@ -2,7 +2,7 @@
 The network convertor is written in Python. To run the network convertor, simply type the following commands in console:
 ```console
 $ cd tool
-$ python convertor.py ../application/model/caffe_googlenet.ini
+$ python3 convertor.py ../application/model/caffe_googlenet.ini
 ```
 
 ## Input configuration
