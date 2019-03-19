@@ -9,6 +9,18 @@ $ git checkout master --recurse-submodules
 $ git pull --recurse-submodules
 ```
 
+If needed, please update each sub-repository to the latest development version by the below commands:
+```
+$ cd dv-sdk/application  # Move to directory of the sub-repository. `application` is just an example.
+$ git stash clear
+$ git stash
+$ git checkout master
+$ git reset --hard HEAD
+$ git stash apply
+$ git stash drop
+```
+
+
 ## Update or Add new DMP packages
 
 DMP has setup APT repository for packages provided by DMP. The updated driver, FPGA firmware and other new packages like kernel source can be installed using the Ubuntu APT utility. But first one needs to config the APT to use DMP APT repository.
