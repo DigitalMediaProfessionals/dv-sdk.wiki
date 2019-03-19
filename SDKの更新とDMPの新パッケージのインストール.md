@@ -10,6 +10,17 @@ $ git checkout master --recurse-submodules
 $ git pull --recurse-submodules
 ```
 
+各サブリポジトリを開発中バージョンで最新にしたい場合には、次のコマンドを実行してください。
+```console
+$ cd dv-sdk/application  # 更新したいサブリポジトリに移動してください。ここでは例としてapplication としています。
+$ git stash clear
+$ git stash
+$ git checkout master
+$ git reset --hard HEAD
+$ git stash apply
+$ git stash drop
+```
+
 ## DMP パッケージの更新と新DMP パッケージのインストール
 
 DMP はAPT リポジトリを設置しています。
