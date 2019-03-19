@@ -10,7 +10,7 @@ $ git checkout master --recurse-submodules
 $ git pull --recurse-submodules
 ```
 
-各サブリポジトリを開発中バージョンで最新にしたい場合には、次のコマンドを実行してください。
+各サブリポジトリを開発バージョンで最新にしたい場合には、次のコマンドを実行してください。
 ```console
 $ cd dv-sdk/application  # 更新したいサブリポジトリに移動してください。ここでは例としてapplication としています。
 $ git stash clear
