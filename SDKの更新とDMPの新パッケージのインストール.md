@@ -10,8 +10,7 @@ $ git checkout master --recurse-submodules
 $ git pull --recurse-submodules
 ```
 
-各サブリポジトリで最新のコミットを取り込みたい場合には、次のコマンドを実行してください。
-（Git のコミットなどをご存知なければ[こちら](https://backlog.com/ja/git-tutorial/intro/intro1_3.html) などをご覧ください。）
+各サブリポジトリに独自の変更を加えている場合は、バックアップをとってから上記のコマンドを実行するか、下記のコマンドを実行してください。
 ```console
 $ cd dv-sdk/application  # 更新したいサブリポジトリに移動してください。ここでは例としてapplication としています。
 $ git stash clear
