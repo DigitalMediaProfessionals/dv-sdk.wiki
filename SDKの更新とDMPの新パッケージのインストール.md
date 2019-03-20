@@ -10,7 +10,8 @@ $ git checkout master --recurse-submodules
 $ git pull --recurse-submodules
 ```
 
-各サブリポジトリに独自の変更を加えている場合は、バックアップをとってから上記のコマンドを実行するか、下記のコマンドを実行してください。
+dv-sdk リポジトリは各サブリポジトリ間の整合性を保つために、各サブリポジトリのバージョン管理をしています。
+これを無視して各サブリポジトリを最新にしたい場合には以下のコマンドを実行してください。
 ```console
 $ cd dv-sdk/application  # 更新したいサブリポジトリに移動してください。ここでは例としてapplication としています。
 $ git stash clear
@@ -20,6 +21,13 @@ $ git reset --hard HEAD
 $ git stash apply
 $ git stash drop
 ```
+
+なお元のバージョンに戻したいときは以下のコマンドを実行してください。
+```
+$ cd dv-sdk
+$ cd application && git checkout $(git submodule status application | sed -e 's/^[ +]//' | cut -d' ' -f1)  # application は例です。目的のサブリポジトリに応じて変更してください。
+```
+
 
 ## DMP パッケージの更新と新DMP パッケージのインストール
 
