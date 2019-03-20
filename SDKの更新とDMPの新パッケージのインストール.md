@@ -25,7 +25,7 @@ $ git stash drop
 なお元のバージョンに戻したいときは以下のコマンドを実行してください。
 ```
 $ cd dv-sdk
-$ cd application && git checkout $(git submodule status application | sed -e 's/^[ +]//' | cut -d' ' -f1)  # application は例です。目的のサブリポジトリに応じて変更してください。
+$ bash -c "cd application && git checkout $(git submodule status application | sed -e 's/^[ +]//' | cut -d' ' -f1)"  # application は例です。目的のサブリポジトリに応じて変更してください。
 ```
 
 
