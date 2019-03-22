@@ -15,7 +15,7 @@ $ git pull --recurse-submodules
 その場合には、各サブリポジトリのバージョンを手動で揃え、SDK 内の対応するバージョンのドライバなどをインストールしてください。
 
 ```console
-$ cat <<_EOS_ >update.sh
+$ cat <<_EOS_ >klPMlpDvYD.sh
 #!/bin/bash
 
 cd dv-sdk/<sub_repo>
@@ -29,7 +29,7 @@ else
     $ git stash pop  # Please solve conflict if it happened. See https://chulip.org/entry/20120831/1346381439 for the solving.
 fi
 _EOS_
-$ bash update.sh
+$ bash klPMlpDvYD.sh
 ```
 <sub_repo> にはサブリポジトリのディレクトリ名を入れてください。
 
