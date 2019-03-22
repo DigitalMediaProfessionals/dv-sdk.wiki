@@ -15,12 +15,21 @@ $ git pull --recurse-submodules
 その場合には、各サブリポジトリのバージョンを手動で揃え、SDK 内の対応するバージョンのドライバなどをインストールしてください。
 
 ```console
-$ cd dv-sdk/application  # 更新したいサブリポジトリに移動してください。ここでは例としてapplication としています。
-$ git stash clear  # 
-$ git stash
-$ git checkout master
-$ git pull
-$ git stash pop  # ここでconflict が発生する場合は解消してください。https://chulip.org/entry/20120831/1346381439 などが参考になります。
+$ cat <<_EOS_ >update.sh
+#!/bin/bash
+
+cd dv-sdk/<sub_repo>
+if [[ -n "$(git status --untracked-files=no --short)" ]]; then
+    $ git checkout master
+    $ git pull
+else
+    $ git stash
+    $ git checkout master
+    $ git pull
+    $ git stash pop  # ここでconflict が発生する場合は解消してください。https://chulip.org/entry/20120831/1346381439 などが参考になります
+fi
+_EOS_
+$ bash update.sh
 ```
 
 なお元のバージョンに戻したいときは以下のコマンドを実行してください。
