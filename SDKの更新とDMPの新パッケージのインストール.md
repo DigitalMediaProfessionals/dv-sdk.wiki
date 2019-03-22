@@ -19,7 +19,7 @@ $ cat <<_EOS_ >update.sh
 #!/bin/bash
 
 cd dv-sdk/<sub_repo>
-if [[ -n '$(git status --untracked-files=no --short)' ]]; then
+if [[ -n "\$(git status --untracked-files=no --short)" ]]; then
     $ git checkout master
     $ git pull
 else
