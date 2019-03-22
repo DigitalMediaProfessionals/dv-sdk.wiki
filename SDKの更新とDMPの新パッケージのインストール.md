@@ -10,16 +10,17 @@ $ git checkout master --recurse-submodules
 $ git pull --recurse-submodules
 ```
 ### サブリポジトリの更新
-dv-sdk リポジトリは各サブリポジトリ間の整合性を保つために、各サブリポジトリのバージョン管理をしています。
-これを無視して各サブリポジトリを最新にしたい場合には以下のコマンドを実行してください。
-なお、これにより整合性が破壊されてアプリケーションが正常に動作しなくなる可能性があります。
+サブリポジトリ内でdv-sdk リポジトリが指定するよりも新しいバージョンを利用したい場合には、各サブリポジトリごとに更新してください。
+なお各サブリポジトリごとに更新することで、サブリポジトリ間の整合性が破壊され、アプリケーションが動作しなくなることがあります。
+その場合には、各サブリポジトリのバージョンを手動で揃え、SDK 内の対応するバージョンのドライバなどをインストールしてください。
+
 ```console
 $ cd dv-sdk/application  # 更新したいサブリポジトリに移動してください。ここでは例としてapplication としています。
-$ git stash clear
+$ git stash clear  #
 $ git stash
 $ git checkout master
 $ git reset --hard HEAD
-$ git stash apply
+$ git stash pop  # ここでconflict が発生する場合は解消してください。https://chulip.org/entry/20120831/1346381439 などが参考になります。
 ```
 
 なお元のバージョンに戻したいときは以下のコマンドを実行してください。
