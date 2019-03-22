@@ -16,10 +16,9 @@ $ git pull --recurse-submodules
 
 ```console
 $ cd dv-sdk/application  # 更新したいサブリポジトリに移動してください。ここでは例としてapplication としています。
-$ git stash clear  #
+$ git stash clear  # 
 $ git stash
 $ git checkout master
-$ git reset --hard HEAD
 $ git stash pop  # ここでconflict が発生する場合は解消してください。https://chulip.org/entry/20120831/1346381439 などが参考になります。
 ```
 
