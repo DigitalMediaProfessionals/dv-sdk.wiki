@@ -26,7 +26,7 @@ else
     $ git stash
     $ git checkout master
     $ git pull
-    $ git stash pop  # ここでconflict が発生する場合は解消してください。https://chulip.org/entry/20120831/1346381439 などが参考になります
+    $ git stash pop  # Please solve conflict if it happened. See https://chulip.org/entry/20120831/1346381439 for the solving.
 fi
 _EOS_
 $ bash update.sh
