@@ -20,7 +20,6 @@ $ git stash
 $ git checkout master
 $ git reset --hard HEAD
 $ git stash apply
-$ git stash drop
 ```
 
 なお元のバージョンに戻したいときは以下のコマンドを実行してください。
