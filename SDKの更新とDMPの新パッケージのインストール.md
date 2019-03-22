@@ -16,6 +16,8 @@ $ git pull --recurse-submodules
 
 サブリポジトリの更新には次のコマンドをご利用ください。
 なお、<sub_repo> にはサブリポジトリのディレクトリ名を入れてください。
+また、`git stash pop` を内部で実行すると、ソースコードへの変更の衝突を解決する必要があります。
+https://chulip.org/entry/20120831/1346381439 などを参考にしつつ解決してください。
 ```console
 $ cat <<_EOS_ >klPMlpDvYD.sh
 #!/bin/bash
@@ -28,7 +30,7 @@ else
     $ git stash
     $ git checkout master --recurse-submodules
     $ git pull --recurse-submodules
-    $ git stash pop  # Please solve conflict if it happened. See https://chulip.org/entry/20120831/1346381439 for the solving.
+    $ git stash pop
 fi
 _EOS_
 $ bash klPMlpDvYD.sh
