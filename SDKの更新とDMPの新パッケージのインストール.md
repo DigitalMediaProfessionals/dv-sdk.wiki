@@ -19,6 +19,7 @@ $ cd dv-sdk/application  # 更新したいサブリポジトリに移動して�
 $ git stash clear  # 
 $ git stash
 $ git checkout master
+$ git pull
 $ git stash pop  # ここでconflict が発生する場合は解消してください。https://chulip.org/entry/20120831/1346381439 などが参考になります。
 ```
 
