@@ -38,7 +38,7 @@ In the following tables, the `Support` column means currently supported by the c
 | Pooling | :heavy_check_mark: | |
 | Spatial Pyramid Pooling (SSP) | :x: | |
 | Crop | :x: | |
-| Upsample | :heavy_check_mark: | Only support size 2 and stride 2 setting |
+| Upsample | :heavy_check_mark: | Only support size 2, stride 2 and `nearest neighbor` setting |
 | Deconvolution | :x: | |
 | Transposed Convolution | :x: | |
 | Im2Col | :x: | |
@@ -130,7 +130,7 @@ None of the function in the groups Noise, Own Layers, Loss and Metrics are suppo
 | Cropping2D | :x: | |
 | Cropping3D | :x: | |
 | UpSampling1D | :heavy_check_mark: | |
-| UpSampling2D | :heavy_check_mark: | Only support size 2 and stride 2 setting |
+| UpSampling2D | :heavy_check_mark: | Only support size 2, stride 2 and `nearest neighbor` setting |
 | UpSampling3D | :x: | |
 | ZeroPadding1D | :heavy_check_mark: | |
 | ZeroPadding2D | :heavy_check_mark: | |
