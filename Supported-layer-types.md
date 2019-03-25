@@ -129,7 +129,7 @@ None of the function in the groups Noise, Own Layers, Loss and Metrics are suppo
 | Cropping1D | :x: | |
 | Cropping2D | :x: | |
 | Cropping3D | :x: | |
-| UpSampling1D | :heavy_check_mark: | |
+| UpSampling1D | :heavy_check_mark: | Only support `nearest neighbor` setting |
 | UpSampling2D | :heavy_check_mark: | Only support size 2, stride 2 and `nearest neighbor` setting |
 | UpSampling3D | :x: | |
 | ZeroPadding1D | :heavy_check_mark: | |
