@@ -70,7 +70,7 @@ In the following tables, the `Support` column means currently supported by the c
 | ReLU | :heavy_check_mark: | |
 | Rectified ReLU | :heavy_check_mark: | |
 | Leaky ReLU | :heavy_check_mark: | |
-| Parametric ReLU | :x: | |
+| Parametric ReLU | :heavy_check_mark: | |
 | Exponential ELU | :x: | |
 | Sigmoid | :heavy_check_mark: | |
 | TanH | :heavy_check_mark: | |
@@ -177,7 +177,7 @@ None of the function in the groups Noise, Own Layers, Loss and Metrics are suppo
 | Group | Support | Limitation |
 |:----- |:-------:|:---------- |
 | LeakyReLU | :heavy_check_mark: | |
-| PReLU | :x: | |
+| PReLU | :heavy_check_mark: | |
 | ELU | :x: | |
 | ThresholdedReLU | :x: | |
 
