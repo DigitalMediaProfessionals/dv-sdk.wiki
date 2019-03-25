@@ -9,12 +9,12 @@ In the case that a layer is not supported and also if there is no user provided 
 | Data | Ignore |
 | Convolution | Convolution |
 | BatchNorm | Convolution |
-| LRN | Convolution. Available for version 7.0.20180215 or the older. |
+| LRN | Convolution. Available for zia-firmware-c3-sd-100mhz/zia-firmware-c3-emmc-100mhz version 7.0.20180215 or the older. |
 | Scale | Convolution |
 | Concat | Convolution or SW implementation |
 | Eltwise | Convolution |
 | Pooling | Convolution* |
-| InnerProduct | Fully Connected for version 7.0.20180215 or the older. |
+| InnerProduct | Fully Connected for zia-firmware-c3-sd-100mhz/zia-firmware-c3-emmc-100mhz version 7.0.20180215 or the older. |
 | ReLU | Convolution or Fully Connected |
 | TanH | Convolution or Fully Connected |
 | Flatten | SW implementation or ignore |
@@ -60,7 +60,7 @@ In the following tables, the `Support` column means currently supported by the c
 ### Caffe normalization layer support
 | Group | Support | Limitation |
 |:----- |:-------:|:---------- |
-| Local Response Normalization (LRN) | :heavy_check_mark: | Only those settings used by AlexNet and GoogLeNet are supported. Available for version 7.0.20180215 or the older. |
+| Local Response Normalization (LRN) | :heavy_check_mark: | Only those settings used by AlexNet and GoogLeNet are supported. Available for zia-firmware-c3-sd-100mhz/zia-firmware-c3-emmc-100mhz version 7.0.20180215 or the older. |
 | Mean Variance Normalization (MVN) | :x: | |
 | Batch Normalization (BR) | :heavy_check_mark: | Currently merge with previous Convolution layer |
 
