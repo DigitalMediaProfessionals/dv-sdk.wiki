@@ -14,7 +14,7 @@ In the case that a layer is not supported and also if there is no user provided 
 | Concat | Convolution or SW implementation |
 | Eltwise | Convolution |
 | Pooling | Convolution* |
-| InnerProduct | Fully Connected |
+| InnerProduct | Fully Connected for version 7.0.20180215 or the older. |
 | ReLU | Convolution or Fully Connected |
 | TanH | Convolution or Fully Connected |
 | Flatten | SW implementation or ignore |
