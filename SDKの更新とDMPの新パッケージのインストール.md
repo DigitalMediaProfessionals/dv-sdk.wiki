@@ -10,26 +10,11 @@ $ git checkout master --recurse-submodules
 $ git pull --recurse-submodules
 ```
 ### サブリポジトリの更新
-サブリポジトリ内でdv-sdk リポジトリが指定するよりも新しいバージョンを利用したい場合には、サブリポジトリを更新してください。
-サブリポジトリの更新には次のコマンドをご利用ください。
-なお、`<sub_repo>` にはサブリポジトリのディレクトリ名を入れてください。
-また、`git stash pop` で更新内容が衝突した場合は、https://chulip.org/entry/20120831/1346381439 などを参考にしつつ解決してください。
-```console
-$ cat <<_EOS_ >klPMlpDvYD.sh
-#!/bin/bash
+サブリポジトリ内でdv-sdk リポジトリが指定するよりも新しいバージョンを利用したい場合には、次のコマンドでサブリポジトリを更新してください。
 
-cd dv-sdk/<sub_repo>
-if [[ -n "\$(git status --untracked-files=no --short)" ]]; then
-    $ git checkout master --recurse-submodules
-    $ git pull --recurse-submodules
-else
-    $ git stash
-    $ git checkout master --recurse-submodules
-    $ git pull --recurse-submodules
-    $ git stash pop
-fi
-_EOS_
-$ bash klPMlpDvYD.sh
+```console
+$ cd dv-sdk
+$ git submodule foreach --recursive git checkout master $ git submodule foreach --recursive git pull
 ```
 
 なおサブリポジトリを最新にすると、サブリポジトリとシステム内のドライバとの整合性が破壊され、アプリケーションが動作しなくなることがあります。
@@ -45,7 +30,7 @@ DMP は以下の手順をお勧めします。
 なお元のバージョンに戻したいときは以下のコマンドを実行してください。
 ```console
 $ cd dv-sdk
-$ bash -c "cd application && git checkout $(git submodule status application | sed -e 's/^[ +]//' | cut -d' ' -f1)"  # application は例です。目的のサブリポジトリに応じて変更してください。
+$ git submodule update --recursive
 ```
 
 
