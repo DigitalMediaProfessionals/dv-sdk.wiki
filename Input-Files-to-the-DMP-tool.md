@@ -38,6 +38,7 @@ graphviz_path = C:/graphviz-2.38/release/bin ;	Path to graphwiz executable for g
 | generate_doxy | 0 | If set to 1, generate the doxygen configuration. |
 | generate_dot | 0 | If set to 1, generate the dot file of the network. |
 | quantization | 1 | If set to 1, the weight generated will be quantized. |
+| transpose_weight | 0 | If set to 1, the input/output of the model don't need to be transposed but the weight will be transposed instead. See [Network input output layout](Network-input-output-layout) for details. |
 | python_module | | Specify the Python wrapper module name. When this field is not given, the network convertor does not generate the source code for the Python wrapper. |
 
 If quantization is set to 1, the network convertor (referred to as *the convertor*) will compress the weights by using K-means to calculate 255 closes numbers, and each weight is replaced to an index to one of these numbers. This is to save memory bandwidths in runtime; in exchange of the inference quality. If this is not the desired behavior, one should disable this option, then the convertor will only convert the weights to 16-bits floating points numbers.
