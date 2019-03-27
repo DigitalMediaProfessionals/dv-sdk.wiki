@@ -10,11 +10,13 @@ $ git checkout master --recurse-submodules
 $ git pull --recurse-submodules
 ```
 ### サブリポジトリの更新
-サブリポジトリ内でdv-sdk リポジトリが指定するよりも新しいバージョンを利用したい場合には、次のコマンドでサブリポジトリを更新してください。
+サブリポジトリ内でdv-sdk リポジトリが指定するよりも新しいバージョンを利用したい場合には、次のコマンドでサブリポジトリを更新してください。なおリポジトリを変更した際にはあらかじめバックアップを取ってください。
 
 ```console
 $ cd dv-sdk
-$ git submodule foreach --recursive git checkout master $ git submodule foreach --recursive git pull
+$ git submodule foreach --recursive git reset --hard HEAD
+$ git submodule foreach --recursive git checkout master
+$ git submodule foreach --recursive git pull
 ```
 
 なおサブリポジトリを最新にすると、サブリポジトリとシステム内のドライバとの整合性が破壊され、アプリケーションが動作しなくなることがあります。
