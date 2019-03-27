@@ -20,7 +20,7 @@ The convolution block use the following layout for I/O buffers:
       n_ = n % 8
       C_ = 8     , if (n / 8 < C / 8)
          = C % 8 , if (n / 8 == C / 8)
-      if !transpose_weight:
+      if not transpose_weight:
           offset = (chunk_id * (W * H * 8) + x * (H * C_) + y * C_ + n_) * 2
       else:
           offset = (chunk_id * (W * H * 8) + y * (W * C_) + x * C_ + n_) * 2
