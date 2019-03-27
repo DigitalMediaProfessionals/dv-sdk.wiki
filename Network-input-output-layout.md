@@ -11,7 +11,7 @@ The convolution block use the following layout for I/O buffers:
 * If the channels of the image <= 8
   + The image data is DWHC format (or DHWC format if `transpose_weight` flag is set), with each pixel using 16-bits floating point number. D refers to Depth (for 3D input). W refers to Width. H refers to Height. And C refers to Channel.
     - For example, the pixel data of `(d, w, h, c)` will be located at offset = `(d * (W * H * C) + w * (H * C) + h * C + c) * 2` bytes from the beginning of the image, if `transpose_weight` is not set.
-    - It will be located a offset = `(d * (W * H * C) + h * (W * C) + w * C + c) * 2` bytes from the beginning of the image instead, if `transpose_weight` is set.
+    - It will be located at offset = `(d * (W * H * C) + h * (W * C) + w * C + c) * 2` bytes from the beginning of the image instead, if `transpose_weight` is set.
 * If the channels of the image > 8
   + The image will be divided to several chunks, with each chunk contains at most 8 channels of data. Each chunk of the image data use the DWHC format (or DHWC format if `transpose_weight` flag is set), as  described above.
     - For example, if the channels of the image is 20, it will be divided into 3 chunks, where the first chunk contains image data of 0-7 channels, the second chunk contains image data of 8-15 channels, and the last chunk contains image data of 16-19 channels.
