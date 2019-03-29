@@ -73,8 +73,8 @@ DMP はAPT リポジトリを設置しています。
 | パッケージ | 説明 |
 |:------- |:----------- |
 | zia-driver-c3 | ドライバパッケージ |
-| zia-firmware-c3-emmc-100mhz | eMMC から起動時のファームウェア |
-| zia-firmware-c3-sd-100mhz | SD カードから起動時のファームウェア |
+| zia-firmware-c3-emmc | eMMC から起動時のファームウェア |
+| zia-firmware-c3-sd | SD カードから起動時のファームウェア |
 | linux-image-zia-c3 | Linux イメージとデバイスツリー |
 | zia-kernel-source-c3 | カーネルソースのパッケージ |
 
@@ -86,11 +86,12 @@ DMP はAPT リポジトリを設置しています。
 なお、行は上からリリースされた順番で並べられています。
 二つの表の間でバージョンを揃える必要はありません。
 
-| zia-driver-c3 | zia-firmware-c3-emmc-100mhz | zia-firmware-c3-sd-100mhz |
+| zia-driver-c3 | zia-firmware-c3-emmc | zia-firmware-c3-sd |
 |:------- |:----------- |:-|
 |工場出荷|工場出荷||
 |7.0.20190111|7.0.20190111|7.0.20190111|
 |7.0.20190215|7.0.20190215|7.0.20190215|
+|7.0.20190328|7.0.20190328|7.0.20190328|
 
 
 | linux-image-zia-c3 | zia-kernel-source-c3 |
