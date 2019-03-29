@@ -76,6 +76,28 @@ Follow are the steps to config the APT to use DMP APT repository:
 | linux-image-zia-c3 | Linux image and device tree |
 | zia-kernel-source-c3 | Kernel source package |
 
+### Versions among packages
+The below table shows correspondences of the packages.
+SDK works by using versions on the same row.
+Please use the latest version as much as possible.
+
+Row is ordered by release date (upper row, earlier release).
+The two table is independent so you can use version in different row over the tables.
+
+| zia-driver-c3 | zia-firmware-c3-emmc-100mhz | zia-firmware-c3-sd-100mhz |
+|:------- |:----------- |:-|
+|Factory-Configured|Factory-Configured||
+|7.0.20190111|7.0.20190111|7.0.20190111|
+|7.0.20190215|7.0.20190215|7.0.20190215|
+
+
+| linux-image-zia-c3 | zia-kernel-source-c3 |
+|:-|:-|
+|Factory-Configured|4.14.0.20181010|
+|4.14.0.20190308|4.14.0.20190308|
+
+
+
 ***
 ***
 
