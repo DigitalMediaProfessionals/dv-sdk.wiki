@@ -9,15 +9,23 @@ $ git checkout master --recurse-submodules
 $ git pull --recurse-submodules
 ```
 
-If needed, please update each sub-repository to the latest development version by the below commands:
+### Update sub-repositories
+
+If you want to utilize SDK of newer version than ones the `dv-sdk` repository designates, please update sub-repositories by the following command:
+(Please take backup of modification to the sub-repositories.)
+
 ```console
-$ cd dv-sdk/application  # Move to directory of the sub-repository. `application` is just an example.
-$ git stash clear
-$ git stash
-$ git checkout master
-$ git reset --hard HEAD
-$ git stash apply
-$ git stash drop
+$ cd dv-sdk
+$ git submodule foreach --recursive git reset --hard HEAD
+$ git submodule foreach --recursive git checkout master
+$ git submodule foreach --recursive git pull
+```
+
+For retrieve the `dv-sdk`'s version, run the next command:
+
+```console
+$ cd dv-sdk
+$ git submodule update --recursive
 ```
 
 
