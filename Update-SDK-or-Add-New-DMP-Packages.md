@@ -84,11 +84,12 @@ Please use the latest version as much as possible.
 Row is ordered by release date (upper row, earlier release).
 The two table is independent so you can use version in different row over the tables.
 
-| zia-driver-c3 | zia-firmware-c3-emmc-100mhz | zia-firmware-c3-sd-100mhz |
+| zia-driver-c3 | zia-firmware-c3-emmc | zia-firmware-c3-sd |
 |:------- |:----------- |:-|
 |Factory-Configured|Factory-Configured||
 |7.0.20190111|7.0.20190111|7.0.20190111|
 |7.0.20190215|7.0.20190215|7.0.20190215|
+|7.0.20190328|7.0.20190328|7.0.20190328|
 
 
 | linux-image-zia-c3 | zia-kernel-source-c3 |
