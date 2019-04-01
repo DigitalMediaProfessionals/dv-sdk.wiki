@@ -20,3 +20,12 @@ Ans: Some packages required by the network convertor is not installed. If the bo
 $ sudo apt install python3-protobuf python3-h5py python3-jinja2
 ```
 If the board is not connected to internet, please follow the instructions on [this page](Install-Latest-Image-With-SD-Card) to update to latest SDK image.
+
+## How to change frequency of AI processor?
+When using zia-firmware-c3-emmc/zia-firmware-c3-sd of version 7.0.20190328 or later, the following command changes the frequency (please replace \<freq\> with the desired frequency(MHz).):
+
+```console
+$ sudo bash -c 'echo <freq> >/sys/class/dmp_dv/dv_conv/conv_freq'
+```
+
+NOTE please use FAN to AI FPGA Module if \<freq\> is over 100.
