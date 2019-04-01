@@ -14,7 +14,7 @@ In the case that a layer is not supported and also if there is no user provided 
 | Concat | Convolution or SW implementation |
 | Eltwise | Convolution |
 | Pooling | Convolution* |
-| InnerProduct | Fully Connected for zia-firmware-c3-sd-100mhz/zia-firmware-c3-emmc-100mhz version 7.0.20180215 or the older. |
+| InnerProduct | Fully Connected for zia-firmware-c3-sd-100mhz/zia-firmware-c3-emmc-100mhz version 7.0.20180215 or the older. Convolution for zia-firmware-c3-emmc/zia-firmware-c3-sd of version 7.0.20190328 or newer. |
 | ReLU | Convolution or Fully Connected |
 | TanH | Convolution or Fully Connected |
 | Flatten | SW implementation or ignore |
