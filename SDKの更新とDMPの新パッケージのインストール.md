@@ -66,7 +66,7 @@ DMP はAPT リポジトリを設置しています。
 | zia-driver-c2 | ドライバパッケージ |
 | zia-firmware-c2-sd-90mhz | ファームウェア |
 | zia-kernel-source-c2 | カーネルソースのパッケージ |
-
+* 注：zia-firmware-c2\* は同時にご利用いただけません。インストールの際に、すでにインストール済みのzia-firmware-c2\* をアンインストールします。
 
 #### ZIA C3
 
@@ -79,6 +79,7 @@ DMP はAPT リポジトリを設置しています。
 | zia-kernel-source-c3 | カーネルソースのパッケージ |
 | zia-firmware-c3-emmc-100mhz | eMMC から起動時のファームウェア。周波数を変更できません。zia-firmware-c3-emmc の前身です。|
 | zia-firmware-c3-sd-100mhz | SD カードから起動時のファームウェア。周波数を変更できない。zia-firmware-c3-sd の前身です。 |
+* 注：zia-firmware-c3\* は同時にご利用いただけません。インストールの際に、すでにインストール済みのzia-firmware-c3\* をアンインストールします。
 
 ##### パッケージ間の対応
 各パッケージ間のバージョンは次の表のように対応しています。
