@@ -12,11 +12,14 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 
 # ZIA C3
 ## zia-driver-c3
+
+<!--
 ##### バージョン *7.0.20190328*
 * Removed Fully Connected module functionality.
 * Removed LRN module functionality.
 * Updated driver to use ARM R5 remoteproc to control CONV module.
 * Added functionality to adjust CONV frequency in runtime.
+-->
 
 ##### バージョン *7.0.20190215*
 * Added validation for pooling configurations.
@@ -27,10 +30,11 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 * Added support for Deconvolution.
 
 ## zia-firmware-c3\*
-
+<!--
 ##### バージョン *7.0.20190328*
 * Optimized CONV module, with increased max frequency.
 * Removed LRN and Fully Connected functionality.
+-->
 
 ##### バージョン *7.0.20190215*
 * Added support for Deconvolution.
@@ -40,18 +44,20 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 * Bug fixes for dilated convolution.
 
 ## linux-image-zia-c3
-##### バージョン *4.14.0.20190308*
-* Enabled RTC
-
+<!--
 ##### バージョン *4.14.0.20190328*
 * Added ARM R5 remotproc feature
-
-## zia-kernel-source-c3
-##### バージョン *4.14.0.20181010*
-This is of the first version and source code of Linux image in factory-configured ZIA C3.
+-->
 
 ##### バージョン *4.14.0.20190308*
 * Enabled RTC
+
+## zia-kernel-source-c3
+##### バージョン *4.14.0.20190308*
+* Enabled RTC
+
+##### バージョン *4.14.0.20181010*
+This is of the first version and source code of Linux image in factory-configured ZIA C3.
 
 # ZIA C2
 ## zia-driver-c2
