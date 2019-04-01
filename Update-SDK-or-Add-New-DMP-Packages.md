@@ -57,6 +57,12 @@ Follow are the steps to config the APT to use DMP APT repository:
     $ sudo apt install <package>  # install
     $ sudo apt upgrade  # update all the package
     ```
+
+5. Check if the required packages are installed. The installation succesed if the package name and its version are shown.
+    ```console
+    $ dpkg -l | grep zia
+    ```
+
 ## DMP provided packages:
 For changelog, see [this page](changelog).
 * NOTE: Multiple zia-firmware-\* packages cannot be used simultaneously. Installing the package uninstalled zia-firmware-c2\* that is already installed.
