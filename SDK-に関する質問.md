@@ -23,3 +23,13 @@
 $ sudo apt install python3-protobuf python3-h5py python3-jinja2
 ```
 ボードがインターネットに接続できない場合は[このページ](SDカードで最新のイメージをインストールする)の手順を従ってSDKイメージを最新版に更新してください。
+
+## AI　プロセッサの動作周波数を変更したいです
+zia-firmware-c3-emmc/zia-firmware-c3-sd のバージョン7.0.20190328 をご利用いただくことで、以下のコマンドで動作周波数を変更できます。<freq> には希望の動作周波数(MHz) をお入れください。
+
+```console
+$ sudo bash -c 'echo <freq> >/sys/class/dmp_dv/dv_conv/conv_freq'
+```
+
+なお、動作周波数を100 MHz より上げる場合には、熱対策のためFAN を取り付けてください。
+
