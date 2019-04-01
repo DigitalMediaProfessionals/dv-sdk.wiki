@@ -58,6 +58,7 @@ Follow are the steps to config the APT to use DMP APT repository:
     $ sudo apt upgrade  # update all the package
     ```
 ## DMP provided packages:
+For changelog, see [this page](changelog).
 
 ### ZIA C2
 
