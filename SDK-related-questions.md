@@ -3,6 +3,7 @@
 2. [Can I cross compile the drivers and applications on my host PC?](#can-i-cross-compile-the-drivers-and-applications-on-my-host-pc)
 3. [What layout does the AI processor use for its I/O buffers?](#what-layout-does-the-ai-processor-use-for-its-io-buffers)
 4. [When I run the network convertor, it returns ModuleNotFoundError: No module named 'google'.](#when-i-run-the-network-convertor-it-returns-modulenotfounderror-no-module-named-google)
+5. [How to change frequency of AI processor?](#how-to-change-frequency-of-ai-processor)
 
 ## How to login to the system (username/password)?
 Ans: The default user account ans password is `ubuntu`:`ubuntu`. 
