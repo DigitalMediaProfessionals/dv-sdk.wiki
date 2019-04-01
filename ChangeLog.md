@@ -17,8 +17,8 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 ##### バージョン *7.0.20190328*
 * Removed Fully Connected module functionality.
 * Removed LRN module functionality.
-* Updated driver to use ARM R5 remoteproc to control CONV module.
-* Added functionality to adjust CONV frequency in runtime.
+* Updated driver to use ARM R5 remoteproc to control CONV module to improve performance.
+* Added functionality to adjust CONV frequency in runtime. Valid range is from 50MHz to 316MHz.
 -->
 
 ##### バージョン *7.0.20190215*
