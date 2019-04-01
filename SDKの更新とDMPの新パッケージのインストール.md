@@ -77,8 +77,8 @@ DMP はAPT リポジトリを設置しています。
 | zia-firmware-c3-sd | SD カードから起動時のファームウェア |
 | linux-image-zia-c3 | Linux イメージとデバイスツリー |
 | zia-kernel-source-c3 | カーネルソースのパッケージ |
-| zia-firmware-c3-emmc-100mhz | eMMC から起動時のファームウェア。周波数を変更できません。zia-firmware-c3-emmc の前身です。|
-| zia-firmware-c3-sd-100mhz | SD カードから起動時のファームウェア。周波数を変更できない。zia-firmware-c3-sd の前身です。 |
+| zia-firmware-c3-emmc-100mhz | eMMC から起動時のファームウェアで、zia-firmware-c3-emmc の前身です。周波数を変更できません。|
+| zia-firmware-c3-sd-100mhz | SD カードから起動時のファームウェアで、zia-firmware-c3-sd の前身です。周波数を変更できない。 |
 * 注：zia-firmware-c3\* は同時にご利用いただけません。インストールの際に、すでにインストール済みのzia-firmware-c3\* をアンインストールします。
 
 ##### パッケージ間の対応
