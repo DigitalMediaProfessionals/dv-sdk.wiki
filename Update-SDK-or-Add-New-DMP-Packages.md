@@ -66,6 +66,8 @@ Follow are the steps to config the APT to use DMP APT repository:
 | zia-driver-c2 | Driver package |
 | zia-firmware-c2-sd-90mhz | Firmware package |
 | zia-kernel-source-c2 | Kernel source package |
+* NOTE: Multiple zia-firmware-c2\* packages cannot be used simultaneously. Installing the package uninstalled zia-firmware-c2\* that is already installed.
+
 ### ZIA C3
 
 | Package | Description |
@@ -75,7 +77,9 @@ Follow are the steps to config the APT to use DMP APT repository:
 | zia-firmware-c3-sd | Firmware package for boot from SD card |
 | linux-image-zia-c3 | Linux image and device tree |
 | zia-kernel-source-c3 | Kernel source package |
-
+| zia-firmware-c3-emmc-100mhz | Firmware package for boot from eMMC. Old version of zia-firmware-c3-emmc. Dynamic change of frequency is not available.|
+| zia-firmware-c3-sd-100mhz | Firmware package for boot from SD card. Old version of zia-firmware-c3-emmc. Dynamic change of frequency is not available.|
+* NOTE: Multiple zia-firmware-c3\* packages cannot be used simultaneously. Installing the package uninstalled zia-firmware-c3\* that is already installed.
 ### Versions among packages
 The below table shows correspondences of the packages.
 SDK works by using versions on the same row.
