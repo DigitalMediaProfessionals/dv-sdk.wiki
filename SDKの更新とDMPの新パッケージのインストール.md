@@ -51,7 +51,7 @@ DMP はAPT リポジトリを設置しています。
     $ sudo apt update
     ```
 
-4. DMP が提供するパッケージの更新・インストール。
+4. DMP が提供するパッケージの更新・インストール。<package> にはインストールしたいパッケージ名を入れてください。
     ```console
     $ sudo apt install <package>  # インストール
     $ sudo apt upgrade  # 全パッケージの更新
