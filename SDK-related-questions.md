@@ -25,7 +25,7 @@ If the board is not connected to internet, please follow the instructions on [th
 ## How to change frequency of AI processor?
 TBD
 <!--
-When using zia-firmware-c3-emmc/zia-firmware-c3-sd of version 7.0.20190328 or later, [set_ai_freq.sh script in dv-sdk](https://github.com/DigitalMediaProfessionals/dv-sdk/blob/master/utils/scripts/set_ai_freq.sh) changes the frequency (please replace \<freq\> with the desired frequency(MHz).):
+When using zia-firmware-c3-emmc/zia-firmware-c3-sd of version 7.0.20190410 or later, [set_ai_freq.sh script in dv-sdk](https://github.com/DigitalMediaProfessionals/dv-sdk/blob/master/utils/scripts/set_ai_freq.sh) changes the frequency (please replace \<freq\> with the desired frequency(MHz).):
 
 ```console
 $ cd dv-sdk/utils/scripts
