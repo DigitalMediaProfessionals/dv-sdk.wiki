@@ -36,5 +36,5 @@ $ cd dv-sdk/utils/scripts
 $ bash set_ai_freq.sh <freq>
 ```
 
-なお、動作周波数を100 MHz より上げる場合には、熱対策のためFAN を取り付けてください。
+なお、動作周波数を100 MHz より上げる場合には、熱対策のため[FAN 取付方法](file/ZIAC3_HowToAttach_FAN.pdf)を参考にしてFAN を取り付けてください。
 -->

@@ -32,5 +32,6 @@ $ cd dv-sdk/utils/scripts
 $ bash set_ai_freq.sh <freq>
 ```
 
-NOTE please use FAN to AI FPGA Module if \<freq\> is over 100.
+NOTE please attach FAN to AI FPGA Module if \<freq\> is over 100.
+For how to attach, see [ZIAC3_HowToAttach_FAN.pdf](file/ZIAC3_HowToAttach_FAN.pdf).
 -->
