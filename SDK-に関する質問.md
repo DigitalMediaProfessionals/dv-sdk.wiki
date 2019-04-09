@@ -29,6 +29,7 @@ $ sudo apt install python3-protobuf python3-h5py python3-jinja2
 ## AI プロセッサの動作周波数を変更したいです
 TBD
 
+<!--
 zia-firmware-c3-emmc/zia-firmware-c3-sd のバージョン7.0.20190410 では、[dv-sdk のset_ai_freq.sh スクリプト](https://github.com/DigitalMediaProfessionals/dv-sdk/blob/master/utils/scripts/set_ai_freq.sh) で動作周波数を変更できます。\<freq\> には希望の動作周波数(MHz) をお入れください。
 
 ```console
@@ -37,4 +38,4 @@ $ bash set_ai_freq.sh <freq>
 ```
 
 なお、動作周波数を100 MHz より上げる場合には、熱対策のため[FAN 取付方法](file/ZIAC3_HowToAttach_FAN.pdf)を参考にしてFAN を取り付けてください。
-
+-->
