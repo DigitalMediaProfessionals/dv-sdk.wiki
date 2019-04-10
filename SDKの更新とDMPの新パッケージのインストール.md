@@ -97,11 +97,9 @@ DMP はAPT リポジトリを設置しています。
 なお、行は上ほど最新のリリースになるよう並べられています。
 二つの表の間でバージョンを揃える必要はありません。
 
-<!--
 | zia-driver-c3 | zia-firmware-c3-emmc | zia-firmware-c3-sd | linux-image-zia-c3 | zia-kernel-source-c3 |
 |:------- |:----------- |:-|:-|:-|
 |7.0.20190410|7.0.20190410|7.0.20190410|4.14.0.20190410|4.14.0.20190308|
--->
 
 | zia-driver-c3 | zia-firmware-c3-emmc-100mhz | zia-firmware-c3-sd-100mhz |
 |:------- |:----------- |:-|
