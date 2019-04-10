@@ -65,7 +65,7 @@ Follow are the steps to config the APT to use DMP APT repository:
 
 ## DMP provided packages:
 For changelog, see [this page](changelog).
-* NOTE: Multiple zia-firmware-\* packages cannot be used simultaneously. Installing the package uninstalled zia-firmware-\* that is already installed.
+* NOTE: Multiple zia-firmware-\* packages cannot be used simultaneously. Installing the package uninstalled zia-firmware-\* that is already installed. This is not applied to dummy packages.
 * NOTE: Installing zia-firmware-\* installs other required packages.
 ### ZIA C2
 
