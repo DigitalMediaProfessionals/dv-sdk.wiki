@@ -99,7 +99,7 @@ The two table is independent so you can use version in different row over the ta
 
 | zia-driver-c3 | zia-firmware-c3-emmc | zia-firmware-c3-sd | linux-image-zia-c3 | zia-kernel-source-c3 |
 |:------- |:----------- |:-|:-|:-|
-|7.0.20190410|7.0.20190410|7.0.20190410|4.14.0.20190410|4.14.0.20190308|
+|7.0.20190410|7.0.20190410|7.0.20190410|4.14.0.20190328|4.14.0.20190308|
 
 | zia-driver-c3 | zia-firmware-c3-emmc | zia-firmware-c3-sd |
 |:------- |:----------- |:-|
