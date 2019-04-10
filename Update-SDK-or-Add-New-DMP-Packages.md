@@ -65,7 +65,7 @@ Follow are the steps to config the APT to use DMP APT repository:
 
 ## DMP provided packages:
 For changelog, see [this page](changelog).
-* NOTE: Multiple zia-firmware-\* packages cannot be used simultaneously. Installing the package uninstalled zia-firmware-c2\* that is already installed.
+* NOTE: Multiple zia-firmware-\* packages cannot be used simultaneously. Installing the package uninstalled zia-firmware-\* that is already installed.
 * NOTE: Installing zia-firmware-\* installs other required packages.
 ### ZIA C2
 
@@ -85,8 +85,8 @@ For changelog, see [this page](changelog).
 | zia-firmware-c3-sd | Firmware package for boot from SD card |
 | linux-image-zia-c3 | Linux image and device tree |
 | zia-kernel-source-c3 | Kernel source package |
-| zia-firmware-c3-emmc-100mhz | Firmware package for boot from eMMC. Old version of zia-firmware-c3-emmc. Dynamic change of frequency is not available.|
-| zia-firmware-c3-sd-100mhz | Firmware package for boot from SD card. Old version of zia-firmware-c3-emmc. Dynamic change of frequency is not available.|
+| zia-firmware-c3-emmc-100mhz | Firmware package for boot from eMMC. Old version of zia-firmware-c3-emmc. Dynamic change of frequency is not available. This package of version 7.1.20190410 or newer is a dummy package  and upgrading this package installs zia-firmware-c3-emmc of the same version.|
+| zia-firmware-c3-sd-100mhz | Firmware package for boot from SD card. Old version of zia-firmware-c3-emmc. Dynamic change of frequency is not available. This package of version 7.1.20190410 or newer is a dummy package  and upgrading this package installs zia-firmware-c3-sd of the same version.|
 
 
 ### Versions among packages
