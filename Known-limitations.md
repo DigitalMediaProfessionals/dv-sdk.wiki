@@ -1,10 +1,9 @@
-The current version of the SDK have the following limitations.
+The current version of the SDK has the following limitations.
 
 ### Input Size
 The maximum input dimensions are as follows:
 * Width: 2047
-<!--* Height: 2048 -->
-* Height: 512
+* Height: 2048
 * Depth: 15
 * Channels: 32768
 
