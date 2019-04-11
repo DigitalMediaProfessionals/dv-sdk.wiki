@@ -3,6 +3,8 @@
 ## チュートリアル / Tutorial
 * [AI FPGA モジュールへのネットワークのポーティング](チュートリアル：AI-FPGA-モジュールへのネットワークのポーティング) / [How to port your network to AI FPGA module](Tutorial：-How-to-port-your-network-to-AI-FPGA-module)
 
+## [チェンジログ](チェンジログ) / [Change Log](ChangeLog)
+
 ## よくある質問 / FAQ
 * [ハードウェア関連](ハードウェアに関する質問) / [Hardware related questions](Hardware-related-questions)
 * [SDK 関連](SDK-に関する質問) / [SDK related questions](SDK-related-questions)
