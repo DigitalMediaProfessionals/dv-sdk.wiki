@@ -40,7 +40,7 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 * Bug fixes for dilated convolution.
 
 ## linux-image-zia-c3
-##### Version *4.14.0.20190410*
+##### Version *4.14.0.20190328*
 * Added ARM R5 remotproc feature
 
 ##### Version *4.14.0.20190308*
