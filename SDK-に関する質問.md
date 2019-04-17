@@ -27,7 +27,7 @@ $ sudo apt install python3-protobuf python3-h5py python3-jinja2
 
 
 ## AI プロセッサの動作周波数を変更したいです
-zia-firmware-c3-emmc/zia-firmware-c3-sd のバージョン7.1.20190410 では、[dv-sdk のset_ai_freq.sh スクリプト](https://github.com/DigitalMediaProfessionals/dv-sdk/blob/master/utils/scripts/set_ai_freq.sh) で動作周波数を変更できます。\<freq\> には希望の動作周波数(MHz) をお入れください。
+ZIA C3 におけるzia-firmware-c3-emmc/zia-firmware-c3-sd のバージョン7.1.20190410 では、[dv-sdk のset_ai_freq.sh スクリプト](https://github.com/DigitalMediaProfessionals/dv-sdk/blob/master/utils/scripts/set_ai_freq.sh) で動作周波数を変更できます。\<freq\> には希望の動作周波数(MHz) をお入れください。
 
 ```console
 $ cd dv-sdk/utils/scripts
@@ -35,3 +35,8 @@ $ bash set_ai_freq.sh <freq>
 ```
 
 なお、動作周波数を100 MHz より上げる場合には、熱対策のため[FAN 取付方法](file/ZIAC3_HowToAttach_FAN.pdf)を参考にしてFAN を取り付けてください。
+
+## 温度はどうやって取得しますか？
+ZIA C3 では、[温度センサのカーネルモジュール](https://github.com/DigitalMediaProfessionals/dv-sdk/tree/master/utils/temp_sensor/c3_kernel_mod) を`make && sudo insmod zia_c3_temp_mon.ko` でビルド・インストールして、[温度取得スクリプト](https://github.com/DigitalMediaProfessionals/dv-sdk/blob/master/utils/scripts/show_temp.sh) を実行してください。
+
+ZIA C2 では、[温度センサのカーネルモジュール](https://github.com/DigitalMediaProfessionals/dv-sdk/tree/master/utils/temp_sensor/c2_kernel_mod) を`make && sudo insmod zia_c2_temp_mon.ko` でビルド・インストールして、`cat /sys/class/hwmon/hwmon1/temp1_input` で温度を取得できます。
