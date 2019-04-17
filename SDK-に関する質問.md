@@ -38,6 +38,6 @@ $ bash set_ai_freq.sh <freq>
 なお、動作周波数を100 MHz より上げる場合には、熱対策のため[FAN 取付方法](file/ZIAC3_HowToAttach_FAN.pdf)を参考にしてFAN を取り付けてください。
 
 ## 温度はどうやって取得しますか？
-ZIA C3 では、[温度センサのカーネルモジュール](https://github.com/DigitalMediaProfessionals/dv-sdk/tree/master/utils/temp_sensor/c3_kernel_mod) を`make && sudo insmod zia_c3_temp_mon.ko` でビルド・インストールして、[温度取得スクリプト](https://github.com/DigitalMediaProfessionals/dv-sdk/blob/master/utils/scripts/show_temp.sh) を実行してください。
+ZIA C3 では、[温度センサのカーネルモジュール](https://github.com/DigitalMediaProfessionals/dv-sdk/tree/master/utils/temp_sensor/c3_kernel_mod) を`make && sudo insmod zia_c3_temp_mon.ko` でビルド・インストールして、[温度取得スクリプト](https://github.com/DigitalMediaProfessionals/dv-sdk/blob/master/utils/scripts/show_temp.sh) を実行してください。各電源ドメインの説明については[Xilinx Documentation ug1085 - Zynq UltraScale+ Device Technical Reference Manual](https://www.xilinx.com/support/documentation/user_guides/ug1085-zynq-ultrascale-trm.pdf#G3.404385) をご参照ください。
 
 ZIA C2 では、[温度センサのカーネルモジュール](https://github.com/DigitalMediaProfessionals/dv-sdk/tree/master/utils/temp_sensor/c2_kernel_mod) を`make && sudo insmod zia_c2_temp_mon.ko` でビルド・インストールして、`cat /sys/class/hwmon/hwmon1/temp1_input` で温度を取得できます。
