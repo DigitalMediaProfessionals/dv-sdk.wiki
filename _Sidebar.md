@@ -15,7 +15,7 @@
 * [SDK ディレクトリの構造](SDK-ディレクトリの構造) / [SDK structure](SDK-structure)
 * [ネットワークの変換](ネットワークの変換) / [Network conversion](Network-conversion)
 * [アプリケーションのビルド](アプリケーションのビルド) / [Build applications](Build-applications)
-* [AI FPGA モジュール上での実行](AI-FPGA-モジュール上での実行.md) / [Execution on AI FPGA Module](Execution-on-AI-FPGA-Module)
+* [AI FPGA モジュール上での実行](AI-FPGA-モジュール上での実行) / [Execution on AI FPGA Module](Execution-on-AI-FPGA-Module)
 
 ### [ネットワーク変換ツール](ネットワーク変換ツール) / [Network Convertor](Network-Convertor)
 * [入力ファイル](ネットワーク変換ツールへの入力ファイル) / [Input Files](Input-Files-to-the-DMP-tool)
@@ -43,7 +43,7 @@
 ### Appendix
 * [SDK の制限](SDK-の制限) / [Known Limitations](Known-limitations)
 * [サンプルアプリケーションのAPI](サンプルアプリケーションのAPI) / [Sample Application API](Sample-Application-API)
-* [AI FPGA モジュールをPC に接続する](AI-FPGA-モジュールをPC-に接続する.md) / [Connecting AI FPGA Module to PC](Connecting-AI-FPGA-Module-to-PC)
+* [AI FPGA モジュールをPC に接続する](AI-FPGA-モジュールをPC-に接続する) / [Connecting AI FPGA Module to PC](Connecting-AI-FPGA-Module-to-PC)
 * [SDK がサポートしているAI FPGA モジュール](SDK-がサポートしているAI-FPGA-モジュール) / [AI FPGA modules that SDK supports](AI-FPGA-modules-that-SDK-supports)
 * [ZIA CB](ZIA-CB) / [ZIA CB](ZIA-CB(EN))
 
