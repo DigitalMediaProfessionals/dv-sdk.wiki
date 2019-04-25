@@ -2,7 +2,7 @@ This tutorial use [this repository](https://github.com/DigitalMediaProfessionals
 ```console
 $ git clone https://github.com/DigitalMediaProfessionals/dv-tutorial
 ```
-This tutorial introduces how to port a Caffe network to AI FPGA module (referred to as *MODULE*) with AI processor, using a network definition file `mobilenet_deploy.prototxt` and a network weight file `mobilenet.caffemodel` in [the Caffe repository](https://github.com/BVLC/caffe/tree/master/models/bvlc_googlenet).
+This tutorial introduces how to port a Caffe network to AI FPGA module (referred to as *MODULE*) with AI processor, using a network definition file `mobilenet_deploy.prototxt` and a network weight file `mobilenet.caffemodel` in [the Caffe repository](https://github.com/shicai/MobileNet-Caffe).
 
 Please setup the FPGA environment according to [Quick Start](Quick-Start) in advance.
 Hereafter, it is assumed that SDK is installed under `~/dv-sdk/` and you are in `~/dv-tutorial/` in your PC and MODULE.
