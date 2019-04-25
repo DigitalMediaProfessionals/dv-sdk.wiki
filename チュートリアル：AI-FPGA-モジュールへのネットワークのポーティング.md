@@ -2,7 +2,7 @@
 ```console
 $ git clone https://github.com/DigitalMediaProfessionals/dv-tutorial
 ```
-本チュートリアルでは[こちらのリポジトリ](https://github.com/BVLC/caffe/tree/master/models/bvlc_googlenet)のネットワーク定義ファイル`deploy.prototxt` と重みファイル`bvlc_googlenet.caffemodel` を使って、Caffeの ネットワークをAI FPGA モジュール上に移植する方法を見ていきます。
+本チュートリアルでは[こちらのリポジトリ](https://github.com/shicai/MobileNet-Caffe)のネットワーク定義ファイル`mobilenet_deploy.prototxt ` と重みファイル`mobilenet.caffemodel` を使って、Caffeの ネットワークをAI FPGA モジュール上に移植する方法を見ていきます。
 ネットワークをアプリケーションから使う際の注意点などもみていきます。
 実際に手を動かしてみて実感してみてください。
 
@@ -13,7 +13,7 @@ $ git clone https://github.com/DigitalMediaProfessionals/dv-tutorial
 # ネットワークをエクスポートする
 ご自身のネットワークをエクスポートしてください。
 エクスポート方法については[こちら](ネットワーク変換ツールへの入力ファイル#ネットワークファイルのエクスポート)をご覧ください。
-ここでは代わりに`deploy.prototxt` と`bvlc_googlenet.caffemodel` を使います。
+ここでは代わりに`mobilenet_deploy.prototxt` と`mobilenet.caffemodel` を使います。
 
 # ネットワークを変換する
 ネットワークを変換するには[ネットワーク変換ツール](ネットワーク変換ツール) を使います。
@@ -21,7 +21,7 @@ AI FPGA モジュール上の計算資源は限られているので、サーバ
 変換ツールのための環境設定については[こちら](環境設定#ホストpc-にpython-をインストールする) をご覧ください。
 
 まずは元のネットワークのファイルを用意します。
-`deploy.prototxt` と`bvlc_googlenet.caffemodel` を`~/dv-tutorial/` の下においてください。
+`mobilenet_deploy.prototxt` と`mobilenet.caffemodel` を`~/dv-tutorial/` の下においてください。
 
 ネットワーク変換ツールにはネットワークを定義したファイルのほかに、ツールの設定ファイルが必要です。
 次のようにツールの設定ファイル`tool.ini` を作成してください。
@@ -31,10 +31,10 @@ AI FPGA モジュール上の計算資源は限られているので、サーバ
 ; This file is configuration for network convertor
 
 [INPUT]
-name = CaffeGoogLeNet                     ; 
+name = CaffeModileNet                     ; 
 origin = CAFFE                            ; original deep learning framework
-definition = deploy.prototxt              ; network definition file
-data = bvlc_googlenet.caffemodel          ; network weight file
+definition = mobilenet_deploy.prototxt    ; network definition file
+data = mobilenet.caffemodel               ; network weight file
 
 [OUTPUT]
 output_folder = ./     ; Output folder is under a directory where this .ini file exists
@@ -46,18 +46,18 @@ generate_source = 1
 $ python3 ~/dv-sdk/tool/convertor.py tool.ini
 ```
 
-こうして、ネットワークのソースコード`CaffeGoogLeNet_gen.cpp` と`CaffeGoogLeNet_gen.h` と、ネットワークの重みファイル`CaffeGoogLeNet_weights.bin` が`CaffeGoogLeNet` 以下に生成されます。
+こうして、ネットワークのソースコード`CaffeModileNet_gen.cpp` と`CaffeModileNet_gen.h` と、ネットワークの重みファイル`CaffeModileNet_weights.bin` が`CaffeModileNet` 以下に生成されます。
 現在のディレクトリ構成は次のようになっているはずです。
 なお、生成されたファイルの先頭には`tool.ini` の`name` で指定した文字列が付与されます。
 ```console
 $ tree
 .
-|-- CaffeGoogLeNet                    # generated directory
-|   |-- CaffeGoogLeNet_gen.cpp        # source code of the network
-|   |-- CaffeGoogLeNet_gen.h          # source code of the network
-|   |-- CaffeGoogLeNet_weights.bin    # weight file of the network
-|-- bvlc_googlenet.caffemodel
-|-- deploy.prototxt
+|-- CaffeModileNet                    # generated directory
+|   |-- CaffeModileNet_gen.cpp        # source code of the network
+|   |-- CaffeModileNet_gen.h          # source code of the network
+|   |-- CaffeModileNet_weights.bin    # weight file of the network
+|-- mobilenet.caffemodel
+|-- mobilenet_deploy.prototxt 
 |-- tool.ini
 ```
 
@@ -81,13 +81,13 @@ $ tree
 ここではネットワークオブジェクトの初期化・重みの読み込み・ネットワークのコミットをしています。
 またこの時点でネットワークへの入力となるメモリ領域のアドレスを取得しています。
 ```cpp
-int init_net(CCaffeGoogLeNet &net, void **input_addr)
+int init_net(CCaffeMobileNet &net, void **input_addr)
 {
 	if(!net.Initialize()){
 		cerr << "fail to initialize network" << endl;
 		return -1;
 	}
-	if(!net.LoadWeights("CaffeGoogLeNet/CaffeGoogLeNet_weights.bin")){
+	if(!net.LoadWeights("CaffeMobileNet/CaffeMobileNet_weights.bin")){
 		cerr << "fail to load weight" << endl;
 		return -1;
 	}
@@ -156,7 +156,7 @@ $ cp ~/dv-sdk/application/common/src/dmp_network.cpp \
   ~/dv-sdk/application/common/include/stats.h \
   ~/dv-tutorial/src/
 $ # copy file main.cpp depends on
-$ cp ~/dv-sdk/application/CaffeGoogLeNet/imagenet_1000_categories.h ~/dv-tutorial/src/
+$ cp ~/dv-sdk/application/CaffeMobileNet/imagenet_1000_categories.h ~/dv-tutorial/src/
 ```
 
 次に`~/dv-tutorial/` をAI FPGA モジュール上に移して、AI FPGA モジュール上で`make -j4` によりアプリケーションをビルドして`main` 実行ファイルを作成してください。
