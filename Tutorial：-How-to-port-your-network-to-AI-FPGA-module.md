@@ -2,7 +2,7 @@ This tutorial use [this repository](https://github.com/DigitalMediaProfessionals
 ```console
 $ git clone https://github.com/DigitalMediaProfessionals/dv-tutorial
 ```
-This tutorial introduces how to port a Caffe network to AI FPGA module (referred to as *MODULE*) with AI processor, using a network definition file `deploy.prototxt` and a network weight file `bvlc_googlenet.caffemodel` in [the Caffe repository](https://github.com/BVLC/caffe/tree/master/models/bvlc_googlenet).
+This tutorial introduces how to port a Caffe network to AI FPGA module (referred to as *MODULE*) with AI processor, using a network definition file `mobilenet_deploy.prototxt` and a network weight file `mobilenet.caffemodel` in [the Caffe repository](https://github.com/BVLC/caffe/tree/master/models/bvlc_googlenet).
 
 Please setup the FPGA environment according to [Quick Start](Quick-Start) in advance.
 Hereafter, it is assumed that SDK is installed under `~/dv-sdk/` and you are in `~/dv-tutorial/` in your PC and MODULE.
@@ -10,14 +10,14 @@ Hereafter, it is assumed that SDK is installed under `~/dv-sdk/` and you are in 
 # Export Network
 Export your network.
 For how to export, see [this page](Input-Files-to-the-DMP-tool#exporting-network-from-dl-framework).
-In this tutorial, we use `deploy.prototxt` and `bvlc_googlenet.caffemodel` instread of your network.
+In this tutorial, we use `mobilenet_deploy.prototxt` and `mobilenet.caffemodel` instread of your network.
 
 # Convert Network
 We use [the DMP tool](Network-Convertor) for converting the network.
 Please do the conversion on a PC because resources on MODULE is limited.
 For setup for the tool, please refer to [this page](Environment-setup).
 
-At first, please put `deploy.prototxt` and `bvlc_google.caffemodel` under `~/dv-tutorial`.
+At first, please put `mobilenet_deploy.prototxt` and `mobilenet.caffemodel` under `~/dv-tutorial`.
 
 The tool requires a configuration file.
 Please create a configuration file `tool.ini` with a below content.
@@ -28,10 +28,10 @@ Please create a configuration file `tool.ini` with a below content.
 ; This file is configuration for DMP tool
 
 [INPUT]
-name = CaffeGoogLeNet                     ; 
+name = CaffeModileNet                     ; 
 origin = CAFFE                            ; original deep learning framework
-definition = deploy.prototxt              ; network definition file
-data = bvlc_googlenet.caffemodel          ; network weight file
+definition = mobilenet_deploy.prototxt    ; network definition file
+data = mobilenet.caffemodel               ; network weight file
 
 [OUTPUT]
 output_folder = ./     ; Output folder is under a directory where this .ini file exists
@@ -43,18 +43,18 @@ After this you convert the network by the next command.
 $ python3 ~/dv-sdk/tool/convertor.py tool.ini
 ```
 
-Then source code of the network (`CaffeGoogLeNet_gen.cpp` and `CaffeGoogLeNet_gen.h`) and weight file (`CaffeGoogLeNet_weights.bin`) is created under `CaffeGoogLeNet`.
+Then source code of the network (`CaffeModileNet_gen.cpp` and `CaffeModileNet_gen.h`) and weight file (`CaffeModileNet_weights.bin`) is created under `CaffeModileNet`.
 Current directory composition must be as below.
 (The generated files have a prefix as the same as a string specified in `name` field of `tool.ini`.)
 ```console
 $ tree
 .
-|-- CaffeGoogLeNet                    # generated directory
-|   |-- CaffeGoogLeNet_gen.cpp        # source code of the network
-|   |-- CaffeGoogLeNet_gen.h          # source code of the network
-|   |-- CaffeGoogLeNet_weights.bin    # weight file of the network
-|-- bvlc_googlenet.caffemodel
-|-- deploy.prototxt
+|-- CaffeModileNet                    # generated directory
+|   |-- CaffeModileNet_gen.cpp        # source code of the network
+|   |-- CaffeModileNet_gen.h          # source code of the network
+|   |-- CaffeModileNet_weights.bin    # weight file of the network
+|-- mobilenet.caffemodel
+|-- mobilenet_deploy.prototxt
 |-- tool.ini
 ```
 
@@ -76,13 +76,13 @@ A flow of the sample program is as below.
 `init_net()` initializes the network.
 This step initializes the network, loads network weight, commit the network and get memory address for network input.
 ```cpp
-int init_net(CCaffeGoogLeNet &net, void **input_addr)
+int init_net(CCaffeMobileNet &net, void **input_addr)
 {
 	if(!net.Initialize()){
 		cerr << "fail to initialize network" << endl;
 		return -1;
 	}
-	if(!net.LoadWeights("CaffeGoogLeNet/CaffeGoogLeNet_weights.bin")){
+	if(!net.LoadWeights("CaffeMobileNet/CaffeMobileNet_weights.bin")){
 		cerr << "fail to load weight" << endl;
 		return -1;
 	}
@@ -150,7 +150,7 @@ $ cp ~/dv-sdk/application/common/src/dmp_network.cpp \
   ~/dv-sdk/application/common/include/stats.h \
   ~/dv-tutorial/src/
 $ # copy file main.cpp depends on
-$ cp ~/dv-sdk/application/CaffeGoogLeNet/imagenet_1000_categories.h ~/dv-tutorial/src/
+$ cp ~/dv-sdk/application/CaffeMobileNet/imagenet_1000_categories.h ~/dv-tutorial/src/
 ```
 
 Copy `~/dv/tutorial/ to MODULE and create `main` execution file by `make -j4`.
