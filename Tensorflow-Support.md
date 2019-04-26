@@ -1,3 +1,5 @@
+<!--
+
 **NOTE:** Tensorflow support is still in **ALPHA**. One can try it but DMP provides no support or warranty of the usage. Also Tensorflow support will be only on ZIA C3 module. There is no plan to support Tensorflow on ZIA C2 module.
 
 # Install
@@ -36,3 +38,5 @@ result = model.predict(data)
 
 # **Limitations in alpha release**
 Currently, only the following layers are supported:
+
+-->
