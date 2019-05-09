@@ -28,9 +28,9 @@ $ git clone https://github.com/DigitalMediaProfessionals/dv-sdk --recurse-submod
 $ scp ubuntu@ai_fpga_module:/usr/lib/libagg.a dv-sdk/application/common/lib/
 $ scp ubuntu@ai_fpga_module:/usr/lib/libdmpdv.so dv-sdk/dv-user-driver/
 $ mkdir -p ~/zia-rootfs/usr/local
-$ rsync -avx ubuntu@ai_fpga_module:/usr/include :/usr/lib ~/zia-rootfs/usr/
-$ rsync -avx ubuntu@ai_fpga_module:/usr/local/include :/usr/local/lib ~/zia-rootfs/usr/local/
-$ rsync -avx ubuntu@ai_fpga_module:/lib ~/zia-rootfs/
+$ rsync -avrx ubuntu@ai_fpga_module:/usr/include :/usr/lib ~/zia-rootfs/usr/
+$ rsync -avrx ubuntu@ai_fpga_module:/usr/local/include :/usr/local/lib ~/zia-rootfs/usr/local/
+$ rsync -avrx ubuntu@ai_fpga_module:/lib ~/zia-rootfs/
 ```
 4. Update `dv-sdk/env.mk`:
 ```Makefile
