@@ -26,3 +26,6 @@ It will process all images inside `bin/images_yolo/XPT` and put the results in t
 
 # **Limitations in alpha release**
 Currently, only the following layers are supported:
+```
+TODO
+```
