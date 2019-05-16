@@ -24,7 +24,7 @@ $ sudo apt install python3-protobuf python3-h5py python3-jinja2
 If the board is not connected to the internet, please follow the instructions on [this page](Install-Latest-Image-With-SD-Card) to update to latest SDK image.
 
 ## How to change frequency of AI processor?
-When using zia-firmware-c3-emmc/zia-firmware-c3-sd of version 7.1.20190410 or later, [set_ai_freq.sh script in dv-sdk](https://github.com/DigitalMediaProfessionals/dv-sdk/blob/master/utils/scripts/set_ai_freq.sh) changes the frequency (please replace \<freq\> with the desired frequency(MHz).):
+Ans: When using zia-firmware-c3-emmc/zia-firmware-c3-sd of version 7.1.20190410 or later, [set_ai_freq.sh script in dv-sdk](https://github.com/DigitalMediaProfessionals/dv-sdk/blob/master/utils/scripts/set_ai_freq.sh) changes the frequency (please replace \<freq\> with the desired frequency(MHz).):
 
 ```console
 $ cd dv-sdk/utils/scripts
@@ -35,6 +35,6 @@ NOTE please attach FAN to AI FPGA Module if \<freq\> is over 100.
 For how to attach, see [ZIAC3_HowToAttach_FAN.pdf](file/ZIAC3_HowToAttach_FAN.pdf).
 
 ## How to get temperature measurement of AI processor?
-On ZIA C3, please build and install this [temperature measurement kernel module](https://github.com/DigitalMediaProfessionals/dv-sdk/tree/master/utils/temp_sensor/c3_kernel_mod) by `make && sudo insmod zia_c3_temp_mon.ko`, then run the [temperature measurement script](https://github.com/DigitalMediaProfessionals/dv-sdk/blob/master/utils/scripts/show_temp.sh). Please refer to [Xilinx Documentation ug1085 - Zynq UltraScale+ Device Technical Reference Manual](https://www.xilinx.com/support/documentation/user_guides/ug1085-zynq-ultrascale-trm.pdf#G3.404385) for documentation of each power domain.
+Ans: On ZIA C3, please build and install this [temperature measurement kernel module](https://github.com/DigitalMediaProfessionals/dv-sdk/tree/master/utils/temp_sensor/c3_kernel_mod) by `make && sudo insmod zia_c3_temp_mon.ko`, then run the [temperature measurement script](https://github.com/DigitalMediaProfessionals/dv-sdk/blob/master/utils/scripts/show_temp.sh). Please refer to [Xilinx Documentation ug1085 - Zynq UltraScale+ Device Technical Reference Manual](https://www.xilinx.com/support/documentation/user_guides/ug1085-zynq-ultrascale-trm.pdf#G3.404385) for documentation of each power domain.
 
 On ZIA C2, please build and install this [temperature measurement kernel module](https://github.com/DigitalMediaProfessionals/dv-sdk/tree/master/utils/temp_sensor/c2_kernel_mod) by `make && sudo insmod zia_c2_temp_mon.ko`, then run this command: `cat /sys/class/hwmon/hwmon1/temp1_input` to get the temperature.
