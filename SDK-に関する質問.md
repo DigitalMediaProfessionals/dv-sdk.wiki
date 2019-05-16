@@ -5,6 +5,7 @@
 4. [ネットワーク変換ツールを実行したら ModuleNotFoundError: No module named 'google' のメッセージが表示されました。](#ネットワーク変換ツールを実行したら-modulenotfounderror-no-module-named-google-のメッセージが表示されました)
 5. [AI プロセッサの動作周波数を変更したいです](#ai-プロセッサの動作周波数を変更したいです)
 6. [温度はどうやって取得しますか？](#温度はどうやって取得しますか)
+7. [OpenCV を使って描画できますか？ / 他の描画API は使えますか？ / X window を使いたい](#a)
 
 ## どのようにシステムにログインしますか(ユーザ名・パスワード)？
 デフォルトユーザ名: `ubuntu`
@@ -41,3 +42,19 @@ $ bash set_ai_freq.sh <freq>
 ZIA C3 では、[温度センサのカーネルモジュール](https://github.com/DigitalMediaProfessionals/dv-sdk/tree/master/utils/temp_sensor/c3_kernel_mod) を`make && sudo insmod zia_c3_temp_mon.ko` でビルド・インストールして、[温度取得スクリプト](https://github.com/DigitalMediaProfessionals/dv-sdk/blob/master/utils/scripts/show_temp.sh) を実行してください。各電源ドメインの説明については[Xilinx Documentation ug1085 - Zynq UltraScale+ Device Technical Reference Manual](https://www.xilinx.com/support/documentation/user_guides/ug1085-zynq-ultrascale-trm.pdf#G3.404385) をご参照ください。
 
 ZIA C2 では、[温度センサのカーネルモジュール](https://github.com/DigitalMediaProfessionals/dv-sdk/tree/master/utils/temp_sensor/c2_kernel_mod) を`make && sudo insmod zia_c2_temp_mon.ko` でビルド・インストールして、`cat /sys/class/hwmon/hwmon1/temp1_input` で温度を取得できます。
+
+## OpenCV を使って描画できますか？ / 他の描画API は使えますか？ / X window を使いたい
+描画のオーバーヘッドを減らすために、DV SDK のデモアプリケーションはAGG という描画ライブラリで直接フレームバッファーに描画します。でも他の描画フレームワーク、たとえばOpenCV、Qt やGTK も使えます。それらのフレームワークはX server に接続するのでまずX window をインストールしてください。下記のコマンドでX window とlightdm というウインドーマネージャーをインストールできます。
+```console
+$ sudo apt-get update
+$ sudo apt-get install lightdm
+$ sudo apt-get install xubuntu-desktop
+```
+そして下記のコマンドでX window のGUI を立ち上げます。
+```console
+$ sudo mv /dev/dri /dev/dri.bak
+$ sudo service lightdm start
+```
+最初のコマンドはXilinx DRI のドライバ問題を回避するためのコマンドです。この二つのコマンドはAI モジュールが再起動したらもう一度実行してください。
+
+X window のGUI を立ち上げできたら、ユーザーの好きのフレームワークを各自にインストール、実行すれば自由にそれらのフレームワークを使って描画アプリを作れます。
