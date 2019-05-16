@@ -49,9 +49,9 @@ $ sudo apt-get install xubuntu-desktop
 ```
 Then use the following commands to enter graphical interface:
 ```console
-sudo mv /dev/dri /dev/dri.bak
-sudo service lightdm start
+$ sudo mv /dev/dri /dev/dri.bak
+$ sudo service lightdm start
 ```
 The first commands is to workaround a Xilinx DRI driver issue and these commands should be executed every time one wants to enter graphical interface.
 
-Afet the X window graphical interface is correctly installed and started, one can choose to use any rendering frameworks one likes to use to do rendering.
+Afet the X window graphical interface is correctly installed and started, one can then install any rendering frameworks one likes to use to do rendering.
