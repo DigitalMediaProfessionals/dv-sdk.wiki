@@ -4,6 +4,7 @@
 3. [What layout does the AI processor use for its I/O buffers?](#what-layout-does-the-ai-processor-use-for-its-io-buffers)
 4. [When I run the network convertor, it returns ModuleNotFoundError: No module named 'google'.](#when-i-run-the-network-convertor-it-returns-modulenotfounderror-no-module-named-google)
 5. [How to change frequency of AI processor?](#how-to-change-frequency-of-ai-processor)
+6. [How to get temperature measurement of AI processor?](#how-to-get-temperature-measurement-of-ai-processor)
 
 ## How to login to the system (username/password)?
 Ans: The default user account ans password is `ubuntu`:`ubuntu`. 
@@ -32,3 +33,8 @@ $ bash set_ai_freq.sh <freq>
 
 NOTE please attach FAN to AI FPGA Module if \<freq\> is over 100.
 For how to attach, see [ZIAC3_HowToAttach_FAN.pdf](file/ZIAC3_HowToAttach_FAN.pdf).
+
+## How to get temperature measurement of AI processor?
+On ZIA C3, please build and install this [temperature measurement kernel module](https://github.com/DigitalMediaProfessionals/dv-sdk/tree/master/utils/temp_sensor/c3_kernel_mod) by `make && sudo insmod zia_c3_temp_mon.ko`, then run the [temperature measurement script](https://github.com/DigitalMediaProfessionals/dv-sdk/blob/master/utils/scripts/show_temp.sh). Please refer to [Xilinx Documentation ug1085 - Zynq UltraScale+ Device Technical Reference Manual](https://www.xilinx.com/support/documentation/user_guides/ug1085-zynq-ultrascale-trm.pdf#G3.404385) for documentation of each power domain.
+
+On ZIA C2, please build and install this [temperature measurement kernel module](https://github.com/DigitalMediaProfessionals/dv-sdk/tree/master/utils/temp_sensor/c2_kernel_mod) by `make && sudo insmod zia_c2_temp_mon.ko`, then run this command: `cat /sys/class/hwmon/hwmon1/temp1_input` to get the temperature.
