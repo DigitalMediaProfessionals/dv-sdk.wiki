@@ -5,7 +5,7 @@
 4. [When I run the network convertor, it returns ModuleNotFoundError: No module named 'google'.](#when-i-run-the-network-convertor-it-returns-modulenotfounderror-no-module-named-google)
 5. [How to change frequency of AI processor?](#how-to-change-frequency-of-ai-processor)
 6. [How to get temperature measurement of AI processor?](#how-to-get-temperature-measurement-of-ai-processor)
-7. [How to render using OpenCV (or other framework)? / Can I use other drawing API? / Can I use X window?](#a)
+7. [How to render using OpenCV (or other framework)? / Can I use other drawing API? / Can I use X window?](#how-to-render-using-opencv-or-other-framework--can-i-use-other-drawing-api--can-i-use-x-window)
 
 ## How to login to the system (username/password)?
 Ans: The default user account ans password is `ubuntu`:`ubuntu`. 
