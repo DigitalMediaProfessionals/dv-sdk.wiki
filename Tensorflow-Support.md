@@ -2,13 +2,15 @@
 
 # Install
 Tensorflow ALPHA release is provided as a python pip package.
-Please download it from the DMP server with the following command:
+Please use the following command to download and install it from the DMP server:
 ```console
-$ TODO: write download command here
+$ sudo python3 -m pip install https://zia-download.dmprof.com/tensorflow/alpha/tensorflow-1.13.1-cp36-cp36m-linux_aarch64.whl
 ```
-Then use the following command to install it:
+One needs to use your username and password for zia-download@dmprof.com to fill the authentication info in the above command.
+
+If there is error about pip module not installed, please run the following command to install pip first:
 ```console
-$ sudo python3 -m pip install tensorflow-1.13.1-cp36-cp36m-linux_aarch64.whl
+$ sudo apt install python3-pip
 ```
 
 # Run
@@ -25,7 +27,5 @@ $ ./YOLOv3TF.py --image-dir ../bin/images_yolo/XPT/
 It will process all images inside `bin/images_yolo/XPT` and put the results in the `output` folder. (This will take some time to process all images.)
 
 # **Limitations in alpha release**
-Currently, only the following layers are supported:
-```
-TODO
-```
+* Currently only YOLOv3-tiny and ResNet50 networks are tested so other networks may not work properly.
+* Not all layers are converted, some are still handled by CPU instead of by DV 700 so the performance is still slow.
