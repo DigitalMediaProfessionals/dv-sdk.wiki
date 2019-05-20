@@ -1,7 +1,7 @@
-**NOTE:** Tensorflow support is still in **ALPHA**. One can try it but DMP provides no support or warranty of the usage. Also Tensorflow support will be only on ZIA C3 module. There is no plan to support Tensorflow on ZIA C2 module.
+**NOTE:** TensorFlow support is still in **ALPHA**. One can try it but DMP provides no support or warranty of the usage. Also TensorFlow support will be only on ZIA C3 module. There is no plan to support TensorFlow on ZIA C2 module.
 
 # Install
-Tensorflow ALPHA release is provided as a python pip package.
+TensorFlow ALPHA release is provided as a python pip package.
 Please use the following command to download and install it from the DMP server:
 ```console
 $ sudo python3 -m pip install https://zia-download.dmprof.com/tensorflow/alpha/tensorflow-1.13.1-cp36-cp36m-linux_aarch64.whl
@@ -15,7 +15,7 @@ $ sudo apt install python3-pip
 ```
 
 # Run
-After Tensorflow is installed, one can try to run networks to get inference results.
+After TensorFlow is installed, one can try to run networks to get inference results.
 For ALPHA release, only YOLOv3-tiny and ResNet50 networks are tested and verified.
 
 To quickly test YOLOv3-tiny, update the DV SDK by following instructions in [this page](https://github.com/DigitalMediaProfessionals/dv-sdk/wiki/Update-SDK-or-Add-New-DMP-Packages). The demo application is in the `tf-alpha` branch. To run it, use the following commands:
