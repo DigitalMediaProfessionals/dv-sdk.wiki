@@ -29,4 +29,4 @@ It will process all images inside `bin/images_yolo/XPT` and put the results in t
 
 # **Limitations in alpha release**
 * Currently only YOLOv3-tiny and ResNet50 networks are tested so other networks may not work properly.
-* Not all layers are converted, some are still handled by CPU instead of by DV 700 so the performance is still slow.
+* Not all layers are converted, some are still handled by CPU instead of by AI Processor so the performance is still slow.
