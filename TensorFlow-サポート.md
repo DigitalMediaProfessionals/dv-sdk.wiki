@@ -7,6 +7,7 @@ TensorFlow サポートのアルファリリースはPython のpip パッケー�
 下記のコマンドでパッケージをDMP サーバーからインストールしてください。
 
 ```console
+$ sudo apt install python3-h5py
 $ sudo python3 -m pip install https://zia-download.dmprof.com/tensorflow/alpha/tensorflow-1.13.1-cp36-cp36m-linux_aarch64.whl
 ```
 
