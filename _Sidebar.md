@@ -46,6 +46,7 @@
 * [AI FPGA モジュールをPC に接続する](AI-FPGA-モジュールをPC-に接続する) / [Connecting AI FPGA Module to PC](Connecting-AI-FPGA-Module-to-PC)
 * [SDK がサポートしているAI FPGA モジュール](SDK-がサポートしているAI-FPGA-モジュール) / [AI FPGA modules that SDK supports](AI-FPGA-modules-that-SDK-supports)
 * [ZIA CB](ZIA-CB) / [ZIA CB](ZIA-CB(EN))
+* [TensorFlow サポート](TensorFlow-サポート) / [TensorFlow Support](TensorFlow-Support)
 
 ## [ネットワーク変換ツールの内部](ネットワーク変換ツールの内部) / [Tool Internals](Tool-Internals)
 
