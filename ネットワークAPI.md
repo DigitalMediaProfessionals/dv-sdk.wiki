@@ -16,7 +16,18 @@ class CDMP_Network {
   int get_output_layer_count() const;
   virtual bool Initialize() = 0;
   bool LoadWeights(const std::string& filename);
-  bool Commit();
+
+  enum U8_CVT_POLICY {
+    UCP_DIV_255,
+    UCP_MINUS_128,
+    UCP_MINUS_128_DIV_128,
+    UCP_MINUS_127_5_DIV_128,
+    UCP_DIRECT_CVT,
+    UCP_USER_SPECIFY,
+    UCP_NOTHING,
+  };
+  bool Commit(U8_CVT_POLICY cvt=UCP_NOTHING, __fp16 *u8_cvt_table=nullptr);
+
   bool RunNetwork();
   void *get_network_input_addr_cpu();
   void get_final_output(std::vector<float>& output, int i_output = 0);
@@ -75,9 +86,29 @@ class CDMP_Network {
 
 ### `Commit`
 ```CPP
-  bool Commit()
+  bool Commit(U8_CVT_POLICY cvt=UCP_NOTHING, __fp16 *u8_cvt_table=nullptr)
 ```
 ネットワークの設定をコミットします。ネットワークが全結合層を持つ場合は[`LoadWeights`](#loadweights) の後に呼ばれなくてはなりません。
+
+u8tofp16 変換を利用する際には、`cvt` 引数を指定してください。
+各値での動作は以下の通りです。
+
+|U8_CVT_POLICY | 動作 |
+|:-|:-|
+| UCP_DIV_255 | 入力値を255 で割ります |
+| UCP_MINUS_128 | 入力値から128 減じます |
+| UCP_MINUS_128_DIV_128 | 入力値から128 を減じたあと、128 で割ります |
+| UCP_MINUS_127_5_DIV_128 | 入力値から127.5 を減じたあと、128 で割ります |
+| UCP_DIRECT_CVT | 入力値をそのままfp16 にキャストします |
+| UCP_USER_SPECIFY | ユーザーが変換テーブルを指定します。[後述](#UCP_USER_SPECIFY) をご覧ください。|
+| UCP_NOTHING | u8tofp16 変換をしません |
+
+#### UCP_USER_SPECIFY
+UCP_USER_SPECIFY を指定することで、ユーザーは変換テーブル`u8_cvt_table` を設定できます。
+変換テーブルは、長さが768 で`__fp16` 型の配列です。配列のレイアウトはNC 形式です。
+入力値の配列における第`i`チャネル（`i` = 0, 1 ,2） の値`v` の変換後の値を`u8_cvt_table[3 * v + i]` に設定してください。
+
+UCP_USER_SPECIFY が渡され、`u8_cvt_table` がNULL のとき、この関数は失敗します。
 
 ### `RunNetwork`
 ```CPP
@@ -188,6 +219,7 @@ struct fpga_layer {
   std::string name;
   union {
     dmp_dv_cmdraw_conv_v0 conv_conf;
+    dmp_dv_cmdraw_conv_v1 conv_conf_v1;
     dmp_dv_cmdraw_fc_v0 fc_conf;
     int softmax_axis;
     struct {
@@ -233,6 +265,7 @@ FPGA 用に変換された層の情報を含みます。各メンバの説明は
 * `layer_type type` 層の種類です。
 * `std::string name` 層の名前です。
 * `dmp_dv_cmdraw_conv_v0 conv_conf` 畳み込み層における、FPGA 用の設定データを含みます。
+* `dmp_dv_cmdraw_conv_v1 conv_conf_v1` 畳み込み層における、FPGA 用の設定データを含みます。
 * `dmp_dv_cmdraw_fc_v0 fc_conf` 全結合層における、FPGA 用の設定データを含みます。
 * `int softmax_axis` ソフトマックス層における、ソフトマックスが適用される軸です。
 * `int input_layer_num` copy concatenate 層における、入力層の数です。
