@@ -266,7 +266,7 @@ struct fpga_layer {
 * `LT_CUSTOM` カスタムレイヤです。カスタムレイヤの定義がネットワーク変換ツールに与えられたときにのみ生成されます。詳細については[カスタムレイヤ定義スクリプト](カスタムレイヤ定義スクリプト) をご覧ください。
 
 ### `enum convert_policy`
-入力変換仕方の列挙型です。各値の詳細の説明は`[SetConvertPolicy](#setconvertpolicy)``を参照してください。
+入力変換仕方の列挙型です。各値の詳細の説明は[`SetConvertPolicy`](#setconvertpolicy)を参照してください。
 
 ### `struct fpga_layer`
 FPGA 用に変換された層の情報を含みます。各メンバの説明は次の通りです。
