@@ -299,15 +299,15 @@ struct dmp_dv_cmdraw_fc_v0 {
   uint16_t rsvd[3];        // padding to 64-bit size
 };
 
+// Raw command for convolutional block version 1.
 struct dmp_dv_cmdraw_conv_v1 {
   struct dmp_dv_cmdraw header;  // General structure information
 
-  struct dmp_dv_cmdraw_conv_v0 conv_cmd;  // CONV configuration
-
   struct dmp_dv_buf u8tofp16_table;  // u8tofp16 conversion table
-  uint8_t is_u8_input;               // flag to enable u8tofp16 conversion
+  uint16_t to_bgr;                   // flag to convert input to BGR format
+  uint16_t rsvd[3];                  // padding
 
-  uint8_t rsvd[7];                   // padding
+  struct dmp_dv_cmdraw_conv_v0 conv_cmd;  // Includes version 0 command
 };
 
 int dmp_dv_cmdlist_add_raw(dmp_dv_cmdlist cmdlist, struct dmp_dv_cmdraw *cmd);
