@@ -16,17 +16,8 @@ class CDMP_Network {
   int get_output_layer_count() const;
   virtual bool Initialize() = 0;
   bool LoadWeights(const std::string& filename);
-
-  enum U8_CVT_POLICY {
-    UCP_DIV_255,
-    UCP_MINUS_128,
-    UCP_MINUS_128_DIV_128,
-    UCP_MINUS_127_5_DIV_128,
-    UCP_DIRECT_CVT,
-    UCP_USER_SPECIFY,
-    UCP_NOTHING,
-  };
-  bool Commit(U8_CVT_POLICY cvt=UCP_NOTHING, __fp16 *u8_cvt_table=nullptr);
+  bool SetConvertPolicy(convert_policy cvt_policy, bool to_bgr, uint16_t *cvt_table=NULL);
+  bool Commit();
 
   bool RunNetwork();
   void *get_network_input_addr_cpu();
@@ -84,14 +75,12 @@ class CDMP_Network {
 そのため正しい重みファイルが読み込まれなくてはなりません。
 もしそうしない場合、実行結果は定義されていません。
 
-### `Commit`
+### `SetConvertPolicy`
 ```CPP
-  bool Commit(U8_CVT_POLICY cvt=UCP_NOTHING, __fp16 *u8_cvt_table=nullptr)
+  bool SetConvertPolicy(convert_policy cvt_policy, bool to_bgr, uint16_t *cvt_table=NULL)
 ```
-ネットワークの設定をコミットします。ネットワークが全結合層を持つ場合は[`LoadWeights`](#loadweights) の後に呼ばれなくてはなりません。
-
-u8tofp16 変換を利用する際には、`cvt` 引数を指定してください。
-各値での動作は以下の通りです。
+8bit RGB をFP16 に変換を利用する際に、変換の仕方を指定します。
+`cvt` 引数の各値での動作は以下の通りです。
 
 |U8_CVT_POLICY | 動作 |
 |:-|:-|
@@ -109,6 +98,12 @@ UCP_USER_SPECIFY を指定することで、ユーザーは変換テーブル`u8
 入力値の配列における第`i`チャネル（`i` = 0, 1 ,2） の値`v` の変換後の値を`u8_cvt_table[3 * v + i]` に設定してください。
 
 UCP_USER_SPECIFY が渡され、`u8_cvt_table` がNULL のとき、この関数は失敗します。
+
+### `Commit`
+```CPP
+  bool Commit()
+```
+ネットワークの設定をコミットします。[`RunNetwork`](#runnetwork) の前に呼ばれなくてはなりません。
 
 ### `RunNetwork`
 ```CPP
@@ -210,6 +205,16 @@ enum layer_type {
   LT_COPY_CONCAT,
   LT_SOFTMAX,
   LT_CUSTOM,
+};
+
+enum convert_policy {
+  CP_DIV_255,
+  CP_MINUS_128,
+  CP_MINUS_128_DIV_128,
+  CP_MINUS_127_5_DIV_128,
+  CP_DIRECT_CVT,
+  CP_USER_SPECIFY,
+  CP_NOTHING,
 };
 
 typedef void (*run_custom_callback_proc)(fpga_layer& layer, void *custom_param, uint8_t *io_ptr);
