@@ -79,7 +79,7 @@ class CDMP_Network {
 ```CPP
   bool SetConvertPolicy(convert_policy cvt_policy, bool to_bgr, uint16_t *cvt_table=NULL)
 ```
-8bit RGB をFP16 に変換を利用する際に、変換の仕方を指定します。
+8bit RGB からFP16 への変換を有効にします。
 `cvt` 引数の各値での動作は以下の通りです。
 
 |convert_policy | 動作 |
