@@ -82,7 +82,7 @@ class CDMP_Network {
 8bit RGB をFP16 に変換を利用する際に、変換の仕方を指定します。
 `cvt` 引数の各値での動作は以下の通りです。
 
-|U8_CVT_POLICY | 動作 |
+|convert_policy | 動作 |
 |:-|:-|
 | UCP_DIV_255 | 入力値を255 で割ります |
 | UCP_MINUS_128 | 入力値から128 減じます |
