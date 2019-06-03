@@ -6,6 +6,16 @@
 `CDMP_Network` クラスはSDK のユーザ空間ドライバを抽象化し、変換されたネットワークアプリケーションを実行するためのインターフェースを提供します。
 
 ```CPP
+enum convert_policy {
+  CP_DIV_255,
+  CP_MINUS_128,
+  CP_MINUS_128_DIV_128,
+  CP_MINUS_127_5_DIV_128,
+  CP_DIRECT_CVT,
+  CP_USER_SPECIFY,
+  CP_NOTHING,
+};
+
 class CDMP_Network {
   // Internal member definitions.
   // ...
@@ -207,16 +217,6 @@ enum layer_type {
   LT_CUSTOM,
 };
 
-enum convert_policy {
-  CP_DIV_255,
-  CP_MINUS_128,
-  CP_MINUS_128_DIV_128,
-  CP_MINUS_127_5_DIV_128,
-  CP_DIRECT_CVT,
-  CP_USER_SPECIFY,
-  CP_NOTHING,
-};
-
 typedef void (*run_custom_callback_proc)(fpga_layer& layer, void *custom_param, uint8_t *io_ptr);
 
 struct fpga_layer {
@@ -264,9 +264,6 @@ struct fpga_layer {
 * `LT_COPY_CONCAT` copy concatenate 層です。FPGA バッファレイアウトの制約に対処するために、コピーされる必要がある層です。
 * `LT_SOFTMAX` ソフトマックス層です。
 * `LT_CUSTOM` カスタムレイヤです。カスタムレイヤの定義がネットワーク変換ツールに与えられたときにのみ生成されます。詳細については[カスタムレイヤ定義スクリプト](カスタムレイヤ定義スクリプト) をご覧ください。
-
-### `enum convert_policy`
-入力変換仕方の列挙型です。各値の詳細の説明は[`SetConvertPolicy`](#setconvertpolicy)を参照してください。
 
 ### `struct fpga_layer`
 FPGA 用に変換された層の情報を含みます。各メンバの説明は次の通りです。
