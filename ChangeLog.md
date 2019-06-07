@@ -12,6 +12,8 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 
 # ZIA C3
 ## zia-driver-c3
+##### Version *7.2.20190611*
+* Added U8toFP16 feature.
 
 ##### Version *7.1.20190410*
 * Removed Fully Connected module functionality.
@@ -28,6 +30,9 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 * Added support for Deconvolution.
 
 ## zia-firmware-c3\*
+##### Version *7.2.20190611*
+* Added U8toFP16 feature.
+
 ##### Version *7.1.20190410*
 * Optimized CONV module, with increased max frequency.
 * Removed LRN and Fully Connected functionality.
