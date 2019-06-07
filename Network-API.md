@@ -105,7 +105,7 @@ This function fails when `UCP_USER_SPECIFY` is passed but `u8_cvt_table` is NULL
 ```CPP
   bool Commit()
 ```
-Commits the network configuration. Must be called before [`RunNetwork`](#runetwork).
+Commits the network configuration. Must be called before [`RunNetwork`](#runnetwork).
 
 ### `RunNetwork`
 ```CPP
@@ -186,6 +186,7 @@ struct fpga_layer {
   std::string name;
   union {
     dmp_dv_cmdraw_conv_v0 conv_conf;
+    dmp_dv_cmdraw_conv_v1 conv_conf_v1;
     dmp_dv_cmdraw_fc_v0 fc_conf;
     int softmax_axis;
     struct {
@@ -231,6 +232,7 @@ Contains converted layer information for FPGA. The documentation of each member 
 * `layer_type type` Type of the layer
 * `std::string name` Name of the layer
 * `dmp_dv_cmdraw_conv_v0 conv_conf` For convolution layer, contains config data for FPGA
+* `dmp_dv_cmdraw_conv_v1 conv_conf_v1` For convolution layer, contains config data for FPGA
 * `dmp_dv_cmdraw_fc_v0 fc_conf` For fully connected layer, contains config data for FPGA
 * `int softmax_axis` For softmax layer, the axis where the softmax should be applied
 * `int input_layer_num` For copy concatenate layer, number of input layers
