@@ -85,21 +85,22 @@ Loads packed weights from file.
 ```
 Enables conversion from 8bit RGB to FP16.
 `cvt` parameter specifies the convert rule as below:
+
 |convert_policy | Rule |
 |:-|:-|
-| UCP_DIV_255 | OUTPUT = (Input) / 255 |
-| UCP_MINUS_128 | OUTPUT = (Input) - 128 |
-| UCP_MINUS_128_DIV_128 | OUTPUT = ((Input) - 128) / 128 |
-| UCP_MINUS_127_5_DIV_128 | OUTPUT = ((Input) - 127.5) / 128 |
-| UCP_DIRECT_CVT | OUTPUT = (Input) |
-| UCP_USER_SPECIFY | User specifies conversion table. See [the section](#UCP_USER_SPECIFY) |
-| UCP_NOTHING | This conversion is disables. |
+| CP_DIV_255 | OUTPUT = (Input) / 255 |
+| CP_MINUS_128 | OUTPUT = (Input) - 128 |
+| CP_MINUS_128_DIV_128 | OUTPUT = ((Input) - 128) / 128 |
+| CP_MINUS_127_5_DIV_128 | OUTPUT = ((Input) - 127.5) / 128 |
+| CP_DIRECT_CVT | OUTPUT = (Input) |
+| CP_USER_SPECIFY | User specifies conversion table. See [the section](#CP_USER_SPECIFY) |
+| CP_NOTHING | This conversion is disables. |
 
-#### UCP_USER_SPECIFY
-User can pass the conversion table `u8_cvt_table` by specifying `UCP_USER_SPECIFY`.
+#### CP_USER_SPECIFY
+User can pass the conversion table `cvt_table` by specifying `CP_USER_SPECIFY`.
 The table is an array of __fp16, its length is 786 and the layout is NC format.
-Please put a value that is a converted result of value `v` in `i`-th channel at `u8_cvt_table[3 * v + i]`.
-This function fails when `UCP_USER_SPECIFY` is passed but `u8_cvt_table` is NULL.
+Please put a value that is a converted result of value `v` in `i`-th channel at `cvt_table[3 * v + i]`.
+This function fails when `CP_USER_SPECIFY` is passed but `cvt_table` is NULL.
 
 ### `Commit`
 ```CPP
