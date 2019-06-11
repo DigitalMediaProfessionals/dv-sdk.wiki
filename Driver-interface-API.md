@@ -200,13 +200,13 @@ Returns 0 on success, non-zero otherwise.
 ### `dmp_dv_cmdlist_add_raw`
 ```CPP
 // Memory buffer specification.
-typedef struct dmp_dv_buf_impl {
+struct dmp_dv_buf {
   union {
-    dmp_dv_mem *mem;  // memory handle
-    uint64_t rsvd;    // padding to 64-bit size
+    dmp_dv_mem mem;  // memory handle
+    uint64_t rsvd;   // padding to 64-bit size
   };
-  uint64_t offs;      // offset from the start of the buffer, must be 16-bit aligned
-} dmp_dv_buf;
+  uint64_t offs;  // offset from the start of the buffer, must be 16-bit aligned
+};
 
 // Convolutional device type id.
 #define DMP_DV_DEV_CONV 1
@@ -223,11 +223,11 @@ struct dmp_dv_cmdraw {
   uint8_t device_type;  // device type
   uint8_t version;      // version of this structure
   uint8_t rsvd[2];      // padding to 64-bit size
-} ;
+};
 
 // Convolution layer runs.
 struct dmp_dv_cmdraw_conv_v0_run {
-  dmp_dv_buf weight_buf;    // Buffer with packed weights
+  struct dmp_dv_buf weight_buf;  // Buffer with packed weights
   uint32_t conv_pad;        // Bits [7:0] = left padding, bits [15:8] = right padding, bits [23:16] = top padding, bits [31:24] = bottom padding
   uint32_t pool_pad;        // Bits [7:0] = left padding, bits [15:8] = right padding, bits [23:16] = top padding, bits [31:24] = bottom padding
   uint16_t m;               // Number of Output Channels
@@ -250,11 +250,12 @@ struct dmp_dv_cmdraw_conv_v0_run {
 
 // Raw command for convolutional block version 0.
 struct dmp_dv_cmdraw_conv_v0 {
-  dmp_dv_cmdraw header;               // General structure information
+  struct dmp_dv_cmdraw header;  // General structure information
 
-  dmp_dv_buf input_buf;               // Input buffer
-  dmp_dv_buf output_buf;              // Output buffer
-  dmp_dv_buf eltwise_buf;             // Buffer for elementwise add (0 = UBUF Input Buffer)
+  struct dmp_dv_buf input_buf;    // Input buffer
+  struct dmp_dv_buf output_buf;   // Output buffer
+  struct dmp_dv_buf eltwise_buf;  // Buffer for elementwise add (0 = UBUF Input Buffer)
+
   uint32_t topo;                      // [31:0] Output Destination of each run, 0 = UBUF, 1 = EXTMEM
   uint16_t w;                         // Input Width
   uint16_t h;                         // Input Height
@@ -264,15 +265,15 @@ struct dmp_dv_cmdraw_conv_v0 {
   uint16_t output_mode;               // 0 = concat, 1 = elementwise add
 
   struct dmp_dv_cmdraw_conv_v0_run run[32];  // description of each run
-} dmp_dv_cmdraw_conv_v0;
+};
 
 // Raw command for fully connected block version 0.
-struct dmp_dv_cmdraw_fc_v0 {
-  dmp_dv_cmdraw header;    // General structure information
+typedef struct dmp_dv_cmdraw_fc_v0 {
+  struct dmp_dv_cmdraw header;  // General structure information
 
-  dmp_dv_buf weight_buf;   // Buffer with packed weights
-  dmp_dv_buf input_buf;    // Input buffer
-  dmp_dv_buf output_buf;   // Output buffer
+  struct dmp_dv_buf weight_buf;  // Buffer with packed weights
+  struct dmp_dv_buf input_buf;   // Input buffer
+  struct dmp_dv_buf output_buf;  // Output buffer
 
   uint16_t input_size;     // Size of the input in elements
   uint16_t output_size;    // Size of the output in elements
@@ -284,22 +285,11 @@ struct dmp_dv_cmdraw_fc_v0 {
   uint16_t rsvd[3];        // padding to 64-bit size
 };
 
-// Raw command for convolutional block version 1.
-struct dmp_dv_cmdraw_conv_v1 {
-  struct dmp_dv_cmdraw header;  // General structure information
-
-  struct dmp_dv_buf u8tofp16_table;  // u8tofp16 conversion table
-  uint16_t to_bgr;                   // flag to convert input to BGR format
-  uint16_t rsvd[3];                  // padding
-
-  struct dmp_dv_cmdraw_conv_v0 conv_cmd;  // Includes version 0 command
-};
-
 int dmp_dv_cmdlist_add_raw(dmp_dv_cmdlist cmdlist, struct dmp_dv_cmdraw *cmd);
 ```
 Adds raw command to the command list. It is thread-safe only on different command lists.
 * `cmdlist` Handle to command list, when NULL the error is returned.
-* `cmd` Raw command for execution. See `dmp_dv_cmdraw_v0.h` for the description of command version 0. See `dmp_dv_cmdraw_v1.h` for the description of command version 1.
+* `cmd` Raw command for execution, see `dmp_dv_cmdraw_v0.h` for the description of command version 0.
 
 Returns 0 on success, non-zero otherwise, known error codes:
 * `EINVAL` Invalid argument such as structure size
