@@ -9,11 +9,6 @@ Also the FPGA perform calculations in 16-bits floating points numbers. So the in
 ## Network Output Layout
 A layout of a converted network output is DWHC format in float type.
 
-The input layout is DWHC format in fp16 type.
-You can give 3-channel uint8_t and DWHC format input by `SetConvertPolicy()`.
-In this case, uint8_t input is converted to fp16 format internally.
-We call this feature *U8toFP16*.
-
 ## Convolution Block I/O layout
 The convolution block use the following layout for I/O buffers:
 * If the channels of the image <= 8
