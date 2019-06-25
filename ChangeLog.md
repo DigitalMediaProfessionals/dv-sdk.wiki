@@ -31,6 +31,7 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 
 ## zia-firmware-c3\*
 ##### Version *7.2.20190621*
+* Allowed the CONV frequency up to 333 MHz.
 * Added U8toFP16 feature.
 
 ##### Version *7.1.20190410*
