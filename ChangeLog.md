@@ -12,7 +12,7 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 
 # ZIA C3
 ## zia-driver-c3
-##### Version *7.2.20190611*
+##### Version *7.2.20190621*
 * Added U8toFP16 feature.
 
 ##### Version *7.1.20190410*
@@ -30,7 +30,7 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 * Added support for Deconvolution.
 
 ## zia-firmware-c3\*
-##### Version *7.2.20190611*
+##### Version *7.2.20190621*
 * Added U8toFP16 feature.
 
 ##### Version *7.1.20190410*
