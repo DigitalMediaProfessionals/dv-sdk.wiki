@@ -15,3 +15,5 @@ ZIA C3 does not support all DisplayPort(DP) environment. The following are verif
   * [27UD68-P (LG)](https://www.lg.com/jp/monitor/lg-27UD68-P)
 * DP HDMI Adapter
   * [AMC-DPHD](https://www.ainex.jp/products/amc-dphd/)
+
+[Here](https://www.xilinx.com/support/answers/68671.html) is a list of monitors supported by Xilinx.
