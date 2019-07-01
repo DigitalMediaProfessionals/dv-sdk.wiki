@@ -4,8 +4,10 @@ AI FPGA モジュールがインターネットに接続している場合はSDK
 
 SDK はGitHub 上ですべてオープンソースで公開されています。
 SDK のソースを更新したい場合は以下のコマンドを実行してください。
+なおリポジトリを変更した際にはあらかじめバックアップを取ってください。
 ```console
 $ cd dv-sdk
+$ git submodule foreach --recursive git reset --hard HEAD
 $ git checkout master --recurse-submodules
 $ git pull --recurse-submodules
 ```
