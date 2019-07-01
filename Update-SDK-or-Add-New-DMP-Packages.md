@@ -3,8 +3,11 @@ If the AI FPGA module is connected to the internet, one can update SDK or add ne
 ## Update SDK
 
 The entire SDK is open source on GitHub. To update the SDK source, run the following commands:
+(Please take backup of modification to the sub-repositories.)
+
 ```console
 $ cd dv-sdk
+$ git submodule foreach --recursive git reset --hard HEAD
 $ git checkout master --recurse-submodules
 $ git pull --recurse-submodules
 ```
