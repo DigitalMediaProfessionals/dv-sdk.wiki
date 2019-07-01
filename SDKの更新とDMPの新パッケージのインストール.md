@@ -40,13 +40,13 @@ DMP はAPT リポジトリを設置しています。
     ```console
     $ sudo touch /etc/apt/auth.conf
     $ sudo chmod 0600 /etc/apt/auth.conf
-    $ echo "machine zia-download.dmprof.com login <user> password <password>" | sudo tee -a /etc/apt/auth.conf
+    $ echo 'machine zia-download.dmprof.com login <user> password <password>' | sudo tee -a /etc/apt/auth.conf
     ```
     上記のコマンドには`zia-downalod.dmprof.com` 用のユーザー名とパスワードをいれてください。
  
 2. DMP のリポジトリをソースリストに追加。
     ```console
-    $ echo "deb https://zia-download.dmprof.com/apt/ubu1804/ /" | sudo tee -a /etc/apt/sources.list.d/dmp.list
+    $ echo 'deb https://zia-download.dmprof.com/apt/ubu1804/ /' | sudo tee -a /etc/apt/sources.list.d/dmp.list
     ```
 3. APT パッケージリストを更新。
     ```console
