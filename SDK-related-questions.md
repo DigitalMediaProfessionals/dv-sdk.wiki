@@ -5,7 +5,8 @@
 4. [When I run the network convertor, it returns ModuleNotFoundError: No module named 'google'.](#when-i-run-the-network-convertor-it-returns-modulenotfounderror-no-module-named-google)
 5. [How to change frequency of AI processor?](#how-to-change-frequency-of-ai-processor)
 6. [How to get temperature measurement of AI processor?](#how-to-get-temperature-measurement-of-ai-processor)
-7. [How to render using OpenCV (or other framework)? / Can I use other drawing API? / Can I use X window?](#how-to-render-using-opencv-or-other-framework--can-i-use-other-drawing-api--can-i-use-x-window)
+7. [How to get power measurement of AI processor?](#how-to-get-power-measurement-of-ai-processor)
+8. [How to render using OpenCV (or other framework)? / Can I use other drawing API? / Can I use X window?](#how-to-render-using-opencv-or-other-framework--can-i-use-other-drawing-api--can-i-use-x-window)
 
 ## How to login to the system (username/password)?
 Ans: The default user account ans password is `ubuntu`:`ubuntu`. 
@@ -39,6 +40,9 @@ For how to attach, see [ZIAC3_HowToAttach_FAN.pdf](file/ZIAC3_HowToAttach_FAN.pd
 Ans: On ZIA C3, please build and install this [temperature measurement kernel module](https://github.com/DigitalMediaProfessionals/dv-sdk/tree/master/utils/temp_sensor/c3_kernel_mod) by `make && sudo insmod zia_c3_temp_mon.ko`, then run the [temperature measurement script](https://github.com/DigitalMediaProfessionals/dv-sdk/blob/master/utils/scripts/show_temp.sh). Please refer to [Xilinx Documentation ug1085 - Zynq UltraScale+ Device Technical Reference Manual](https://www.xilinx.com/support/documentation/user_guides/ug1085-zynq-ultrascale-trm.pdf#G3.404385) for documentation of each power domain.
 
 On ZIA C2, please build and install this [temperature measurement kernel module](https://github.com/DigitalMediaProfessionals/dv-sdk/tree/master/utils/temp_sensor/c2_kernel_mod) by `make && sudo insmod zia_c2_temp_mon.ko`, then run this command: `cat /sys/class/hwmon/hwmon1/temp1_input` to get the temperature.
+
+## How to get power measurement of AI processor?
+Please use `lm-sensors`.
 
 ## How to render using OpenCV (or other framework)? / Can I use other drawing API? / Can I use X window?
 Ans: To reduce overhead, demo applications in DV SDK directly renders to framebuffer using AGG library. But one can still render with other frameworks like OpenCV or Qt, GTK, etc. First one needs to install X window as most these frameworks connects to an X server. Use the following commands to install X window and the lightdm window manager:
