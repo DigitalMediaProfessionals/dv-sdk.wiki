@@ -94,20 +94,20 @@ class CDMP_Network {
 
 |convert_policy | 動作 |
 |:-|:-|
-| UCP_DIV_255 | 入力値を255 で割ります |
-| UCP_MINUS_128 | 入力値から128 減じます |
-| UCP_MINUS_128_DIV_128 | 入力値から128 を減じたあと、128 で割ります |
-| UCP_MINUS_127_5_DIV_128 | 入力値から127.5 を減じたあと、128 で割ります |
-| UCP_DIRECT_CVT | 入力値をそのままfp16 にキャストします |
-| UCP_USER_SPECIFY | ユーザーが変換テーブルを指定します。[後述](#UCP_USER_SPECIFY) をご覧ください。|
-| UCP_NOTHING | u8tofp16 変換をしません |
+| CP_DIV_255 | 入力値を255 で割ります |
+| CP_MINUS_128 | 入力値から128 減じます |
+| CP_MINUS_128_DIV_128 | 入力値から128 を減じたあと、128 で割ります |
+| CP_MINUS_127_5_DIV_128 | 入力値から127.5 を減じたあと、128 で割ります |
+| CP_DIRECT_CVT | 入力値をそのままfp16 にキャストします |
+| CP_USER_SPECIFY | ユーザーが変換テーブルを指定します。[後述](#CP_USER_SPECIFY) をご覧ください。|
+| CP_NOTHING | u8tofp16 変換をしません |
 
-#### UCP_USER_SPECIFY
-UCP_USER_SPECIFY を指定することで、ユーザーは変換テーブル`u8_cvt_table` を設定できます。
+#### CP_USER_SPECIFY
+CP_USER_SPECIFY を指定することで、ユーザーは変換テーブル`u8_cvt_table` を設定できます。
 変換テーブルは、長さが768 で`__fp16` 型の配列です。配列のレイアウトはNC 形式です。
-入力値の配列における第`i`チャネル（`i` = 0, 1 ,2） の値`v` の変換後の値を`u8_cvt_table[3 * v + i]` に設定してください。
+入力値の配列における第`i`チャネル（`i` = 0, 1 ,2） の値`v` の変換後の値を`cvt_table[3 * v + i]` に設定してください。
 
-UCP_USER_SPECIFY が渡され、`u8_cvt_table` がNULL のとき、この関数は失敗します。
+CP_USER_SPECIFY が渡され、`u8_cvt_table` がNULL のとき、この関数は失敗します。
 
 ### `Commit`
 ```CPP
