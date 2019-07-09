@@ -103,11 +103,11 @@ class CDMP_Network {
 | CP_NOTHING | u8tofp16 変換をしません |
 
 #### CP_USER_SPECIFY
-CP_USER_SPECIFY を指定することで、ユーザーは変換テーブル`u8_cvt_table` を設定できます。
+CP_USER_SPECIFY を指定することで、ユーザーは変換テーブル`cvt_table` を設定できます。
 変換テーブルは、長さが768 で`__fp16` 型の配列です。配列のレイアウトはNC 形式です。
 入力値の配列における第`i`チャネル（`i` = 0, 1 ,2） の値`v` の変換後の値を`cvt_table[3 * v + i]` に設定してください。
 
-CP_USER_SPECIFY が渡され、`u8_cvt_table` がNULL のとき、この関数は失敗します。
+CP_USER_SPECIFY が渡され、`cvt_table` がNULL のとき、この関数は失敗します。
 
 ### `Commit`
 ```CPP
