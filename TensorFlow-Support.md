@@ -8,6 +8,8 @@ $ sudo python3 -m pip uninstall tensorflow
 ```
 Then please use the following command to install the beta release from the DMP APT server:
 ```console
+$ sudo apt update
+$ sudo apt upgrade
 $ sudo apt install zia-python3-tensorflow
 ```
 
