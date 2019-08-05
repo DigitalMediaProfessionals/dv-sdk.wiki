@@ -7,9 +7,9 @@ If the `transpose_weight` flag is set when running the convertor, then instead t
 Also the FPGA perform calculations in 16-bits floating points numbers. So the input image need to be converted to 16-bits floating points numbers too. It is estimated that the FP32 to FP16 conversion would be more costly, so the transpose of the image should not cause that much of performance hit.
 
 ## Network I/O Layout
-A layout of a converted network input is DWHC format in FP16 type. If the network is converted with `transpose_weight = 1`, then it is DHWC format in FP16 type.
+The layout of a converted network input is DWHC format in FP16 type. If the network is converted with `transpose_weight = 1`, then it is DHWC format in FP16 type.
 
-A layout of a converted network output is DWHC format in float type.
+The layout of a converted network output is DWHC format in float type.
 
 ## Convolution Block I/O layout
 The convolution block use the following layout for I/O buffers:
