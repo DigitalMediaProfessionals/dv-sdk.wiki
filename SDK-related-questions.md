@@ -7,6 +7,7 @@
 6. [How to get temperature measurement of AI processor?](#how-to-get-temperature-measurement-of-ai-processor)
 7. [How to get power measurement of AI processor?](#how-to-get-power-measurement-of-ai-processor)
 8. [How to render using OpenCV (or other framework)? / Can I use other drawing API? / Can I use X window?](#how-to-render-using-opencv-or-other-framework--can-i-use-other-drawing-api--can-i-use-x-window)
+9. [About TensorFlow support.](#about-tensorflow-support)
 
 ## How to login to the system (username/password)?
 Ans: The default user account ans password is `ubuntu`:`ubuntu`. 
@@ -59,3 +60,6 @@ $ sudo service lightdm start
 The first commands is to workaround a Xilinx DRI driver issue and these commands should be executed every time one wants to enter graphical interface.
 
 Afet the X window graphical interface is correctly installed and started, one can then install any rendering frameworks one likes to use to do rendering.
+
+## About TensorFlow support.
+Please refer to the [TensorFlow Support](TensorFlow-Support) page.
