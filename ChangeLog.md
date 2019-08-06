@@ -12,7 +12,7 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 
 # ZIA C3
 ## zia-driver-c3
-##### Version *7.2.20190729*
+##### Version *7.21.20190729*
 * Added support of TensorFlow Beta release.
 
 ##### Version *7.2.20190621*
@@ -33,7 +33,7 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 * Added support for Deconvolution.
 
 ## zia-firmware-c3\*
-##### Version *7.2.20190729*
+##### Version *7.21.20190729*
 * Added support of TensorFlow Beta release.
 
 ##### Version *7.2.20190621*
