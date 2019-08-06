@@ -12,7 +12,7 @@ $ sudo apt update
 $ sudo apt upgrade
 $ sudo apt install zia-python3-tensorflow
 ```
-These command will update the firmware and driver to version `7.2.20190729`, then install tensorflow package.
+These command will update the firmware and driver to version `7.21.20190729`, then install tensorflow package.
 
 # Run
 After TensorFlow is installed, one can try to run networks to get inference results.
