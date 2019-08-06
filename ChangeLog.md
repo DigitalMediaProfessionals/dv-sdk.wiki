@@ -13,7 +13,7 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 # ZIA C3
 ## zia-driver-c3
 ##### Version *7.2.20190729*
-* Added support of Tensorflow Beta release.
+* Added support of TensorFlow Beta release.
 
 ##### Version *7.2.20190621*
 * Added U8toFP16 feature.
@@ -34,7 +34,7 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 
 ## zia-firmware-c3\*
 ##### Version *7.2.20190729*
-* Added support of Tensorflow Beta release.
+* Added support of TensorFlow Beta release.
 
 ##### Version *7.2.20190621*
 * Allowed the CONV frequency up to 333 MHz.
