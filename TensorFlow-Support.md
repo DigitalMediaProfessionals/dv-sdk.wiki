@@ -1,4 +1,4 @@
-**NOTE:** TensorFlow support will be only on ZIA C3 module. There is no plan to support TensorFlow on ZIA C2 module.
+**NOTE:** TensorFlow beta release is based on 1.14.0 version. TensorFlow support will be only on ZIA C3 module. There is no plan to support TensorFlow on ZIA C2 module.
 
 # Install
 TensorFlow beta release package is put on DMP APT repository. See [this page](https://github.com/DigitalMediaProfessionals/dv-sdk/wiki/Update-SDK-or-Add-New-DMP-Packages) for instructions to setup DMP APT repository.  
