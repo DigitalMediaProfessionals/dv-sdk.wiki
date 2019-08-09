@@ -9,7 +9,7 @@ $ cd ~/dv-sdk/application/bin
 ```console
 $ ls
 ```
-CaffeGoogLeNet の例では、CaffeGoogLeNet_weights.bin が存在しなくてはなりません。
+CaffeMobileNet の例では、CaffeMobileNet_weights.bin が存在しなくてはなりません。
 
 4. `images` ディレクトリ内に入力画像があることを確認してください。
 ```console
@@ -18,7 +18,7 @@ $ ls images/
 5. モニターをAI FPGA モジュールのディスプレイポートに接続してください。サンプルアプリケーションは映像を出力するので、モニターに接続されてないときは失敗します。
 6. アプリケーションを実行してください。
 ```console
-$ sudo ./CaffeGoogleNet
+$ sudo ./CaffeMobileNet
 ```
 サンプルアプリケーションは **ESC** により終了し、**SPACE** により一時停止します。
 
