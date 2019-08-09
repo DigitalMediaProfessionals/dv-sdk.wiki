@@ -174,34 +174,6 @@ verbosity レベルを設定します。
 ```
 SDK のコンテキストに関する情報への参照を返します。
 
-## 利用方法
-基本的には変換されたネットワークを実行するには次の手順が必要です。
-```CPP
-#include "CaffeGoogLeNet_gen.h"
-// Define and initialize the network object
-CCaffeGoogLeNet network;
-
-if (!network.Initialize())
-  return -1;
-if (!network.LoadWeights(FILENAME_WEIGHTS))
-  return -1;
-if (!network.Commit())
-  return -1;
-
-// Get input buffer address
-void* ddr_buf_a_cpu = network.get_network_input_addr_cpu();
-
-// Copy image data to input buffer
-memcpy(ddr_buf_a_cpu, imgProc, IMAGE_W * IMAGE_H * 3 * 2);
-
-// Running the network
-network.RunNetwork();
-
-// Get the result
-std::vector<float> networkOutput;
-network.get_final_output(networkOutput);
-```
-
 ## 層のデータ構造
 `fpga_layer` 構造体は`application/common/include/dmp_network.h` で次のように定義されています。
 
