@@ -1,12 +1,12 @@
 This chapter shows how to use a converted network in your application.
 
 ## How to use network in your application 
-Here is the short example of CaffeGoogLeNet.
+Here is the short example of CaffeMobileNet.
 Typically, one only needs to follow these steps to run a converted network:
 ```CPP
-#include "CaffeGoogLeNet_gen.h"
+#include "CaffeMobileNet_gen.h"
 // Define and initialize the network object
-CCaffeGoogLeNet network;
+CCaffeMobileNet network;
 if (!network.Initialize())
   return -1;
 if (!network.LoadWeights(FILENAME_WEIGHTS))
@@ -46,13 +46,13 @@ See [Network API](Network-API) for details of the each functions.
 
 
 ## Build an application
-This section shows how to build your application which uses network with an example of `dv-sdk/application/CaffeGoogLeNet` of sample applications.
+This section shows how to build your application which uses network with an example of `dv-sdk/application/CaffeMobileNet` of sample applications.
 
-The CaffeGoogLeNet application mainly consists of `CaffeGoogLeNet_gen.cpp` (network part) and `googleNet.cpp` (application part).
-In addition, `CaffeGoogLeNet_gen.cpp` depends on `dv-sdk/application/common/src/dmp_network.cpp`.
+The CaffeMobileNet application mainly consists of `CaffeMobileNet_gen.cpp` (network part) and `mobileNet.cpp` (application part).
+In addition, `CaffeMobileNet_gen.cpp` depends on `dv-sdk/application/common/src/dmp_network.cpp`.
 Therefore you can build the application by compiling these three sources and linking them.
 Of course, you can make the application by building shared libraries for each sources as the sample application does.
 
-On compiling each source code, please make the compiler include header files of SDK user-space driver and `dmp_network.h` by specifying options such as `-I../../dv-user-driver/include -I../common/include`.
-`CaffeGoogLeNet_gen.cpp` and `dmp_network.cpp` depends on `dmp_network.h` and headers of the driver respectively.
-You can build the application by linking the object files with linker option such as `-L../../dv-user-driver -ldmpdv` to enable SDK user-space driver linked dynamically, after the compilation. 
+On compiling each source code, please make the compiler include header files of SDK user-space driver and `dmp_network.h` by specifying options such as `-I../common/include`.
+`CaffeMobileNet_gen.cpp` and `dmp_network.cpp` depends on `dmp_network.h` and headers of the driver respectively.
+You can build the application by linking the object files with linker option such as `-ldmpdv` to enable SDK user-space driver linked dynamically, after the compilation. 
