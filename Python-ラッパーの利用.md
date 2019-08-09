@@ -1,4 +1,4 @@
-この節ではネットワークのPython ラッパの使い方を、GoogLeNet を例にして説明します。
+この節ではネットワークのPython ラッパの使い方を、MobileNet を例にして説明します。
 
 この例では、ネットワーク変換ツールに与えられた.ini ファイルで **python_module == gnet_wrap** と指定されているとします。
 
@@ -24,7 +24,7 @@ $ g++ -std=c++11 -O3 -fPIC -c -I/usr/include/python3.6 -o gnet_wrap.o gnet_wrap.
 ほかのネットワークについては、gnet_wrap の部分をDMP ツール使用時に **python_module** で指定した名前に置き換えてください。
 ```console
 # AI FPGA モジュール上にて
-$ g++ -std=c++11 -shared -fPIC gnet_wrap.o CaffeGoogLeNet_gen.o dmp_network.o -o gnet_wrap.so -L/path/to/dv-user-driver -ldmpdv -lboost_python3 -lboost_numpy3
+$ g++ -std=c++11 -shared -fPIC gnet_wrap.o CaffeMobileNet_gen.o dmp_network.o -o gnet_wrap.so -L/path/to/dv-user-driver -ldmpdv -lboost_python3 -lboost_numpy3
 ```
 この共有ライブラリがPython モジュールとして扱われます。
 
