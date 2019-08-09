@@ -1,11 +1,11 @@
 # Configuration File
 
-The entire network conversion process is affected by its input .ini file. Here the .ini file of CaffeGoogLeNet is shown as an example, and the descriptions of each field is given.
+The entire network conversion process is affected by its input .ini file. Here the .ini file of CaffeMobileNet is shown as an example, and the descriptions of each field is given.
 ```INI
 [INPUT]
-name = CaffeGoogLeNet
-definition = googlenet.prototxt
-data = googlenet.protobin
+name = CaffeMobileNet
+definition = mobilenet_deploy.prototxt
+data = mobilenet.caffemodel
 origin = CAFFE
 
 [OUTPUT]
