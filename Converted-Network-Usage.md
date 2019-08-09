@@ -42,7 +42,7 @@ The generated doxygen document will also give informations of index and output b
 
 See [Network API](Network-API) for details of the each functions.
 
-* @1 Give your input image to network in correct way as describeld in [Network input output layout](Network-input-output-layout).
+* Also give your input image to network in correct way as describeld in [Network input output layout](Network-input-output-layout).
 
 
 ## Build an application
