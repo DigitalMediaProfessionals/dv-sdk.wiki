@@ -9,7 +9,7 @@ $ cd ~/dv-sdk/application/bin
 ```
 $ ls
 ```
-for CaffeGoogLeNet example CaffeGoogLeNet_weights.bin file must be present.
+for CaffeMobileNet example CaffeMobileNet_weights.bin file must be present.
 
 4. Ensure that example images folder exists and contains some input images:
 ```
@@ -18,7 +18,7 @@ ls images/
 5. Ensure that monitor is connected to the display port output of MODULE (example applications generate graphical output, so they fail to execute when no monitor is connected).
 6. Execute application:
 ```
-sudo ./CaffeGoogleNet
+sudo ./CaffeMobileNet
 ```
 Example applications will exit on pressing ESC and pause on pressing SPACE.
 
