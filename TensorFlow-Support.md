@@ -1,3 +1,5 @@
+DMP implemented TensorFlow support by registering the DV 700 device as one of the backend. This means that existing TensorFlow applications can run without modification on the AI FPGA module if it is written in Python. Or only need to recompile if it is written in C/C++.
+
 **NOTE:** TensorFlow beta release is based on 1.14.0 version. TensorFlow support will be only on ZIA C3 module. There is no plan to support TensorFlow on ZIA C2 module.
 
 # Install
