@@ -7,13 +7,13 @@ SDK is preinstalled in a SD card for ZIA C2 or eMMC for ZIA C3.
 
 To run the network convertor (referred to as *the convertor*) on your PC, see [Environment setup](Environment-setup).
 
-## AI FPGA Module setup
-See [board specific instructions](Board-specific-instructions) for instructions to setup MODULE.
-
 ## Connect to MODULE
 Open a terminal and connect to MODULE. One way to connect to it is described in [Connecting AI FPGA Module to PC](Connecting-AI-FPGA-Module-to-PC) page.
 
 After MODULE is turned on, The default username and password to login to the system is `ubuntu`:`ubuntu`.
+
+## Update SDK and driver/firmware
+It is recommended to update the SDK and driver/firmware to the newest version at first. Please follow the instructions in [Update SDK or Add New DMP Packages](Update-SDK-or-Add-New-DMP-Packages) page to update it. The pre-installed version is also working, but new version provides some optimization and bug fixes.
 
 ## SDK folder
 In the distributed SD card images, the SDK folder named `dv-sdk` is already there under the home folder.
