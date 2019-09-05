@@ -12,6 +12,9 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 
 # ZIA C3
 ## zia-driver-c3
+##### Version *7.21.20190904*
+* Fixed bugs in CONV module control program.
+
 ##### Version *7.21.20190729*
 * Added support of TensorFlow Beta release.
 
