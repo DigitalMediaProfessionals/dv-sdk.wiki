@@ -39,7 +39,7 @@ In the following tables, the `Support` column means currently supported by the c
 | Spatial Pyramid Pooling (SSP) | :x: | |
 | Crop | :x: | |
 | Upsample | :heavy_check_mark: | Only support size 2, stride 2 and `nearest neighbor` setting |
-| Deconvolution | :x: | <!-- Supported by zia-firmware-c3-emmc/zia-firmware-c3-sd of version 7.0.20190410 or newer. Dilated Deconvolution is not supported. --> |
+| Deconvolution | :heavy_check_mark: | Supported by zia-firmware-c3-emmc/zia-firmware-c3-sd of version 7.0.20190410 or newer. Dilated Deconvolution is not supported. |
 | Im2Col | :x: | |
 
 ### Caffe recurrent layer support
@@ -123,7 +123,7 @@ None of the function in the groups Noise, Own Layers, Loss and Metrics are suppo
 | Conv1D | :heavy_check_mark: | |
 | Conv2D | :heavy_check_mark: |  Maximum kernel size is 7x7 |
 | SeparableConv2D (Depthwise) | :heavy_check_mark: | Maximum kernel size is 7x7 |
-| Conv2DTranspose | :x: |  <!-- Supported by zia-firmware-c3-emmc/zia-firmware-c3-sd of version 7.0.20190410 or newer. Dilated Deconvolution is not supported.  --> |
+| Conv2DTranspose | :heavy_check_mark: |  Supported by zia-firmware-c3-emmc/zia-firmware-c3-sd of version 7.0.20190410 or newer. Dilated Deconvolution is not supported.  |
 | Conv3D | :x: | |
 | Cropping1D | :x: | |
 | Cropping2D | :x: | |
