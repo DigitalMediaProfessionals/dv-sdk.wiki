@@ -9,6 +9,9 @@
 * [User Manuals](User-manual)  
 * [Tool Internals](Tool-Internals)
 
+# Third Party Demos (Link to other company's site)
+* [Visual Inspection Demo](https://github.com/ComputermindCorp/VisualInspectionDemo)
+
 # Contribute
 * [Commit Rules](Commit-rules)
 * [Experimental Debugging Tool](Experimental-Debugging-Tool)
