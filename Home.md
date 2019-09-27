@@ -9,7 +9,8 @@
 * [User Manuals](User-manual)  
 * [Tool Internals](Tool-Internals)
 
-# Third Party Demos (Link to other company's site)
+# Third Party Demos
+(Links to other company's site)
 * [Visual Inspection Demo](https://github.com/ComputermindCorp/VisualInspectionDemo)
 
 # Contribute
