@@ -105,7 +105,8 @@ For more detail, see commnets in the [source code](https://github.com/DigitalMed
 | `void set_box_with_text(int32_t x0pos, int32_t y0pos, int32_t x1pos, int32_t y1pos, uint32_t color, string text);` |Draws a box with a text.|
 | `void set_text(int32_t xpos, int32_t ypos, string text, uint32_t text_size, uint32_t color, double stroke_size = 1.5);` |Draws a text.|
 | `void set_text_with_font(string path_to_ttf, string text, double xpos, double ypos, uint32_t text_size, uint32_t color);`| Draws a text with the specified font.|
-| `void set_box(int32_t x0pos, int32_t y0pos, int32_t x1pos, int32_t y1pos, uint32_t color);` |Draws a box.|
+| `void set_line(int32_t x0pos, int32_t y0pos, int32_t x1pos, int32_t y1pos, uint32_t color);` |Draws a line without text. color is argb format.|
+| `void blend_from(COverlayRGB &overlay, double alpha=0.5);` |Blends `self` with the given overlay.|
 | `void blend_from(COverlayRGB &overlay, double alpha=0.5);` |Blends `self` with the given overlay.|
 | `bool load_ppm_img(string filename_wo_ext);` |Loads and draws an image from the ppm file.|
 | `bool save_as_ppm_img(string filename_wo_ext);` |Save the rendering buffer to the ppm file.|
