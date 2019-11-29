@@ -105,6 +105,7 @@ fin:
 | `void set_text(int32_t xpos, int32_t ypos, string text, uint32_t text_size, uint32_t color, double stroke_size = 1.5);` |テキストを描画します。|
 | `void set_text_with_font(string path_to_ttf, string text, double xpos, double ypos, uint32_t text_size, uint32_t color);`| 指定のフォントでテキストを描画します。|
 | `void set_box(int32_t x0pos, int32_t y0pos, int32_t x1pos, int32_t y1pos, uint32_t color);` |四角形を描画します。|
+| `void set_line(int32_t x0pos, int32_t y0pos, int32_t x1pos, int32_t y1pos, uint32_t color);` |テキストのない線分を描画します。`color` はargb 形式です。|
 | `void blend_from(COverlayRGB &overlay, double alpha=0.5);` |ほかのオーバーレイとブレンドします。|
 | `bool load_ppm_img(string filename_wo_ext);` |ppm ファイルから画像を読み込み、描画します。|
 | `bool save_as_ppm_img(string filename_wo_ext);` |ppm ファイルに画像を書き出します。|
