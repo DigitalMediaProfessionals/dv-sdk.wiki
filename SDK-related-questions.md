@@ -59,6 +59,24 @@ $ sudo service lightdm start
 ```
 The first commands is to workaround a Xilinx DRI driver issue and these commands should be executed every time one wants to enter graphical interface.
 
+If one wants to enter GUI automatically after boot, use the following steps:
+1. Edit the `/lib/systemd/system/lightdm.service` file
+    ```console
+    $ sudo nano /lib/systemd/system/lightdm.service
+    ```
+    Add the following line before the line `ExecStart=/usr/sbin/lightdm`
+    ```console
+    ExecStartPre=/bin/bash -c 'if [ -d "/dev/dri" ]; then mv /dev/dri /dev/dri.bak; fi'
+    ```
+2. Run the following command to use GUI by default.
+    ```console
+    $ sudo systemctl set-default graphical.target
+    ```
+    (To revert back to use console mode as default, run this command)
+    ```console
+    $ sudo systemctl set-default multi-user.target
+    ```
+
 Afet the X window graphical interface is correctly installed and started, one can then install any rendering frameworks one likes to use to do rendering.
 
 ## About TensorFlow support.
