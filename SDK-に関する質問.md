@@ -62,6 +62,24 @@ $ sudo service lightdm start
 ```
 最初のコマンドはXilinx DRI のドライバ問題を回避するためのコマンドです。この二つのコマンドはAI モジュールが再起動したらもう一度実行してください。
 
+もし起動時に自動的にGUI を立ち上げたい場合、下記のステップを実行したら再起動してくだい。
+1. `/lib/systemd/system/lightdm.service`のファイルを編集します。
+    ```console
+    $ sudo nano /lib/systemd/system/lightdm.service
+    ```
+    下記の行を`ExecStart=/usr/sbin/lightdm`の行の前に追加してください。
+    ```console
+    ExecStartPre=/bin/bash -c 'if [ -d "/dev/dri" ]; then mv /dev/dri /dev/dri.bak; fi'
+    ```
+2. 下記のコマンドで起動時の動作モードをGUI に変更します。
+    ```console
+    $ sudo systemctl set-default graphical.target
+    ```
+    (元の文字モードに戻したい場合は下記のコマンドです。)
+    ```console
+    $ sudo systemctl set-default multi-user.target
+    ```
+
 X window のGUI を立ち上げできたら、ユーザーの好きのフレームワークを各自にインストール、実行すれば自由にそれらのフレームワークを使って描画アプリを作れます。
 
 ## TensorFlow のサポートについて
