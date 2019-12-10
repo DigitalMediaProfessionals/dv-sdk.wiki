@@ -36,6 +36,9 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 * Added support for Deconvolution.
 
 ## zia-firmware-c3\*
+##### Version *7.21.20191213*
+* Changed Ethernet configuration
+
 ##### Version *7.21.20190729*
 * Added support of TensorFlow Beta release.
 
@@ -62,6 +65,9 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 * Enabled RTC
 
 ## zia-kernel-source-c3
+##### Version *4.14.0.20191213*
+* Added device-tree source code
+
 ##### Version *4.14.0.20190308*
 * Enabled RTC
 
