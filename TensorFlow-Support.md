@@ -29,9 +29,12 @@ It will process all images inside `bin/images_yolo/XPT` and put the results in t
 # Environment variables
 The following environment variable can be set to accelerate TensorFlow inference on ZIA C3 module.
 
-|Name|Default|Description|
-|----|-------|-----------|
-|TF_DMPDV_CONST_WEIGHTS|0|Assume weights to be constants, possible values: `-1` - do not assume and don't check env var anymore, `0` - do not assume and check env var every run, `1` - assume and check env var every run, `2` - assume and don't check env var anymore|
+### TF_DMPDV_CONST_WEIGHTS
+This variable affects if the weights are assumed to be not changing or not. The assumption enables accelerating TensorFlow. The default value is `0`.
+* `-1`  Do not assume and don't check the environment variable anymore.
+* `0`  Do not assume and check the environment variable every run.
+* `1`  Assume and check the environment variable every run.
+* `2`  Assume and don't check the environment variable anymore.
 
 For example, the demo application will run faster using the following command:
 ```console
