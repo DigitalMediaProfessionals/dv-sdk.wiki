@@ -84,6 +84,7 @@ For changelog, see [this page](changelog).
 | Package | Description |
 |:------- |:----------- |
 | zia-driver-c3 | Driver package |
+| zia-driver-c3-userspace | Driver package for Docker. Only contains user space driver libraries of the above package. |
 | zia-firmware-c3-emmc | Firmware package for boot from eMMC |
 | zia-firmware-c3-sd | Firmware package for boot from SD card |
 | linux-image-zia-c3 | Linux image and device tree |
