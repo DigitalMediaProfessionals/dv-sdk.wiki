@@ -29,4 +29,4 @@ It will process all images inside `bin/images_yolo/XPT` and put the results in t
 # Limitations in current release
 * Training is not supported.
 * Tensors with up to 4 dimensions are supported, higher dimensions might not work.
-* Only layers commonly used in Deep Learning were tested, other mathematical functions like linear algebra might not work, it is possible to use CPU device for unsupported layers by defining them within block `with tf.device("/device:CPU:0"):`.
+* Only layers commonly used in Deep Learning were tested, other mathematical functions like linear algebra might not work, it is possible to use CPU device for unsupported layers by defining them within block `with tf.device("/CPU:0"):`.
