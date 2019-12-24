@@ -82,15 +82,15 @@ DMP はAPT リポジトリを設置しています。
 | パッケージ | 説明 |
 |:------- |:----------- |
 | zia-driver-c3 | ドライバパッケージ |
-| zia-driver-c3-userspace | Docker用のドライバパッケージ。上記ドライバパッケージのユーザー空間ライブラリーだけを入っています。|
+| zia-driver-c3-userspace | Docker 用のドライバパッケージ。上記ドライバパッケージのユーザー空間ライブラリーだけを入っています。|
 | zia-firmware-c3-emmc | eMMC から起動時のファームウェア |
 | zia-firmware-c3-sd | SD カードから起動時のファームウェア |
 | linux-image-zia-c3 | Linux イメージとデバイスツリー |
 | zia-kernel-source-c3 | カーネルソースのパッケージ |
 | zia-firmware-c3-emmc-100mhz | eMMC から起動時のファームウェアで、zia-firmware-c3-emmc の前身です。周波数を変更できません。バージョン7.1.20190410 以降はダミーパッケージとなり、このパッケージを更新することで同じバージョンのzia-firmware-c3-emmc が自動的にインストールされます。|
 | zia-firmware-c3-sd-100mhz | SD カードから起動時のファームウェアで、zia-firmware-c3-sd の前身です。周波数を変更できない。 バージョン7.1.20190410 以降はダミーパッケージとなり、このパッケージを更新することで同じバージョンのzia-firmware-c3-sd が自動的にインストールされます。|
-| zia-libtensorflow | C-API TensorFlow のライブラリー |
-| zia-python3-tensorflow | Python TensorFlow のパッケージ |
+| zia-libtensorflow | TensorFlow のC ライブラリー |
+| zia-python3-tensorflow | TensorFlow のPython パッケージ |
 
 
 ##### パッケージ間の対応
