@@ -82,6 +82,7 @@ DMP はAPT リポジトリを設置しています。
 | パッケージ | 説明 |
 |:------- |:----------- |
 | zia-driver-c3 | ドライバパッケージ |
+| zia-driver-c3-userspace | Docker用のドライバパッケージ。上記ドライバパッケージのユーザー空間ライブラリーだけを入っています。|
 | zia-firmware-c3-emmc | eMMC から起動時のファームウェア |
 | zia-firmware-c3-sd | SD カードから起動時のファームウェア |
 | linux-image-zia-c3 | Linux イメージとデバイスツリー |
