@@ -1,6 +1,6 @@
 DMP implemented TensorFlow support by registering the DV 700 device as one of the backend. This means that existing TensorFlow applications can run without modification on the AI FPGA module if it is written in Python. Or only need to recompile if it is written in C/C++.
 
-**NOTE:** Current TensorFlow release is based on 1.15.0 version. TensorFlow support will be only on ZIA C3 module. There is no plan to support TensorFlow on ZIA C2 module.
+**NOTE:** The latest TensorFlow release is based on 1.15.0 version. TensorFlow support will be only on ZIA C3 module. There is no plan to support TensorFlow on ZIA C2 module.
 
 # Install
 TensorFlow release packages (both C-API library and Python package) are put on DMP APT repository. See [this page](https://github.com/DigitalMediaProfessionals/dv-sdk/wiki/Update-SDK-or-Add-New-DMP-Packages) for instructions to setup DMP APT repository.  
@@ -8,7 +8,7 @@ If one previously installed the tensorflow ALPHA package, please run the followi
 ```console
 $ sudo python3 -m pip uninstall tensorflow
 ```
-Then please use the following command to install the current release from the DMP APT server:
+Then please use the following command to install the latest release from the DMP APT server:
 ```console
 $ sudo apt update
 $ sudo apt upgrade
@@ -26,7 +26,7 @@ $ ./YOLOv3TF.py --image-dir ../bin/images_yolo/XPT/
 ```
 It will process all images inside `bin/images_yolo/XPT` and put the results in the `output` folder. (This will take some time to process all images.)
 
-# Limitations in current release
+# Limitations in the latest release
 * Training is not supported.
 * Tensors with up to 4 dimensions are supported, higher dimensions might not work.
 * Only layers commonly used in Deep Learning were tested, other mathematical functions like linear algebra might not work, it is possible to use CPU device for unsupported layers by defining them within block `with tf.device("/CPU:0"):`.
