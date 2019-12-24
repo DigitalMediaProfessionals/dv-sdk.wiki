@@ -6,12 +6,21 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
   * [zia-firmware-c3\*](#zia-firmware-c3)
   * [linux-image-zia-c3](#linux-image-zia-c3)
   * [zia-kernel-source-c3](#zia-kernel-source-c3)
+  * [zia-libtensorflow](#zia-libtensorflow)
+  * [zia-python3-tensorflow](#zia-python3-tensorflow)
 * [ZIA C2](#zia-c2)
   * [zia-driver-c2](#zia-driver-c2)
   * [zia-firmware-c2\*](#zia-firmware-c2)
 
 # ZIA C3
 ## zia-driver-c3
+##### Version *7.21.20191223*
+* Removed restriction on dilated convolution with stride 2
+
+##### Version *7.21.20191021*
+* Re-compiled DV kernel drivers for new kernel
+* Updated DV user drivers and control firmware to fix minor bugs
+
 ##### Version *7.21.20190904*
 * Fixed bugs in CONV module control program.
 
@@ -53,11 +62,13 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 ##### Version *7.0.20190215*
 * Added support for Deconvolution.
 
-
 ##### Version *7.0.20190111*
 * Bug fixes for dilated convolution.
 
 ## linux-image-zia-c3
+##### Version *4.14.0.20191021*
+* Added drivers needed to run docker
+
 ##### Version *4.14.0.20190328*
 * Added ARM R5 remotproc feature
 
@@ -73,6 +84,14 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 
 ##### Version *4.14.0.20181010*
 This is of the first version and source code of Linux image in factory-configured ZIA C3.
+
+## zia-libtensorflow
+##### Version *1.15.0.20191224*
+* Initial formal release of C-API tensorflow-1.15.0 library for ZIA-C3
+
+## zia-python3-tensorflow
+##### Version *1.15.0.20191224*
+* Initial formal release of Python tensorflow-1.15.0 package for ZIA-C3
 
 # ZIA C2
 ## zia-driver-c2
