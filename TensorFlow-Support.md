@@ -1,20 +1,20 @@
 DMP implemented TensorFlow support by registering the DV 700 device as one of the backend. This means that existing TensorFlow applications can run without modification on the AI FPGA module if it is written in Python. Or only need to recompile if it is written in C/C++.
 
-**NOTE:** TensorFlow beta release is based on 1.14.0 version. TensorFlow support will be only on ZIA C3 module. There is no plan to support TensorFlow on ZIA C2 module.
+**NOTE:** Current TensorFlow release is based on 1.15.0 version. TensorFlow support will be only on ZIA C3 module. There is no plan to support TensorFlow on ZIA C2 module.
 
 # Install
-TensorFlow beta release package is put on DMP APT repository. See [this page](https://github.com/DigitalMediaProfessionals/dv-sdk/wiki/Update-SDK-or-Add-New-DMP-Packages) for instructions to setup DMP APT repository.  
+TensorFlow release packages (both C-API library and Python package) are put on DMP APT repository. See [this page](https://github.com/DigitalMediaProfessionals/dv-sdk/wiki/Update-SDK-or-Add-New-DMP-Packages) for instructions to setup DMP APT repository.  
 If one previously installed the tensorflow ALPHA package, please run the following command to uninstall previous installation first:
 ```console
 $ sudo python3 -m pip uninstall tensorflow
 ```
-Then please use the following command to install the beta release from the DMP APT server:
+Then please use the following command to install the current release from the DMP APT server:
 ```console
 $ sudo apt update
 $ sudo apt upgrade
-$ sudo apt install zia-python3-tensorflow
+$ sudo apt install zia-libtensorflow zia-python3-tensorflow
 ```
-These command will update the firmware and driver to version `7.21.20190729` or higher, then install tensorflow package.
+These command will update the firmware and driver to version `Version 7.21.20191223` or higher, then install tensorflow package.
 
 # Run
 After TensorFlow is installed, one can try to run networks to get inference results.
@@ -26,5 +26,5 @@ $ ./YOLOv3TF.py --image-dir ../bin/images_yolo/XPT/
 ```
 It will process all images inside `bin/images_yolo/XPT` and put the results in the `output` folder. (This will take some time to process all images.)
 
-# Limitations in beta release
-* Not all layers are converted, some are still handled by CPU instead of by AI Processor so the performance is still slow.
+# Limitations in current release
+* Training is not supported.
