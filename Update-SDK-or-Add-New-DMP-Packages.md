@@ -90,6 +90,8 @@ For changelog, see [this page](changelog).
 | zia-kernel-source-c3 | Kernel source package |
 | zia-firmware-c3-emmc-100mhz | Firmware package for boot from eMMC. Old version of zia-firmware-c3-emmc. Dynamic change of frequency is not available. This package of version 7.1.20190410 or newer is a dummy package  and upgrading this package installs zia-firmware-c3-emmc of the same version.|
 | zia-firmware-c3-sd-100mhz | Firmware package for boot from SD card. Old version of zia-firmware-c3-emmc. Dynamic change of frequency is not available. This package of version 7.1.20190410 or newer is a dummy package  and upgrading this package installs zia-firmware-c3-sd of the same version.|
+| zia-libtensorflow | C-API tensorflow library |
+| zia-python3-tensorflow | Python tensorflow package |
 
 
 ### Versions among packages
@@ -102,8 +104,9 @@ The two table is independent so you can use version in different row over the ta
 
 | zia-driver-c3 | zia-firmware-c3-emmc | zia-firmware-c3-sd | linux-image-zia-c3 | zia-kernel-source-c3 |
 |:------- |:----------- |:-|:-|:-|
-
-|7.21.20190904|7.21.20191213|7.21.20191213|4.14.0.20190328|4.14.0.20191213|
+|7.21.20191223|7.21.20191213|7.21.20191213|4.14.0.20191021|4.14.0.20191213|
+|7.21.20191021|7.21.20191213|7.21.20191213|4.14.0.20191021|4.14.0.20191213|
+|7.21.20191021|7.21.20190729|7.21.20190729|4.14.0.20191021|4.14.0.20190308|
 |7.21.20190904|7.21.20190729|7.21.20190729|4.14.0.20190328|4.14.0.20190308|
 |7.21.20190729|7.21.20190729|7.21.20190729|4.14.0.20190328|4.14.0.20190308|
 |7.2.20190621|7.2.20190621|7.2.20190621|4.14.0.20190328|4.14.0.20190308|
