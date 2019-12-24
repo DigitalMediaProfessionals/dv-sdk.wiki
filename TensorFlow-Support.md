@@ -28,3 +28,4 @@ It will process all images inside `bin/images_yolo/XPT` and put the results in t
 
 # Limitations in current release
 * Training is not supported.
+* Tensors with up to 4 dimensions are supported, higher dimensions might not work.
