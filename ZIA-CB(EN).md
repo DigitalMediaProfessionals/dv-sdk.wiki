@@ -1,4 +1,5 @@
 ## Register
+The followings are configurations for `zia-firmware-c3-*` version 7.0.20190215 or older.
 
 |Offset|Register|R/W|Functionality|Remarks|
 |---:|:---|:---|:---|:---|
