@@ -1,5 +1,23 @@
 ## Register
-The followings are configurations for `zia-firmware-c3-*` version 7.0.20190215 or older.
+The followings are register configuration for `zia-firmware-c3*` newer than version 7.0.20190215.
+The base address is `0xa0001000`.
+
+|bit|R/W|Functionality|Remark|
+|---:|:---|:---|:---|
+|31:20|-|Reserved||
+|19|R|State of CB S6-4 (0:ON, 1:OFF)||
+|18|R|State of CB S6-3 (0:ON, 1:OFF)||
+|17|R|State of CB S6-2 (0:ON, 1:OFF)||
+|16|R|State of CB S6-1 (0:ON, 1:OFF)||
+|15:4|-|Reserved||
+|3|R|Push Button(S5) State||
+|2|R|Push Button(S4) State||
+|1|R|Push Button(S3) State||
+|0|R|Push Button(S2) State||
+
+---
+
+The followings are configurations for `zia-firmware-c3*` version 7.0.20190215 or older.
 
 |Offset|Register|R/W|Functionality|Remarks|
 |---:|:---|:---|:---|:---|
