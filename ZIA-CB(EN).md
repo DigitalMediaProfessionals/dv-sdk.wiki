@@ -1,6 +1,7 @@
 ## Register
 The followings are register configuration for `zia-firmware-c3*` newer than version 7.0.20190215.
 The base address is `0xa0001000`.
+LED is not available.
 
 |bit|R/W|Functionality|Remark|
 |---:|:---|:---|:---|
