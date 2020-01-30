@@ -86,10 +86,28 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 This is of the first version and source code of Linux image in factory-configured ZIA C3.
 
 ## zia-libtensorflow
+##### Version *1.15.0.20200130*
+* Fixed possible deadlock introduced in 1.15.0.20200129
+
+##### Version *1.15.0.20200129*
+* Fixed bugs with some configurations of concat layers
+
+##### Version *1.15.0.20191226*
+* Fixed bugs in handling tensors with integer elements
+
 ##### Version *1.15.0.20191224*
 * Initial formal release of C-API tensorflow-1.15.0 library for ZIA-C3
 
 ## zia-python3-tensorflow
+##### Version *1.15.0.20200130*
+* Fixed possible deadlock introduced in 1.15.0.20200129
+
+##### Version *1.15.0.20200129*
+* Fixed bugs with some configurations of concat layers
+
+##### Version *1.15.0.20191226*
+* Fixed bugs in handling tensors with integer elements
+
 ##### Version *1.15.0.20191224*
 * Initial formal release of Python tensorflow-1.15.0 package for ZIA-C3
 
