@@ -107,8 +107,16 @@ Here describes how to use GPIO
 ### PS_MIOxx
 You can operate PS_MIOxx(x is a numeral) by Linux sysfs which is described in [an official documentation](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/Documentation/gpio/sysfs.txt?h=v4.14.96).
 
+
+Before accessing sysfs, configure your module to enable GPIO by our program.
+
+
 ```bash
-$ # initialize
+
+$ # initialize gpio by DMP program
+$ cd /home/ubuntu/dv-sdk/utils/ && make
+$ sudo ./reset_mio_c3 xx
+
 $ # /sys/class/gpio/gpioxx/ is created.
 $ echo $(( $(cat /sys/class/gpio/gpiochip*/base) + xx )) > /sys/class/gpio/export
 
