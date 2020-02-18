@@ -107,8 +107,14 @@ GPIO の使い方は次の通りです。
 PS_MIOxx(xは数字）はLinux に一般のsysfs を通して操作可能です。
 公式ドキュメントは[こちら](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/Documentation/gpio/sysfs.txt?h=v4.14.96)になります。
 
+ただし、まず弊社のプログラムにより対象のGPIOを使えるように設定してください。
+
 ```bash
-$ # initialize
+
+$ # initialize gpio by DMP program
+$ cd /home/ubuntu/dv-sdk/utils/ && make
+$ sudo ./reset_mio_c3 xx
+
 $ # /sys/class/gpio/gpioxx/ が作られます。
 $ echo $(( $(cat /sys/class/gpio/gpiochip*/base) + xx )) > /sys/class/gpio/export
 
