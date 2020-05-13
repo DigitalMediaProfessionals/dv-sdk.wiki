@@ -8,6 +8,7 @@
 7. [How to get power measurement of AI processor?](#how-to-get-power-measurement-of-ai-processor)
 8. [How to render using OpenCV (or other framework)? / Can I use other drawing API? / Can I use X window?](#how-to-render-using-opencv-or-other-framework--can-i-use-other-drawing-api--can-i-use-x-window)
 9. [About TensorFlow support.](#about-tensorflow-support)
+10. [How to build kernel image from source?](#how-to-build-kernel-image-from-source)
 
 ## How to login to the system (username/password)?
 Ans: The default user account ans password is `ubuntu`:`ubuntu`. 
@@ -81,3 +82,21 @@ Afet the X window graphical interface is correctly installed and started, one ca
 
 ## About TensorFlow support.
 Please refer to the [TensorFlow Support](TensorFlow-Support) page.
+
+## How to build kernel image from source?
+The following instructions are only for building the kernel image on the AI FPGA module. Cross compiling from PC is possible, but the detail will not be discussed here.
+1. Install the `zia-kernel-source-c3` package following instructions on the [Update SDK or Add New DMP Packages](Update-SDK-or-Add-New-DMP-Packages) page. Change current directory to the root of kernel source `~/kernel/source/`.
+2. (Optionally) Change kernel config before build if necessary.
+    ```console
+    $ make menuconfig
+    ```
+3. Make the kernel image.
+    ```console
+    $ make Image.gz
+    ```
+4. Download this [image.its](file/image.its) file and put it to the root directory of kernel source. Then run the following command to build the boot image `image.ub`.
+    ```console
+    $ mkimage -f image.its image.ub
+    ```
+    One may needs to install `u-boot-tools` apt package first to get the `mkimage` tool.
+5. Copy the built kernel image to `/media/card/`, then reboot the AI FPGA module to use the new kernel.
