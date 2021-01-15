@@ -14,6 +14,9 @@ This page shows changelogs of the APT packages for AI FPGA Modules.
 
 # ZIA C3
 ## zia-driver-c3
+##### Version *7.21.20201106*
+* Inserted dummy 1x1 average pooling when both conv_enable and pool_enable are zero
+
 ##### Version *7.21.20200826*
 * Added guard file removal in any case to allow kernel driver load attempt during next boot
 
