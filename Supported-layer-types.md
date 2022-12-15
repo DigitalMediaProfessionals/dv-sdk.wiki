@@ -166,7 +166,7 @@ None of the function in the groups Noise, Own Layers, Loss and Metrics are suppo
 | Group | Support | Limitation |
 |:----- |:-------:|:---------- |
 | Add | :heavy_check_mark: | |
-| Multiply | :heavy_check_mark: | |
+| Multiply | :x: | |
 | Average | :x: | |
 | Maximum | :x: | |
 | Concatenate | :heavy_check_mark: | Implemented by software (i.e. not a HW feature) |
