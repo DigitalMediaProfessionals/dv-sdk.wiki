@@ -53,6 +53,7 @@ To dump FPGA layers, add network.WantLayerOutputs() after network.Verbose(0) in 
   }
 
 ```
+Now layer outputs are stored in `output` member of `fpga_layer` struct.
 
 The layer dump files should be generated on the FPGA and should then be copied to the network debug FPGA dump folder.
 A name of a dump file of a prior layer have to be in lower position if sorted. 
